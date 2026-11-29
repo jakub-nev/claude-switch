@@ -4,10 +4,13 @@
     "ignoreFiles": [],
     "ignoreValues": [
       {
-        "rule": "overused-font",
-        "value": "geist",
-        "createdAt": "2026-11-29T19:24:57.000Z",
-        "reason": "finish reviewer: user pinned a Vercel/Linear/Raycast canon (modern, minimal); Geist is Vercel's own face"
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "ui.html"
+        ],
+        "createdAt": "2026-11-29T20:35:04.405Z",
+        "reason": "finish reviewer: the active stub's barcode block is an authored element of the user-pinned Nova-1 reference"
       }
     ]
   }

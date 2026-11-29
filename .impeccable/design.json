@@ -1,565 +1,641 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T19:32:27+00:00",
+  "generatedAt": "2026-11-29T20:33:43+00:00",
   "title": "Design System: claude-switch",
   "extensions": {
     "colorMeta": {
-      "accent": {
-        "role": "primary",
-        "displayName": "Switch Blue",
-        "canonical": "oklch(62.3% 0.188 259.8)",
-        "tonalRamp": [
-          "#000332",
-          "#00186a",
-          "#00369d",
-          "#0e59c9",
-          "#3b7eec",
-          "#6aa4ff",
-          "#a2cbff",
-          "#e1f0ff"
-        ],
-        "purpose": "Active ring, switch on state, keyboard focus, selection tint.",
-        "lightValue": "#2563eb"
-      },
-      "accent-text": {
-        "role": "primary",
-        "displayName": "Active Badge Blue",
-        "canonical": "oklch(72.9% 0.140 258.1)",
-        "tonalRamp": [
-          "#000828",
-          "#002158",
-          "#083e86",
-          "#285faf",
-          "#4d82d1",
-          "#78a6eb",
-          "#abcbfc",
-          "#e4efff"
-        ],
-        "purpose": "Text and dot of the Active badge.",
-        "lightValue": "#1d4ed8"
-      },
-      "accent-soft": {
-        "role": "primary",
-        "displayName": "Blue Wash",
-        "canonical": "oklch(62.3% 0.188 259.8)",
-        "tonalRamp": [
-          "#000332",
-          "#00186a",
-          "#00369d",
-          "#0e59c9",
-          "#3b7eec",
-          "#6aa4ff",
-          "#a2cbff",
-          "#e1f0ff"
-        ],
-        "purpose": "Active badge fill.",
-        "lightValue": "#2563eb12",
-        "note": "Translucent wash (8-digit hex alpha); ramp derived from its opaque hue."
-      },
-      "amber": {
-        "role": "secondary",
-        "displayName": "Limit Amber",
-        "canonical": "oklch(78.7% 0.147 73.0)",
-        "tonalRamp": [
-          "#1c0300",
-          "#441500",
-          "#6c2f00",
-          "#914f00",
-          "#b47200",
-          "#d29949",
-          "#eac28e",
-          "#faecdb"
-        ],
-        "purpose": "Resting badge; meter fills at 80%+.",
-        "lightValue": "#9a5800"
-      },
-      "amber-soft": {
-        "role": "secondary",
-        "displayName": "Amber Wash",
-        "canonical": "oklch(78.7% 0.147 73.0)",
-        "tonalRamp": [
-          "#1c0300",
-          "#441500",
-          "#6c2f00",
-          "#914f00",
-          "#b47200",
-          "#d29949",
-          "#eac28e",
-          "#faecdb"
-        ],
-        "purpose": "Resting badge fill.",
-        "lightValue": "#f2a93b24",
-        "note": "Translucent wash (8-digit hex alpha); ramp derived from its opaque hue."
-      },
-      "red": {
-        "role": "tertiary",
-        "displayName": "Error Red",
-        "canonical": "oklch(71.2% 0.181 22.8)",
-        "tonalRamp": [
-          "#270000",
-          "#570000",
-          "#86000e",
-          "#b11d2c",
-          "#d64d4f",
-          "#f37d7a",
-          "#ffb0ab",
-          "#ffe6e4"
-        ],
-        "purpose": "Sign-in needed badge, full meters, danger actions, error toast.",
-        "lightValue": "#cf222e"
-      },
-      "red-soft": {
-        "role": "tertiary",
-        "displayName": "Red Wash",
-        "canonical": "oklch(71.2% 0.181 22.8)",
-        "tonalRamp": [
-          "#270000",
-          "#570000",
-          "#86000e",
-          "#b11d2c",
-          "#d64d4f",
-          "#f37d7a",
-          "#ffb0ab",
-          "#ffe6e4"
-        ],
-        "purpose": "Sign-in badge and danger button fill.",
-        "lightValue": "#cf222e12",
-        "note": "Translucent wash (8-digit hex alpha); ramp derived from its opaque hue."
-      },
-      "green": {
-        "role": "tertiary",
-        "displayName": "Running Green",
-        "canonical": "oklch(69.5% 0.181 145.6)",
-        "tonalRamp": [
-          "#001300",
-          "#003400",
-          "#005600",
-          "#007900",
-          "#239c39",
-          "#63bd6a",
-          "#a0dba2",
-          "#e1f5e1"
-        ],
-        "purpose": "Claude Code running dot in the footer only.",
-        "lightValue": "#1a7f37"
-      },
-      "bg": {
+      "ice": {
         "role": "neutral",
-        "displayName": "Ground",
-        "canonical": "oklch(14.5% 0.000 89.9)",
+        "displayName": "Ice",
+        "canonical": "oklch(91.4% 0.022 211.0)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
-        ],
-        "purpose": "Page, header, footer; primary button label.",
-        "lightValue": "#fafafa"
+          "oklch(15% 0.013 211.0)",
+          "oklch(25% 0.022 211.0)",
+          "oklch(35% 0.030 211.0)",
+          "oklch(48% 0.030 211.0)",
+          "oklch(60% 0.030 211.0)",
+          "oklch(72% 0.030 211.0)",
+          "oklch(84% 0.022 211.0)",
+          "oklch(95% 0.013 211.0)"
+        ]
       },
-      "surface": {
+      "teal-stock": {
         "role": "neutral",
-        "displayName": "Card Surface",
-        "canonical": "oklch(17.8% 0.000 89.9)",
+        "displayName": "Teal Stock",
+        "canonical": "oklch(88.1% 0.032 211.6)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
-        ],
-        "purpose": "Cards, default buttons, inputs, selects.",
-        "lightValue": "#ffffff"
+          "oklch(15% 0.020 211.6)",
+          "oklch(25% 0.034 211.6)",
+          "oklch(35% 0.045 211.6)",
+          "oklch(48% 0.045 211.6)",
+          "oklch(60% 0.045 211.6)",
+          "oklch(72% 0.045 211.6)",
+          "oklch(84% 0.034 211.6)",
+          "oklch(95% 0.020 211.6)"
+        ]
       },
-      "raised": {
+      "frost-field": {
         "role": "neutral",
-        "displayName": "Raised",
-        "canonical": "oklch(20.5% 0.000 89.9)",
+        "displayName": "Frost Field",
+        "canonical": "oklch(93.4% 0.020 208.8)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
-        ],
-        "purpose": "Menus, toast, badges, key caps, read-only inputs.",
-        "lightValue": "#ffffff"
+          "oklch(15% 0.013 208.8)",
+          "oklch(25% 0.022 208.8)",
+          "oklch(35% 0.030 208.8)",
+          "oklch(48% 0.030 208.8)",
+          "oklch(60% 0.030 208.8)",
+          "oklch(72% 0.030 208.8)",
+          "oklch(84% 0.022 208.8)",
+          "oklch(95% 0.013 208.8)"
+        ]
       },
-      "hover": {
+      "teal-panel": {
         "role": "neutral",
-        "displayName": "Hover",
-        "canonical": "oklch(25.2% 0.000 89.9)",
+        "displayName": "Teal Panel",
+        "canonical": "oklch(83.1% 0.044 211.2)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
-        ],
-        "purpose": "Hover fill for buttons and menu items.",
-        "lightValue": "#f2f2f3"
+          "oklch(15% 0.023 211.2)",
+          "oklch(25% 0.038 211.2)",
+          "oklch(35% 0.050 211.2)",
+          "oklch(48% 0.050 211.2)",
+          "oklch(60% 0.050 211.2)",
+          "oklch(72% 0.050 211.2)",
+          "oklch(84% 0.038 211.2)",
+          "oklch(95% 0.023 211.2)"
+        ]
       },
-      "track": {
-        "role": "neutral",
-        "displayName": "Track",
-        "canonical": "oklch(26.9% 0.000 89.9)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
-        ],
-        "purpose": "Empty meter track.",
-        "lightValue": "#ececed"
-      },
-      "border": {
-        "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "oklch(26.0% 0.000 89.9)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
-        ],
-        "purpose": "Card borders, header/footer rules, usage divider.",
-        "lightValue": "#e6e6e8"
-      },
-      "border-2": {
-        "role": "neutral",
-        "displayName": "Control Edge",
-        "canonical": "oklch(33.3% 0.000 89.9)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
-        ],
-        "purpose": "Control borders, menu border, dashed Add tile, switch off.",
-        "lightValue": "#d6d6d9"
-      },
-      "text": {
+      "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "oklch(94.6% 0.000 89.9)",
+        "canonical": "oklch(25.1% 0.021 228.3)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
-        ],
-        "purpose": "Primary text; primary button fill.",
-        "lightValue": "#171717"
+          "oklch(15% 0.013 228.3)",
+          "oklch(25% 0.022 228.3)",
+          "oklch(35% 0.030 228.3)",
+          "oklch(48% 0.030 228.3)",
+          "oklch(60% 0.030 228.3)",
+          "oklch(72% 0.030 228.3)",
+          "oklch(84% 0.022 228.3)",
+          "oklch(95% 0.013 228.3)"
+        ]
       },
-      "text-2": {
+      "ink-muted": {
         "role": "neutral",
         "displayName": "Muted Ink",
-        "canonical": "oklch(70.9% 0.000 89.9)",
+        "canonical": "oklch(44.6% 0.027 221.2)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
-        ],
-        "purpose": "Secondary text, labels, meters below 80%, icons.",
-        "lightValue": "#5e5e63"
+          "oklch(15% 0.013 221.2)",
+          "oklch(25% 0.022 221.2)",
+          "oklch(35% 0.030 221.2)",
+          "oklch(48% 0.030 221.2)",
+          "oklch(60% 0.030 221.2)",
+          "oklch(72% 0.030 221.2)",
+          "oklch(84% 0.022 221.2)",
+          "oklch(95% 0.013 221.2)"
+        ]
+      },
+      "electric-yellow": {
+        "role": "primary",
+        "displayName": "Electric Yellow",
+        "canonical": "oklch(92.2% 0.195 108.4)",
+        "tonalRamp": [
+          "oklch(15% 0.086 108.4)",
+          "oklch(25% 0.143 108.4)",
+          "oklch(35% 0.190 108.4)",
+          "oklch(48% 0.190 108.4)",
+          "oklch(60% 0.190 108.4)",
+          "oklch(72% 0.190 108.4)",
+          "oklch(84% 0.143 108.4)",
+          "oklch(95% 0.086 108.4)"
+        ]
+      },
+      "on-yellow": {
+        "role": "neutral",
+        "displayName": "On Yellow (ink)",
+        "canonical": "oklch(25.1% 0.021 228.3)",
+        "tonalRamp": [
+          "oklch(15% 0.013 228.3)",
+          "oklch(25% 0.022 228.3)",
+          "oklch(35% 0.030 228.3)",
+          "oklch(48% 0.030 228.3)",
+          "oklch(60% 0.030 228.3)",
+          "oklch(72% 0.030 228.3)",
+          "oklch(84% 0.022 228.3)",
+          "oklch(95% 0.013 228.3)"
+        ]
+      },
+      "signal-pink": {
+        "role": "secondary",
+        "displayName": "Signal Pink",
+        "canonical": "oklch(64.9% 0.190 351.9)",
+        "tonalRamp": [
+          "oklch(15% 0.086 351.9)",
+          "oklch(25% 0.143 351.9)",
+          "oklch(35% 0.190 351.9)",
+          "oklch(48% 0.190 351.9)",
+          "oklch(60% 0.190 351.9)",
+          "oklch(72% 0.190 351.9)",
+          "oklch(84% 0.143 351.9)",
+          "oklch(95% 0.086 351.9)"
+        ]
+      },
+      "signal-pink-text": {
+        "role": "secondary",
+        "displayName": "Signal Pink Text",
+        "canonical": "oklch(48.4% 0.181 0.3)",
+        "tonalRamp": [
+          "oklch(15% 0.081 0.3)",
+          "oklch(25% 0.135 0.3)",
+          "oklch(35% 0.180 0.3)",
+          "oklch(48% 0.180 0.3)",
+          "oklch(60% 0.180 0.3)",
+          "oklch(72% 0.180 0.3)",
+          "oklch(84% 0.135 0.3)",
+          "oklch(95% 0.081 0.3)"
+        ]
+      },
+      "signal-pink-soft": {
+        "role": "secondary",
+        "displayName": "Signal Pink Soft (12% alpha)",
+        "canonical": "oklch(64.9% 0.190 351.9 / 0.12)",
+        "tonalRamp": [
+          "oklch(15% 0.086 351.9)",
+          "oklch(25% 0.143 351.9)",
+          "oklch(35% 0.190 351.9)",
+          "oklch(48% 0.190 351.9)",
+          "oklch(60% 0.190 351.9)",
+          "oklch(72% 0.190 351.9)",
+          "oklch(84% 0.143 351.9)",
+          "oklch(95% 0.086 351.9)"
+        ]
+      },
+      "toast-error": {
+        "role": "secondary",
+        "displayName": "Toast Error",
+        "canonical": "oklch(80.7% 0.130 350.5)",
+        "tonalRamp": [
+          "oklch(15% 0.059 350.5)",
+          "oklch(25% 0.098 350.5)",
+          "oklch(35% 0.130 350.5)",
+          "oklch(48% 0.130 350.5)",
+          "oklch(60% 0.130 350.5)",
+          "oklch(72% 0.130 350.5)",
+          "oklch(84% 0.098 350.5)",
+          "oklch(95% 0.059 350.5)"
+        ]
+      },
+      "ice-dark": {
+        "role": "neutral",
+        "displayName": "Ice (dark): Teal Ink Ground",
+        "canonical": "oklch(23.7% 0.028 211.5)",
+        "tonalRamp": [
+          "oklch(15% 0.016 211.5)",
+          "oklch(25% 0.026 211.5)",
+          "oklch(35% 0.035 211.5)",
+          "oklch(48% 0.035 211.5)",
+          "oklch(60% 0.035 211.5)",
+          "oklch(72% 0.035 211.5)",
+          "oklch(84% 0.026 211.5)",
+          "oklch(95% 0.016 211.5)"
+        ]
+      },
+      "teal-stock-dark": {
+        "role": "neutral",
+        "displayName": "Teal Stock (dark)",
+        "canonical": "oklch(30.4% 0.039 211.5)",
+        "tonalRamp": [
+          "oklch(15% 0.020 211.5)",
+          "oklch(25% 0.034 211.5)",
+          "oklch(35% 0.045 211.5)",
+          "oklch(48% 0.045 211.5)",
+          "oklch(60% 0.045 211.5)",
+          "oklch(72% 0.045 211.5)",
+          "oklch(84% 0.034 211.5)",
+          "oklch(95% 0.020 211.5)"
+        ]
+      },
+      "frost-field-dark": {
+        "role": "neutral",
+        "displayName": "Frost Field (dark)",
+        "canonical": "oklch(26.3% 0.033 211.9)",
+        "tonalRamp": [
+          "oklch(15% 0.018 211.9)",
+          "oklch(25% 0.030 211.9)",
+          "oklch(35% 0.040 211.9)",
+          "oklch(48% 0.040 211.9)",
+          "oklch(60% 0.040 211.9)",
+          "oklch(72% 0.040 211.9)",
+          "oklch(84% 0.030 211.9)",
+          "oklch(95% 0.018 211.9)"
+        ]
+      },
+      "teal-panel-dark": {
+        "role": "neutral",
+        "displayName": "Teal Panel (dark)",
+        "canonical": "oklch(38.2% 0.049 209.5)",
+        "tonalRamp": [
+          "oklch(15% 0.023 209.5)",
+          "oklch(25% 0.038 209.5)",
+          "oklch(35% 0.050 209.5)",
+          "oklch(48% 0.050 209.5)",
+          "oklch(60% 0.050 209.5)",
+          "oklch(72% 0.050 209.5)",
+          "oklch(84% 0.038 209.5)",
+          "oklch(95% 0.023 209.5)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "oklch(92.8% 0.024 206.6)",
+        "tonalRamp": [
+          "oklch(15% 0.013 206.6)",
+          "oklch(25% 0.022 206.6)",
+          "oklch(35% 0.030 206.6)",
+          "oklch(48% 0.030 206.6)",
+          "oklch(60% 0.030 206.6)",
+          "oklch(72% 0.030 206.6)",
+          "oklch(84% 0.022 206.6)",
+          "oklch(95% 0.013 206.6)"
+        ]
+      },
+      "ink-muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Ink (dark)",
+        "canonical": "oklch(75.3% 0.039 211.2)",
+        "tonalRamp": [
+          "oklch(15% 0.018 211.2)",
+          "oklch(25% 0.030 211.2)",
+          "oklch(35% 0.040 211.2)",
+          "oklch(48% 0.040 211.2)",
+          "oklch(60% 0.040 211.2)",
+          "oklch(72% 0.040 211.2)",
+          "oklch(84% 0.030 211.2)",
+          "oklch(95% 0.018 211.2)"
+        ]
+      },
+      "signal-pink-dark": {
+        "role": "secondary",
+        "displayName": "Signal Pink (dark)",
+        "canonical": "oklch(71.3% 0.205 355.3)",
+        "tonalRamp": [
+          "oklch(15% 0.090 355.3)",
+          "oklch(25% 0.150 355.3)",
+          "oklch(35% 0.200 355.3)",
+          "oklch(48% 0.200 355.3)",
+          "oklch(60% 0.200 355.3)",
+          "oklch(72% 0.200 355.3)",
+          "oklch(84% 0.150 355.3)",
+          "oklch(95% 0.090 355.3)"
+        ]
+      },
+      "signal-pink-text-dark": {
+        "role": "secondary",
+        "displayName": "Signal Pink Text (dark)",
+        "canonical": "oklch(78.0% 0.152 350.6)",
+        "tonalRamp": [
+          "oklch(15% 0.068 350.6)",
+          "oklch(25% 0.112 350.6)",
+          "oklch(35% 0.150 350.6)",
+          "oklch(48% 0.150 350.6)",
+          "oklch(60% 0.150 350.6)",
+          "oklch(72% 0.150 350.6)",
+          "oklch(84% 0.112 350.6)",
+          "oklch(95% 0.068 350.6)"
+        ]
+      },
+      "signal-pink-soft-dark": {
+        "role": "secondary",
+        "displayName": "Signal Pink Soft (dark, 12% alpha)",
+        "canonical": "oklch(71.3% 0.205 355.3 / 0.12)",
+        "tonalRamp": [
+          "oklch(15% 0.090 355.3)",
+          "oklch(25% 0.150 355.3)",
+          "oklch(35% 0.200 355.3)",
+          "oklch(48% 0.200 355.3)",
+          "oklch(60% 0.200 355.3)",
+          "oklch(72% 0.200 355.3)",
+          "oklch(84% 0.150 355.3)",
+          "oklch(95% 0.090 355.3)"
+        ]
+      },
+      "toast-error-dark": {
+        "role": "secondary",
+        "displayName": "Toast Error (dark)",
+        "canonical": "oklch(48.4% 0.181 0.3)",
+        "tonalRamp": [
+          "oklch(15% 0.081 0.3)",
+          "oklch(25% 0.135 0.3)",
+          "oklch(35% 0.180 0.3)",
+          "oklch(48% 0.180 0.3)",
+          "oklch(60% 0.180 0.3)",
+          "oklch(72% 0.180 0.3)",
+          "oklch(84% 0.135 0.3)",
+          "oklch(95% 0.081 0.3)"
+        ]
       }
     },
     "typographyMeta": {
-      "title-page": {
-        "displayName": "Page title",
-        "purpose": "\"Accounts\" heading with muted tabular count."
+      "display": {
+        "displayName": "Display Numerals",
+        "purpose": "Usage percentages on passes; condensed (wdth 84), sized to the pass container."
       },
-      "title-card": {
-        "displayName": "Card title",
-        "purpose": "Account name and Add form heading."
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The single Accounts title, the same size at every width."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Account names and the add-form heading."
+      },
+      "spec-value": {
+        "displayName": "Spec Value",
+        "purpose": "Title-row data cluster values (Active, Switches at)."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "claude-switch beside the square logo; extended (wdth 112)."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Document base (14px/1.5)."
+        "purpose": "Default text."
       },
-      "body-ui": {
-        "displayName": "Interface text",
-        "purpose": "Buttons (500), hint, emails, meter labels, menu, footer, toast."
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Hints, notes, inputs, menu items, toast."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Uppercase tracked button text."
       },
       "label": {
-        "displayName": "Label",
-        "purpose": "State badges; 400 weight for reset times and field hints."
+        "displayName": "Micro-label",
+        "purpose": "Uppercase tracked labels and numbered specs (01 Session, 02 Week, 03 Browser profile)."
       },
-      "figure": {
-        "displayName": "Figures",
-        "purpose": "Meter percentages and counts, always tabular."
-      },
-      "mono": {
-        "displayName": "Mono",
-        "purpose": "Paths and command flags (footer select, --continue)."
-      },
-      "key": {
-        "displayName": "Key cap",
-        "purpose": "1-9 shortcut caps on Switch buttons."
+      "stub-word": {
+        "displayName": "Stub Word",
+        "purpose": "The vertical Active on the yellow stub."
       }
     },
-    "shadows": [
+    "derivedColors": [
       {
-        "name": "card-contact",
-        "value": "none",
-        "lightValue": "0 1px 2px #0000000a",
-        "purpose": "Resting cards; light theme only."
+        "name": "rule",
+        "value": "color-mix(in srgb, var(--ink) 22%, transparent)",
+        "purpose": "Pass borders, usage divider, menu separators."
       },
       {
-        "name": "pop",
-        "value": "0 16px 36px -12px #000000c0,0 2px 6px #00000080",
-        "lightValue": "0 16px 36px -14px #00000033,0 2px 6px #0000000f",
-        "purpose": "Overflow menu and status toast only."
+        "name": "rule-strong",
+        "value": "color-mix(in srgb, var(--ink) 55%, transparent)",
+        "purpose": "Perforation, badge borders, dashed outlines, bottom bar top."
       },
       {
-        "name": "knob",
-        "value": "0 1px 2px #0000004d",
-        "purpose": "Switch knob."
+        "name": "dot",
+        "value": "color-mix(in srgb, var(--ink) 26%, transparent)",
+        "purpose": "Dot-grid field of the add slot."
       }
     ],
-    "motion": [
+    "textures": [
       {
-        "name": "ease",
-        "value": "cubic-bezier(.16,1,.3,1)",
-        "purpose": "Shared easing for ring, pop, toast, knob, meter fill."
+        "name": "beaded-rule",
+        "value": "radial-gradient(circle,currentColor 1.5px,transparent 2px) 28px 50%/56px 9px repeat-x, linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat; opacity .6",
+        "purpose": "Spec-sheet divider under the top bar."
       },
       {
-        "name": "active-ring",
-        "value": "view-transition group active-ring .45s var(--ease); root crossfade .18s",
-        "purpose": "Signature: the active ring travels to the newly active card on switch."
+        "name": "dot-grid",
+        "value": "radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/9px 9px",
+        "purpose": "Empty add slot."
+      },
+      {
+        "name": "barcode-block",
+        "value": "repeating-linear-gradient(180deg,var(--on-yellow) 0 3px,transparent 3px 5px,var(--on-yellow) 5px 6px,transparent 6px 9px,var(--on-yellow) 9px 11px,transparent 11px 13px,var(--on-yellow) 13px 14px,transparent 14px 17px); width 20px",
+        "purpose": "Authored block on the active stub only."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "pop",
+        "value": "0 14px 30px -14px #17242a73, 0 2px 4px #17242a1f",
+        "purpose": "Light scheme: pass menu and status toast only."
+      },
+      {
+        "name": "pop-dark",
+        "value": "0 14px 30px -12px #000000b8, 0 2px 4px #00000066",
+        "purpose": "Dark scheme: pass menu and status toast only."
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--ink); outline-offset: 2px",
+      "purpose": "Global keyboard focus."
+    },
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Default easing for movement."
+      },
+      {
+        "name": "active-band-slide",
+        "value": "view-transition-group(active-band) 0.5s ease-out-expo",
+        "purpose": "Signature: the yellow stub slides from the old pass to the new one on a switch."
+      },
+      {
+        "name": "root-crossfade",
+        "value": "0.18s",
+        "purpose": "Page crossfade during the switch view transition."
       },
       {
         "name": "menu-pop",
-        "value": ".14s var(--ease), from opacity 0 scale(.97) translateY(-2px)",
-        "purpose": "Overflow menu open."
+        "value": "0.14s ease-out-expo, from opacity 0 scale(.97) translateY(-2px), origin top right",
+        "purpose": "Pass menu opening."
       },
       {
         "name": "toast-slide",
-        "value": "opacity .2s, transform .35s var(--ease), from translateY(6px)",
-        "purpose": "Status toast in/out."
+        "value": "opacity 0.2s, transform translateY(6px) 0.35s ease-out-expo",
+        "purpose": "Status toast entering."
       },
       {
         "name": "meter-fill",
-        "value": "width .6s var(--ease)",
-        "purpose": "Meter fill changes."
-      },
-      {
-        "name": "meter-pulse",
-        "value": "1.4s ease-in-out infinite, opacity to .4",
-        "purpose": "Empty meters while usage is checking."
+        "value": "width 0.6s ease-out-expo",
+        "purpose": "Usage bars filling."
       },
       {
         "name": "switch-knob",
-        "value": "transform .25s var(--ease); track background .2s",
-        "purpose": "Switch toggle."
+        "value": "transform 0.25s ease-out-expo; track colour 0.2s",
+        "purpose": "Switch automatically toggling."
       },
       {
-        "name": "color-change",
-        "value": ".15s",
-        "purpose": "Hover background/border/colour on controls."
+        "name": "checking-pulse",
+        "value": "opacity to 0.4, 1.4s ease-in-out infinite",
+        "purpose": "Meter tracks while usage is being checked."
+      },
+      {
+        "name": "color-fade",
+        "value": "0.15s",
+        "purpose": "Button and field colour and border changes."
       },
       {
         "name": "busy-spin",
-        "value": ".7s linear infinite",
-        "purpose": "Busy spinner on a button."
+        "value": "rotate 0.7s linear infinite",
+        "purpose": "Busy button indicator."
       },
       {
         "name": "reduced-motion",
-        "value": "all animation and transition none",
-        "purpose": "prefers-reduced-motion: reduce disables everything, including the view transition."
+        "value": "all animation, transition and view transitions off; switch skips startViewTransition",
+        "purpose": "prefers-reduced-motion: reduce."
       }
     ],
     "breakpoints": [
       {
         "name": "narrow",
-        "value": "640px",
-        "purpose": "max-width: hides separator and unofficial note, static footer."
+        "value": "640px"
       },
       {
-        "name": "content-max",
-        "value": "1120px",
-        "purpose": "Gutter = max(16px, (100vw - 1120px)/2)."
+        "name": "measure",
+        "value": "1120px"
+      },
+      {
+        "name": "pass-min",
+        "value": "290px"
       }
     ]
   },
   "components": [
     {
-      "name": "Default Button",
-      "kind": "button",
-      "refersTo": "button",
-      "description": "Standard 32px button on card surface; used for Cancel, Keep, Open with --continue.",
-      "html": "<button class=\"ds-btn\">Open with <code>--continue</code></button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border-2,#363636);background:var(--surface,#111);color:var(--text,#ededed);font-family:Geist,system-ui,sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}.ds-btn:hover{background:var(--hover,#222)}.ds-btn:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}.ds-btn code{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px}"
-    },
-    {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Monochrome primary: text-coloured fill, ground-coloured label. Add account, Sign in.",
-      "html": "<button class=\"ds-btn-primary\">Add account</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--text,#ededed);background:var(--text,#ededed);color:var(--bg,#0a0a0a);font-family:Geist,system-ui,sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:background-color .15s}.ds-btn-primary:hover{background:color-mix(in srgb,var(--text,#ededed) 84%,var(--bg,#0a0a0a))}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}"
+      "description": "Ink-filled stamped button: Switch, Add account, Sign in.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Switch <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></button>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,color .15s} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-btn-primary{background:var(--ink);color:var(--bg)} .ds-btn-primary:hover{background:color-mix(in srgb,var(--ink) 84%,var(--bg))}"
     },
     {
-      "name": "Switch Button",
+      "name": "Outline Button",
       "kind": "button",
-      "refersTo": "button-block",
-      "description": "Full-width card action carrying its 1-9 key cap.",
-      "html": "<button class=\"ds-btn-block\">Switch<kbd class=\"ds-kbd\">2</kbd></button>",
-      "css": ".ds-btn-block{position:relative;display:flex;align-items:center;justify-content:center;width:240px;height:36px;border-radius:8px;border:1px solid var(--border-2,#363636);background:var(--surface,#111);color:var(--text,#ededed);font-family:Geist,system-ui,sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:background-color .15s}.ds-btn-block:hover{background:var(--hover,#222)}.ds-btn-block:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}.ds-kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:4px;border:1px solid var(--border-2,#363636);background:var(--raised,#171717);color:var(--text-2,#a1a1a1);font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;line-height:1}"
+      "refersTo": "button-outline",
+      "description": "Ink outline: Cancel, Keep, Open with --continue.",
+      "html": "<button class=\"ds-btn\">Keep</button>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,color .15s} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-btn:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}"
+    },
+    {
+      "name": "Active Account (disabled)",
+      "kind": "button",
+      "refersTo": "button-disabled",
+      "description": "The active pass's own action, a dashed state rather than a button.",
+      "html": "<button class=\"ds-btn ds-btn-off\" disabled>Active account</button>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,color .15s} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-btn-off{width:100%;height:38px;justify-content:flex-start;cursor:default;border-style:dashed;border-color:var(--rule-2);color:var(--ink-2)}"
     },
     {
       "name": "Danger Button",
       "kind": "button",
       "refersTo": "button-danger",
-      "description": "Destructive confirmation only (Remove).",
-      "html": "<button class=\"ds-btn-danger\">Remove</button>",
-      "css": ".ds-btn-danger{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;border:1px solid color-mix(in srgb,var(--red,#ff6b6b) 45%,transparent);background:var(--red-soft,#ff6b6b1a);color:var(--red,#ff6b6b);font-family:Geist,system-ui,sans-serif;font-size:13px;font-weight:500;cursor:pointer}.ds-btn-danger:hover{background:color-mix(in srgb,var(--red,#ff6b6b) 16%,transparent)}.ds-btn-danger:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}"
+      "description": "Remove only; pink border, soft pink fill.",
+      "html": "<button class=\"ds-btn ds-btn-danger\">Remove</button>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,color .15s} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-btn-danger{border-color:var(--pink);color:var(--pink-text);background:var(--pink-soft)}"
     },
     {
-      "name": "State Badges",
+      "name": "Badges",
       "kind": "chip",
       "refersTo": "badge",
-      "description": "Plain-word account states: Active, Next up, Available, Resting, Sign-in needed.",
-      "html": "<span class=\"ds-badge ds-active\">Active</span> <span class=\"ds-badge ds-next\">Next up</span> <span class=\"ds-badge\">Available</span> <span class=\"ds-badge ds-resting\">Resting · back at 23:40</span> <span class=\"ds-badge ds-signin\">Sign-in needed</span>",
-      "css": ".ds-badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:999px;border:1px solid var(--border,#242424);background:var(--raised,#171717);font-family:Geist,system-ui,sans-serif;font-size:12px;font-weight:500;color:var(--text-2,#a1a1a1);white-space:nowrap}.ds-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.ds-active{color:var(--accent-text,#6ea8fe);background:var(--accent-soft,#3b82f61f);border-color:color-mix(in srgb,var(--accent,#3b82f6) 35%,transparent)}.ds-next{color:var(--text,#ededed)}.ds-resting{color:var(--amber,#f2a93b);background:var(--amber-soft,#f2a93b1a);border-color:color-mix(in srgb,var(--amber,#f2a93b) 32%,transparent)}.ds-signin{color:var(--red,#ff6b6b);background:var(--red-soft,#ff6b6b1a);border-color:color-mix(in srgb,var(--red,#ff6b6b) 32%,transparent)}"
+      "description": "Account state: Active, Next up, Available, Resting, Sign-in needed.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-badge ds-active\">Active</span><span class=\"ds-badge ds-next\">Next up</span><span class=\"ds-badge\">Available</span><span class=\"ds-badge ds-rest\">Resting · back at 11:40 PM</span><span class=\"ds-badge ds-signin\">Sign-in needed</span></div>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-row{display:flex;flex-wrap:wrap;gap:8px} .ds-badge{display:inline-flex;align-items:center;gap:7px;height:22px;padding:0 8px;border:1px solid var(--rule-2);font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-badge::before{content:'';width:6px;height:6px;background:currentColor} .ds-active{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)} .ds-next{border-color:var(--ink);color:var(--ink)} .ds-rest{border-style:dashed;color:var(--ink)} .ds-signin{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-text)}"
     },
     {
-      "name": "Usage Meter",
-      "kind": "custom",
-      "refersTo": "meter-bar",
-      "description": "Session/Week meter; muted below 80%, amber from 80%, red at 100%.",
-      "html": "<div class=\"ds-meter\"><div class=\"ds-top\"><span>Session</span><span class=\"ds-val\">38%<small> · resets 23:10</small></span></div><div class=\"ds-bar\"><i style=\"width:38%\"></i></div><div class=\"ds-top\"><span>Week</span><span class=\"ds-val\">83%<small> · resets Tue 18:30</small></span></div><div class=\"ds-bar ds-high\"><i style=\"width:83%\"></i></div><div class=\"ds-top\"><span>Session</span><span class=\"ds-val\">100%</span></div><div class=\"ds-bar ds-full\"><i style=\"width:100%\"></i></div></div>",
-      "css": ".ds-meter{width:240px;font-family:Geist,system-ui,sans-serif;}.ds-top{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 6px;font-size:13px;color:var(--text-2,#a1a1a1)}.ds-val{font-weight:500;color:var(--text,#ededed);font-variant-numeric:tabular-nums}.ds-val small{font-size:12px;font-weight:400;color:var(--text-2,#a1a1a1)}.ds-bar{height:4px;border-radius:999px;background:var(--track,#262626);overflow:hidden}.ds-bar i{display:block;height:100%;border-radius:inherit;background:var(--text-2,#a1a1a1);transition:width .6s cubic-bezier(.16,1,.3,1)}.ds-high i{background:var(--amber,#f2a93b)}.ds-full i{background:var(--red,#ff6b6b)}"
-    },
-    {
-      "name": "Account Card",
+      "name": "The Pass",
       "kind": "card",
-      "refersTo": "card",
-      "description": "Equal-anatomy account card; the active one carries the 2px blue ring.",
-      "html": "<div class=\"ds-card\"><span class=\"ds-ring\"></span><p class=\"ds-name\">work</p><p class=\"ds-email\">sam@acme.example · Max</p><div class=\"ds-usage\">Session 38%</div></div>",
-      "css": ".ds-card{position:relative;display:flex;flex-direction:column;gap:4px;width:256px;padding:16px;background:var(--surface,#111);border:1px solid var(--border,#242424);border-radius:12px;box-shadow:var(--card-shadow,none);font-family:Geist,system-ui,sans-serif;color:var(--text,#ededed)}.ds-ring{position:absolute;inset:-1px;border:2px solid var(--accent,#3b82f6);border-radius:12px;pointer-events:none}.ds-name{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}.ds-email{margin:0;font-size:13px;color:var(--text-2,#a1a1a1)}.ds-usage{margin-top:10px;padding-top:14px;border-top:1px solid var(--border,#242424);font-size:13px;color:var(--text-2,#a1a1a1)}"
+      "refersTo": "pass",
+      "description": "Signature: account pass with numbered meters and a 48px stub; the active stub is yellow with a vertical word and barcode block.",
+      "html": "<div class=\"ds-pass\"><div class=\"ds-body\"><div class=\"ds-name\">work</div><div class=\"ds-email\">sam@acme.example · Max</div><div class=\"ds-usage\"><div class=\"ds-m\"><span class=\"ds-micro\"><b>01</b>Session</span><span class=\"ds-num\">38<small>%</small></span><div class=\"ds-bar\"><i style=\"width:38%\"></i></div></div><div class=\"ds-m ds-full\"><span class=\"ds-micro\"><b>02</b>Week</span><span class=\"ds-num\">100<small>%</small></span><div class=\"ds-bar\"><i style=\"width:100%\"></i></div></div></div></div><div class=\"ds-stub\"><span class=\"ds-key\">1</span><span class=\"ds-word\">Active</span><span class=\"ds-code\"></span></div></div>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-pass{display:grid;grid-template-columns:minmax(0,1fr) 48px;width:300px;background:var(--paper);border:1px solid var(--rule-2);color:var(--ink);font-family:var(--sans)} .ds-body{display:flex;flex-direction:column;gap:6px;padding:16px} .ds-name{font-size:20px;font-weight:600;font-stretch:104%;line-height:1.15;letter-spacing:-.01em} .ds-email{font-size:12.5px;color:var(--ink-2)} .ds-usage{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;padding-top:14px;border-top:1px solid var(--rule);container-type:inline-size} .ds-m{display:grid;gap:6px} .ds-micro{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-micro b{margin-right:8px;color:var(--ink)} .ds-num{font-size:min(56px,25cqi);font-weight:500;font-stretch:84%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums} .ds-num small{margin-left:2px;font-size:.38em;letter-spacing:0;color:var(--ink-2)} .ds-bar{height:6px;background:var(--panel)} .ds-bar i{display:block;height:100%;background:var(--ink)} .ds-full .ds-bar i{background:var(--pink)} .ds-full .ds-num,.ds-full .ds-num small{color:var(--pink-text)} .ds-stub{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0;background:var(--yellow);border-left:1.5px dashed var(--rule-2)} .ds-key{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--on-yellow);color:var(--on-yellow);font-size:14px;font-weight:600} .ds-word{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--on-yellow)} .ds-code{flex:1;width:20px;min-height:36px;background:repeating-linear-gradient(180deg,var(--on-yellow) 0 3px,transparent 3px 5px,var(--on-yellow) 5px 6px,transparent 6px 9px,var(--on-yellow) 9px 11px,transparent 11px 13px,var(--on-yellow) 13px 14px,transparent 14px 17px)}"
     },
     {
       "name": "Select",
       "kind": "input",
       "refersTo": "input",
-      "description": "32px select with custom chevron; browser profile and recent folder.",
-      "html": "<select class=\"ds-select\"><option>Chrome · Work</option><option>No browser profile</option></select>",
-      "css": ".ds-select{appearance:none;height:32px;width:240px;padding:0 30px 0 10px;border-radius:8px;border:1px solid var(--border-2,#363636);background:var(--surface,#111) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238f8f94' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E\") no-repeat right 9px center/14px;color:var(--text,#ededed);font-family:Geist,system-ui,sans-serif;font-size:13px;cursor:pointer;transition:border-color .15s}.ds-select:hover{border-color:color-mix(in srgb,var(--text-2,#a1a1a1) 60%,transparent)}.ds-select:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}"
+      "description": "Square field on frost fill; ink border on hover and focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-micro\"><b>03</b>Browser profile</span><select class=\"ds-select\"><option>Chrome · Work</option></select></label>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-field{display:grid;gap:6px;width:260px;font-family:var(--sans)} .ds-micro{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-micro b{margin-right:8px;color:var(--ink)} .ds-select{appearance:none;height:32px;padding:0 30px 0 10px;border-radius:2px;border:1px solid var(--rule-2);background:var(--field) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236f878e' stroke-width='1.75' stroke-linecap='square'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E\") no-repeat right 9px center/14px;color:var(--ink);font:13px var(--sans);transition:border-color .15s} .ds-select:hover,.ds-select:focus{border-color:var(--ink)} .ds-select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
     },
     {
       "name": "Switch",
-      "kind": "input",
+      "kind": "custom",
       "refersTo": "switch",
-      "description": "Switch automatically toggle; blue only when on.",
-      "html": "<label class=\"ds-switch\"><input type=\"checkbox\" role=\"switch\" checked> Switch automatically</label>",
-      "css": ".ds-switch{display:inline-flex;align-items:center;gap:10px;font-family:Geist,system-ui,sans-serif;font-size:13px;font-weight:500;color:var(--text,#ededed);cursor:pointer}.ds-switch input{appearance:none;margin:0;width:32px;height:18px;border-radius:999px;background:var(--border-2,#363636);position:relative;cursor:pointer;transition:background-color .2s}.ds-switch input::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0000004d;transition:transform .25s cubic-bezier(.16,1,.3,1)}.ds-switch input:checked{background:var(--accent,#3b82f6)}.ds-switch input:checked::after{transform:translateX(14px)}.ds-switch input:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}"
+      "description": "Square toggle; yellow when on.",
+      "html": "<label class=\"ds-sw\"><input type=\"checkbox\" role=\"switch\" checked><span>On</span></label>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-sw{display:inline-flex;align-items:center;gap:10px;font:500 22px/1 var(--sans);color:var(--ink)} .ds-sw input{appearance:none;margin:0;width:38px;height:20px;border:1.5px solid var(--ink);border-radius:2px;position:relative;cursor:pointer;transition:background-color .2s} .ds-sw input::after{content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;background:var(--ink);transition:transform .25s var(--ease)} .ds-sw input:checked{background:var(--yellow);border-color:var(--on-yellow)} .ds-sw input:checked::after{background:var(--on-yellow);transform:translateX(18px)} .ds-sw input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
     },
     {
-      "name": "Overflow Menu",
-      "kind": "nav",
-      "refersTo": "menu",
-      "description": "Per-card popover menu with a separated danger item.",
-      "html": "<ul class=\"ds-menu\"><li><button>Rename</button></li><li><button>Move left</button></li><li><hr></li><li><button class=\"ds-danger\">Remove from this computer</button></li></ul>",
-      "css": ".ds-menu{min-width:232px;margin:0;padding:4px;list-style:none;background:var(--raised,#171717);border:1px solid var(--border-2,#363636);border-radius:10px;box-shadow:var(--pop-shadow,0 16px 36px -12px #000000c0,0 2px 6px #00000080)}.ds-menu button{display:flex;align-items:center;width:100%;height:32px;padding:0 10px;border:0;border-radius:6px;background:none;color:var(--text,#ededed);font-family:Geist,system-ui,sans-serif;font-size:13px;text-align:left;cursor:pointer}.ds-menu button:hover,.ds-menu button:focus-visible{background:var(--hover,#222);outline:none}.ds-menu .ds-danger{color:var(--red,#ff6b6b)}.ds-menu hr{margin:4px -4px;border:0;border-top:1px solid var(--border,#242424)}"
+      "name": "Add Slot",
+      "kind": "card",
+      "refersTo": "add-slot",
+      "description": "Empty slot: dashed border over a dot grid.",
+      "html": "<button class=\"ds-add\"><span class=\"ds-plus\">+</span><span class=\"ds-t\">Add account</span><span class=\"ds-s\">Sign in to another Claude account once on this computer.</span></button>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-add{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;width:300px;min-height:152px;padding:20px 24px 24px;border:1px dashed var(--rule-2);background:radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/9px 9px;color:var(--ink-2);font:13px var(--sans);cursor:pointer} .ds-add:hover{background-color:color-mix(in srgb,var(--paper) 72%,transparent)} .ds-plus{display:grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:18px} .ds-t{padding:1px 6px;background:var(--bg);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)} .ds-s{flex-basis:100%;max-width:30ch;text-align:center} .ds-s{padding:1px 6px}"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Inverted ink status message with the Pop shadow.",
+      "html": "<p class=\"ds-toast\">Switched to personal.</p>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-toast{display:inline-block;margin:0;padding:10px 14px;border-radius:2px;background:var(--ink);color:var(--bg);box-shadow:var(--pop);font:13px/1.5 var(--sans)}"
     }
   ],
   "narrative": {
-    "northStar": "The Quiet Utility",
-    "overview": "claude-switch is a small local tool built to the category standard: the neutral, hairline, near-monochrome register of Vercel, Linear and Raycast, played straight. Nothing in the window is a metaphor. Accounts are cards with identical anatomy laid side by side at equal weight, so session and week usage compare at a glance and the switch is one click (or one key, 1 to 9) away. The visual system exists to make three facts legible: which account is active, how full each one is, and when each resets.\n\nDensity is moderate and even. One sans family (Geist) carries every word of interface text with tabular figures for numbers; Geist Mono appears only for paths, command flags and key caps. Colour is held back so that the few places it appears carry meaning: blue marks the active account and keyboard focus, amber and red speak only about limits and failure. Both system themes are first-class; every token has a dark and a light value and the window follows `prefers-color-scheme`.\n\nMotion is functional and short. The one signature move is the active ring travelling from the old card to the new one on a switch. Everything else is a quick fade, pop or slide, and all of it stops under reduced motion.",
+    "northStar": "The Race Pass",
+    "overview": "**Creative North Star: \"The Race Pass\"**\n\nEvery account is a pass torn from the same ticket stock: a column of equal weight, its usage set as big squared numerals, ending in a stub behind a dashed perforation. The window reads like a technical spec sheet, with ink on ice paper, tiny tracked micro-labels, numbered specs, beaded hairline rules and dot-grid fields. One electric yellow marks the one thing that matters most, which account is active, and on a switch that yellow stub slides across to the new pass.\n\nThe visual language comes from an aerospace racing identity the user pinned as reference (ice paper, teal stock, ink, one electric yellow, rare pink, squared sans, micro-labels, beaded rules, boxed numbers, ticket stubs, dot grids). Only that language transfers. None of the reference's names, marks, badges or copy appear, and the words stay plain: Switch, Active, Available, Resting, Next up, Sign-in needed.\n\nDensity is moderate: a single page, a 1120px measure, passes in an auto-fill grid so every account's limits sit side by side and compare at a glance. Light and dark are both first-class: ice ground with teal passes in light, teal ink ground with lighter teal passes in dark. Flat paper everywhere; shadows exist only on things that float above the page.",
     "keyCharacteristics": [
-      "Equal-weight account cards in an auto-fill grid, same anatomy every time.",
-      "Neutral greys with hairline borders; one blue accent with a fixed job list.",
-      "Monochrome primary buttons (text-coloured fill), never blue.",
-      "Plain-word states: Active, Next up, Available, Resting, Sign-in needed.",
-      "Dark and light themes from the same token names.",
-      "One signature motion: the active ring moves on switch."
+      "Accounts as passes, side by side at equal weight; nothing ranks one account above another except the yellow stub.",
+      "Saira for everything, its width axis doing the work: condensed numerals, squared-off wordmark, normal text.",
+      "11px tracked uppercase micro-labels with numbered specs (01 Session, 02 Week, 03 Browser profile).",
+      "Squared corners: 0 on paper (passes, badges, boxes), 2px on controls.",
+      "Yellow for the active account, pink for trouble, ink for everything else."
     ],
     "rules": [
       {
-        "name": "The Four Jobs Rule",
-        "body": "Blue does exactly four things: marks the active account (ring and badge), shows keyboard focus, fills the switch when on, and tints text selection. It never fills a button, never decorates, never marks hover.",
+        "name": "The One Yellow Rule",
+        "body": "Yellow means \"this is the active account\" and nothing else: the active stub, the Active badge, the on state of Switch automatically, and selection. Never use it for emphasis, hover or decoration.",
         "section": "colors"
       },
       {
-        "name": "The Monochrome Primary Rule",
-        "body": "The primary button is filled with the text colour and labelled in the ground colour. Emphasis comes from contrast, not hue.",
+        "name": "The Pink Is Trouble Rule",
+        "body": "Pink appears only for limits at 80% or more (bar turns pink at 80%, the numeral too at 100%), sign-in problems, and destructive actions. A screen with nothing wrong shows no pink.",
         "section": "colors"
       },
       {
-        "name": "The Limits Speak in Warm Colours Rule",
-        "body": "Amber and red only ever report a limit or a failure: amber at 80% and up or a resting account, red at 100%, a needed sign-in, an error, or a destructive action. Below 80% a meter is muted grey, not green.",
-        "section": "colors"
-      },
-      {
-        "name": "The Tabular Figures Rule",
-        "body": "Every percentage and count uses tabular figures so meters line up across cards.",
+        "name": "The Width Axis Rule",
+        "body": "Contrast between roles comes from font-stretch and tracking within Saira. Do not add a second family or a system display face.",
         "section": "typography"
       },
       {
-        "name": "The Mono Is for Typing Rule",
-        "body": "Geist Mono appears only for paths, command flags and key caps; never for headings, labels or numbers.",
+        "name": "The Numbered Spec Rule",
+        "body": "Data on a pass is labelled as numbered specs (01 Session, 02 Week, 03 Browser profile). Micro-labels name data; they never sit above a heading as a decorative kicker.",
         "section": "typography"
       },
       {
-        "name": "The Only Floaters Cast Shadows Rule",
-        "body": "A shadow means \"this is above the page\". Menus and the toast get one; cards, buttons and inputs do not (beyond the light-theme contact shadow on cards).",
+        "name": "The Paper Stays Flat Rule",
+        "body": "A shadow means \"this floats above the page\". Passes are paper on the table and never get one.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** keep every account card the same anatomy and width; the grid decides columns (min 256px).",
-      "**Do** reserve blue for the active account, keyboard focus, the switch's on state and selection.",
-      "**Do** fill primary buttons with the text colour, never the accent.",
-      "**Do** colour meters by threshold only: muted below 80%, amber from 80%, red at 100%.",
-      "**Do** name states in plain words: Active, Next up, Available, Resting, Sign-in needed.",
-      "**Do** use tabular figures for every percentage and count.",
-      "**Do** define every colour for both dark and light themes under the same token name.",
-      "**Do** keep the ring transition as the only expressive motion, and turn all motion off under reduced motion.",
-      "**Do** keep the \"Unofficial\" note visible in the header on desktop widths."
+      "Do give every account the same pass at the same size, side by side; only the yellow stub marks the active one.",
+      "Do keep yellow to the active account, the switch's on state and selection, and pink to limits at 80%+, sign-in problems and destructive actions.",
+      "Do set usage as condensed display numerals (width 84%, tabular) with a numbered micro-label and a 6px bar.",
+      "Do use Saira for every role and vary it with the width axis and tracking.",
+      "Do keep corners at 0 on paper and 2px on controls, and draw with hairlines, dashed perforations, beaded rules and dot grids.",
+      "Do keep the words plain: Switch, Active, Available, Next up, Resting, Sign-in needed.",
+      "Do define every colour for both schemes (ice light, teal ink dark) and turn all motion off under reduced motion."
     ],
     "donts": [
-      "**Don't** use Anthropic's logo, wordmark or brand marks, or anything that implies an official product.",
-      "**Don't** bring back the switchboard metaphor: no jacks, sockets, patch cords, plugs, brass or walnut, and no \"connected/patched\" vocabulary.",
-      "**Don't** add avatar circles or initials to accounts; the name and email identify them.",
-      "**Don't** use blue on buttons, hover states, or decoration.",
-      "**Don't** colour a healthy meter green; green is only the Claude Code running dot.",
-      "**Don't** add shadows to cards in dark or to buttons and inputs in either theme.",
-      "**Don't** use mono for headings, labels or numbers.",
-      "**Don't** add dashboard chrome (side navigation, charts, stat tiles) around the cards."
+      "Don't use Anthropic's logo, brand marks or anything implying an official product.",
+      "Don't copy the reference identity's names, marks, badges or text; only its visual language carries over.",
+      "Don't use a switchboard, telephone or patch-cable metaphor.",
+      "Don't bring back the previous Geist/Vercel-era tokens (neutral grey and #0a0a0a grounds, blue accent, amber, green).",
+      "Don't round cards or passes, or use pill shapes.",
+      "Don't put soft generic shadows on passes; Pop is for the menu and toast only.",
+      "Don't use yellow for emphasis or pink for decoration.",
+      "Don't put micro-labels above headings as kickers or eyebrows."
     ]
   }
 }

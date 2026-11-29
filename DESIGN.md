@@ -2,370 +2,361 @@
 name: claude-switch
 description: An unofficial local window for switching the Claude account Claude Code uses, one click or one key.
 colors:
-  accent: "#3b82f6"
-  accent-text: "#6ea8fe"
-  accent-soft: "#3b82f61f"
-  amber: "#f2a93b"
-  amber-soft: "#f2a93b1a"
-  red: "#ff6b6b"
-  red-soft: "#ff6b6b1a"
-  green: "#3fb950"
-  bg: "#0a0a0a"
-  surface: "#111111"
-  raised: "#171717"
-  hover: "#222222"
-  track: "#262626"
-  border: "#242424"
-  border-2: "#363636"
-  text: "#ededed"
-  text-2: "#a1a1a1"
+  ice: "#d3e7eb"
+  teal-stock: "#c1dee4"
+  frost-field: "#dbedf0"
+  teal-panel: "#a8d0d8"
+  ink: "#17242a"
+  ink-muted: "#44585f"
+  electric-yellow: "#f2ee1c"
+  on-yellow: "#17242a"
+  signal-pink: "#e0529b"
+  signal-pink-text: "#a8195a"
+  signal-pink-soft: "#e0529b1f"
+  toast-error: "#ff9ccb"
+  ice-dark: "#0d2226"
+  teal-stock-dark: "#14343a"
+  frost-field-dark: "#0f292e"
+  teal-panel-dark: "#1f4a51"
+  ink-dark: "#d6ecef"
+  ink-muted-dark: "#93b6bd"
+  signal-pink-dark: "#ff5fa8"
+  signal-pink-text-dark: "#ff8cc4"
+  signal-pink-soft-dark: "#ff5fa81f"
+  toast-error-dark: "#a8195a"
 typography:
-  title-page:
-    fontFamily: "Geist, system-ui, -apple-system, Segoe UI, sans-serif"
+  display:
+    fontFamily: "Saira, Segoe UI, system-ui, sans-serif"
+    fontSize: "min(56px, 25cqi)"
+    fontWeight: 500
+    lineHeight: 0.95
+    letterSpacing: "-0.03em"
+    fontFeature: "tnum"
+    fontVariation: "'wdth' 84"
+  headline:
+    fontFamily: "Saira, Segoe UI, system-ui, sans-serif"
+    fontSize: "34px"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.025em"
+    fontVariation: "'wdth' 104"
+  title:
+    fontFamily: "Saira, Segoe UI, system-ui, sans-serif"
     fontSize: "20px"
     fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: "-0.015em"
-  title-card:
-    fontFamily: "Geist, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "15px"
-    fontWeight: 600
-    lineHeight: 1.35
+    lineHeight: 1.15
     letterSpacing: "-0.01em"
+    fontVariation: "'wdth' 104"
+  spec-value:
+    fontFamily: "Saira, Segoe UI, system-ui, sans-serif"
+    fontSize: "22px"
+    fontWeight: 500
+    lineHeight: 1
+    fontFeature: "tnum"
+  wordmark:
+    fontFamily: "Saira, Segoe UI, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 600
+    letterSpacing: "0.01em"
+    fontVariation: "'wdth' 112"
   body:
-    fontFamily: "Geist, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Saira, Segoe UI, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.5
-  body-ui:
-    fontFamily: "Geist, system-ui, -apple-system, Segoe UI, sans-serif"
+  body-small:
+    fontFamily: "Saira, Segoe UI, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 400
     lineHeight: 1.5
-  label:
-    fontFamily: "Geist, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "12px"
-    fontWeight: 500
-    lineHeight: 1.5
-  figure:
-    fontFamily: "Geist, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "13px"
-    fontWeight: 500
-    fontFeature: "tnum"
-  mono:
-    fontFamily: "Geist Mono, ui-monospace, SF Mono, Cascadia Mono, monospace"
-    fontSize: "12px"
-    fontWeight: 400
-  key:
-    fontFamily: "Geist Mono, ui-monospace, SF Mono, Cascadia Mono, monospace"
-    fontSize: "11px"
-    fontWeight: 500
-    lineHeight: 1
-rounded:
-  key: "4px"
-  item: "6px"
-  control: "8px"
-  popover: "10px"
-  card: "12px"
-  pill: "999px"
-spacing:
-  "4": "4px"
-  "6": "6px"
-  "8": "8px"
-  "10": "10px"
-  "12": "12px"
-  "14": "14px"
-  "16": "16px"
-  "20": "20px"
-  "24": "24px"
-  "32": "32px"
-components:
   button:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.control}"
-    padding: "0 12px"
-    height: "32px"
-  button-hover:
-    backgroundColor: "{colors.hover}"
+    fontFamily: "Saira, Segoe UI, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+    letterSpacing: "0.08em"
+  label:
+    fontFamily: "Saira, Segoe UI, system-ui, sans-serif"
+    fontSize: "11px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0.1em"
+  stub-word:
+    fontFamily: "Saira, Segoe UI, system-ui, sans-serif"
+    fontSize: "11px"
+    fontWeight: 700
+    letterSpacing: "0.24em"
+rounded:
+  none: "0px"
+  sm: "2px"
+spacing:
+  xs: "6px"
+  sm: "8px"
+  md: "14px"
+  lg: "16px"
+  xl: "24px"
+  xxl: "32px"
+  stub: "48px"
+components:
   button-primary:
-    backgroundColor: "{colors.text}"
-    textColor: "{colors.bg}"
-    rounded: "{rounded.control}"
-    padding: "0 12px"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.ice}"
+    typography: "{typography.button}"
+    rounded: "{rounded.sm}"
+    padding: "0 14px"
     height: "32px"
-  button-ghost:
+  button-outline:
     backgroundColor: "transparent"
-    textColor: "{colors.text-2}"
-    rounded: "{rounded.control}"
-    height: "32px"
-    width: "32px"
-  button-ghost-hover:
-    backgroundColor: "{colors.hover}"
-    textColor: "{colors.text}"
-  button-danger:
-    backgroundColor: "{colors.red-soft}"
-    textColor: "{colors.red}"
-    rounded: "{rounded.control}"
-    padding: "0 12px"
+    textColor: "{colors.ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.sm}"
+    padding: "0 14px"
     height: "32px"
   button-block:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.control}"
-    height: "36px"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.ice}"
+    typography: "{typography.button}"
+    rounded: "{rounded.sm}"
+    padding: "0 14px"
+    height: "38px"
     width: "100%"
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.card}"
+  button-disabled:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.button}"
+    rounded: "{rounded.sm}"
+    height: "38px"
+  button-danger:
+    backgroundColor: "{colors.signal-pink-soft}"
+    textColor: "{colors.signal-pink-text}"
+    typography: "{typography.button}"
+    rounded: "{rounded.sm}"
+    padding: "0 14px"
+    height: "32px"
+  pass:
+    backgroundColor: "{colors.teal-stock}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
     padding: "16px"
+  pass-stub-active:
+    backgroundColor: "{colors.electric-yellow}"
+    textColor: "{colors.on-yellow}"
+    typography: "{typography.stub-word}"
+    rounded: "{rounded.none}"
+    width: "48px"
+  key-box:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    size: "30px"
   badge:
-    backgroundColor: "{colors.raised}"
-    textColor: "{colors.text-2}"
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-muted}"
     typography: "{typography.label}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.none}"
     padding: "0 8px"
     height: "22px"
   badge-active:
-    backgroundColor: "{colors.accent-soft}"
-    textColor: "{colors.accent-text}"
-  badge-next:
-    textColor: "{colors.text}"
-  badge-resting:
-    backgroundColor: "{colors.amber-soft}"
-    textColor: "{colors.amber}"
+    backgroundColor: "{colors.electric-yellow}"
+    textColor: "{colors.on-yellow}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    height: "22px"
   badge-signin:
-    backgroundColor: "{colors.red-soft}"
-    textColor: "{colors.red}"
-  meter-bar:
-    backgroundColor: "{colors.track}"
-    rounded: "{rounded.pill}"
-    height: "4px"
-  meter-fill:
-    backgroundColor: "{colors.text-2}"
-  meter-fill-high:
-    backgroundColor: "{colors.amber}"
-  meter-fill-full:
-    backgroundColor: "{colors.red}"
+    backgroundColor: "{colors.signal-pink-soft}"
+    textColor: "{colors.signal-pink-text}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    height: "22px"
   input:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.text}"
-    typography: "{typography.body-ui}"
-    rounded: "{rounded.control}"
+    backgroundColor: "{colors.frost-field}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-small}"
+    rounded: "{rounded.sm}"
     padding: "0 10px"
     height: "32px"
-  switch:
-    backgroundColor: "{colors.border-2}"
-    rounded: "{rounded.pill}"
-    width: "32px"
-    height: "18px"
-  switch-on:
-    backgroundColor: "{colors.accent}"
+  meter-bar:
+    backgroundColor: "{colors.teal-panel}"
+    height: "6px"
   menu:
-    backgroundColor: "{colors.raised}"
-    rounded: "{rounded.popover}"
+    backgroundColor: "{colors.frost-field}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
     padding: "4px"
-  menu-item:
-    textColor: "{colors.text}"
-    typography: "{typography.body-ui}"
-    rounded: "{rounded.item}"
-    padding: "0 10px"
-    height: "32px"
+    width: "236px"
   toast:
-    backgroundColor: "{colors.raised}"
-    textColor: "{colors.text}"
-    typography: "{typography.body-ui}"
-    rounded: "{rounded.popover}"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.ice}"
+    typography: "{typography.body-small}"
+    rounded: "{rounded.sm}"
     padding: "10px 14px"
-  kbd:
-    backgroundColor: "{colors.raised}"
-    textColor: "{colors.text-2}"
-    typography: "{typography.key}"
-    rounded: "{rounded.key}"
-    height: "18px"
 ---
 
 # Design System: claude-switch
 
 ## Overview
 
-**Creative North Star: "The Quiet Utility"**
+**Creative North Star: "The Race Pass"**
 
-claude-switch is a small local tool built to the category standard: the neutral, hairline, near-monochrome register of Vercel, Linear and Raycast, played straight. Nothing in the window is a metaphor. Accounts are cards with identical anatomy laid side by side at equal weight, so session and week usage compare at a glance and the switch is one click (or one key, 1 to 9) away. The visual system exists to make three facts legible: which account is active, how full each one is, and when each resets.
+Every account is a pass torn from the same ticket stock: a column of equal weight, its usage set as big squared numerals, ending in a stub behind a dashed perforation. The window reads like a technical spec sheet, with ink on ice paper, tiny tracked micro-labels, numbered specs, beaded hairline rules and dot-grid fields. One electric yellow marks the one thing that matters most, which account is active, and on a switch that yellow stub slides across to the new pass.
 
-Density is moderate and even. One sans family (Geist) carries every word of interface text with tabular figures for numbers; Geist Mono appears only for paths, command flags and key caps. Colour is held back so that the few places it appears carry meaning: blue marks the active account and keyboard focus, amber and red speak only about limits and failure. Both system themes are first-class; every token has a dark and a light value and the window follows `prefers-color-scheme`.
+The visual language comes from an aerospace racing identity the user pinned as reference (ice paper, teal stock, ink, one electric yellow, rare pink, squared sans, micro-labels, beaded rules, boxed numbers, ticket stubs, dot grids). Only that language transfers. None of the reference's names, marks, badges or copy appear, and the words stay plain: Switch, Active, Available, Resting, Next up, Sign-in needed.
 
-Motion is functional and short. The one signature move is the active ring travelling from the old card to the new one on a switch. Everything else is a quick fade, pop or slide, and all of it stops under reduced motion.
+Density is moderate: a single page, a 1120px measure, passes in an auto-fill grid so every account's limits sit side by side and compare at a glance. Light and dark are both first-class: ice ground with teal passes in light, teal ink ground with lighter teal passes in dark. Flat paper everywhere; shadows exist only on things that float above the page.
 
 **Key Characteristics:**
-- Equal-weight account cards in an auto-fill grid, same anatomy every time.
-- Neutral greys with hairline borders; one blue accent with a fixed job list.
-- Monochrome primary buttons (text-coloured fill), never blue.
-- Plain-word states: Active, Next up, Available, Resting, Sign-in needed.
-- Dark and light themes from the same token names.
-- One signature motion: the active ring moves on switch.
+- Accounts as passes, side by side at equal weight; nothing ranks one account above another except the yellow stub.
+- Saira for everything, its width axis doing the work: condensed numerals, squared-off wordmark, normal text.
+- 11px tracked uppercase micro-labels with numbered specs (01 Session, 02 Week, 03 Browser profile).
+- Squared corners: 0 on paper (passes, badges, boxes), 2px on controls.
+- Yellow for the active account, pink for trouble, ink for everything else.
 
 ## Colors
 
-A near-black (or off-white) neutral ramp with one blue accent and two warning hues reserved for limits and errors. Frontmatter values are the dark theme; the light theme redefines the same names under `prefers-color-scheme: light`.
+A cool two-scheme palette of ice and teal paper with ink, broken by exactly one electric yellow and one signal pink.
 
 ### Primary
-- **Switch Blue** (accent): the active account's 2px ring, the on state of the Switch automatically switch, the keyboard focus outline, and the text-selection tint (32% mix). Light: #2563eb.
-- **Active Badge Blue** (accent-text): text and dot of the Active badge only. Light: #1d4ed8.
-- **Blue Wash** (accent-soft): fill of the Active badge. Light: #2563eb12.
+- **Electric Yellow** (electric-yellow): the active account. The active pass's stub, the Active badge, the Switch automatically switch when on, and text selection. Ink sits on it (on-yellow), in both schemes; the yellow itself does not change between schemes.
 
 ### Secondary
-- **Limit Amber** (amber): Resting badge, and meter fills at 80% or more. Light: #9a5800 (darkened for contrast on white).
-- **Amber Wash** (amber-soft): Resting badge fill. Light: #f2a93b24.
-
-### Tertiary
-- **Error Red** (red): Sign-in needed badge, meter fills at 100%, danger buttons and menu items, error toast text. Light: #cf222e.
-- **Red Wash** (red-soft): Sign-in needed badge fill and danger button fill. Light: #cf222e12.
-- **Running Green** (green): the 7px dot before "Claude Code: n sessions running" in the footer, and nothing else. Light: #1a7f37.
+- **Signal Pink** (signal-pink, signal-pink-dark): trouble. Meter fills at 80% and above, the Sign-in needed badge border, the danger button and menu item. Its text partner (signal-pink-text, signal-pink-text-dark) carries pink words and full (100%) numerals; the soft tint (signal-pink-soft, 12% alpha) fills danger buttons and the sign-in badge.
 
 ### Neutral
-- **Ground** (bg): page, header and sticky footer background; also the text colour on primary buttons. Light: #fafafa.
-- **Card Surface** (surface): cards, default buttons, inputs and selects. Light: #ffffff.
-- **Raised** (raised): menus, toast, badges, key caps, read-only inputs. Light: #ffffff.
-- **Hover** (hover): hover fill for buttons, ghost buttons and menu items. Light: #f2f2f3.
-- **Track** (track): empty meter track. Light: #ececed.
-- **Hairline** (border): card borders, header and footer rules, the divider above usage. Light: #e6e6e8.
-- **Control Edge** (border-2): button and input borders, menu border, dashed Add tile, switch off state, the inactive status dot. Light: #d6d6d9.
-- **Ink** (text): primary text and the primary-button fill. Light: #171717.
-- **Muted Ink** (text-2): secondary text, labels, meter fills below 80%, ghost buttons, icons. Light: #5e5e63.
+- **Ice** (ice / ice-dark): the page ground, the sticky bottom bar, and the text colour of ink-filled buttons and the toast.
+- **Teal Stock** (teal-stock / teal-stock-dark): pass paper, the open add form.
+- **Frost Field** (frost-field / frost-field-dark): inputs, selects and the floating menu.
+- **Teal Panel** (teal-panel / teal-panel-dark): meter tracks, menu hover, ghost button hover, read-only inputs.
+- **Ink** (ink / ink-dark): text, primary buttons, outlines, key boxes, meter fills below 80%, the focus ring.
+- **Muted Ink** (ink-muted / ink-muted-dark): micro-labels, emails, hints, unit signs, disabled text.
+- **Rules** (derived, not stored as hex): hairline at ink 22% (pass borders, the usage divider), strong rule at ink 55% (perforation, badge borders, dashed outlines, bottom bar top), dot at ink 26% (the dot grid). All are `color-mix` of the current ink, so they follow the scheme.
+- **Toast Error** (toast-error / toast-error-dark): error text inside the ink toast, a pink tuned for contrast on the inverted surface.
 
 ### Named Rules
-**The Four Jobs Rule.** Blue does exactly four things: marks the active account (ring and badge), shows keyboard focus, fills the switch when on, and tints text selection. It never fills a button, never decorates, never marks hover.
+**The One Yellow Rule.** Yellow means "this is the active account" and nothing else: the active stub, the Active badge, the on state of Switch automatically, and selection. Never use it for emphasis, hover or decoration.
 
-**The Monochrome Primary Rule.** The primary button is filled with the text colour and labelled in the ground colour. Emphasis comes from contrast, not hue.
-
-**The Limits Speak in Warm Colours Rule.** Amber and red only ever report a limit or a failure: amber at 80% and up or a resting account, red at 100%, a needed sign-in, an error, or a destructive action. Below 80% a meter is muted grey, not green.
+**The Pink Is Trouble Rule.** Pink appears only for limits at 80% or more (bar turns pink at 80%, the numeral too at 100%), sign-in problems, and destructive actions. A screen with nothing wrong shows no pink.
 
 ## Typography
 
-**Display Font:** none; the window has no display tier.
-**Body Font:** Geist (variable, self-hosted woff2), with system-ui, -apple-system, Segoe UI, sans-serif
-**Label/Mono Font:** Geist Mono (self-hosted), with ui-monospace, SF Mono, Cascadia Mono, monospace
+**Display Font:** Saira (variable, wght 100–900, wdth 50–125, self-hosted woff2), falling back to Segoe UI, system-ui, sans-serif
+**Body Font:** Saira
+**Label Font:** Saira
 
-**Character:** A single neutral grotesque at small, tight sizes, the Vercel register. Mono is a functional voice for things the user would type: paths, `--continue`, key caps.
+**Character:** One squared geometric sans across every role. Hierarchy comes from the width axis and tracking, not from a second family: condensed (84%) numerals, slightly wide (104%) headings, extended (112%) wordmark, and tight uppercase micro-labels.
 
 ### Hierarchy
-- **Page title** (600, 20px, 1.3, -0.015em): "Accounts", with its count in 400 muted tabular figures.
-- **Card title** (600, 15px, 1.35, -0.01em): account name, Add form heading. Brand name and Add tile title use 600 at 14px.
-- **Body** (400, 14px, 1.5): document base.
-- **Interface text** (400 or 500, 13px): buttons (500), hint line (max 68ch), emails, meter labels, menu items, footer, toast, form labels (500).
-- **Label** (500, 12px): badges; 400 at 12px for reset times, field hints and the footer path select (mono).
-- **Key cap** (500, 11px, line-height 1, mono): the 1 to 9 shortcut on each Switch button.
+- **Display** (500, min(56px, 25cqi), line-height 0.95, width 84%, tabular): usage numerals on passes; the % sits at 0.38em in muted ink. Scales with the pass's container width.
+- **Headline** (600, 34px, line-height 1, width 104%): the single "Accounts" title, followed by its boxed count, at the same size on every width.
+- **Title** (600, 20px, line-height 1.15, width 104%): account names and the add-form heading; one line, ellipsised.
+- **Spec value** (500, 22px, line-height 1, tabular): the title row's data cluster values (Active, Switches at).
+- **Wordmark** (600, 17px, width 112%): "claude-switch" beside the square logo.
+- **Body** (400, 14px, line-height 1.5): default; 13px for hints, notes, menu items, inputs and the toast; 12.5px for emails and reset times.
+- **Button** (600, 12px, 0.08em tracking, uppercase).
+- **Label** (600, 11px, 0.1em tracking, uppercase, muted ink): micro-labels for specs, field names and Resets; a leading bold ink number (01, 02, 03) marks a numbered spec.
 
 ### Named Rules
-**The Tabular Figures Rule.** Every percentage and count uses tabular figures so meters line up across cards.
+**The Width Axis Rule.** Contrast between roles comes from font-stretch and tracking within Saira. Do not add a second family or a system display face.
 
-**The Mono Is for Typing Rule.** Geist Mono appears only for paths, command flags and key caps; never for headings, labels or numbers.
+**The Numbered Spec Rule.** Data on a pass is labelled as numbered specs (01 Session, 02 Week, 03 Browser profile). Micro-labels name data; they never sit above a heading as a decorative kicker.
 
 ## Layout
 
-A centred column capped at 1120px: horizontal padding is `max(16px, (100vw - 1120px) / 2)`, shared by header, intro, grid and footer so all edges align. The header is 56px tall with a bottom hairline. The intro (title, count, one-line hint, and the switch at right) sits at 32px top / 20px bottom padding and wraps with 12px by 32px gaps.
+A single column page with a centred measure: side gutter `max(16px, (100vw − 1120px) / 2)`. Top bar (60px) holds the wordmark, the Unofficial micro-label and Add account, over a beaded rule. The title row is a two-column grid (title and hint left, data cluster and switch right, aligned to the bottom). Passes sit in an auto-fill grid, `minmax(290px, 1fr)`, 16px gaps, with the dot-grid Add account slot last. Inside a pass, content stacks at 14px; the two meters split 1fr 1fr. A sticky bottom bar carries Claude Code status and Reopen Claude in.
 
-Accounts fill a CSS grid of `repeat(auto-fill, minmax(256px, 1fr))` with 16px gaps, so cards are always equal width; the dashed Add account tile is always the last cell. Inside a card the stack runs at 14px gaps, with 16px padding: head (name, email and plan, overflow button), badge, a hairline-topped usage block (12px between Session and Week meters, 6px from label to bar), browser profile select, then a full-width Switch button pinned to the bottom so buttons align across a row.
-
-The footer is sticky at the bottom with a top hairline (about 58px tall); the toast sits 12px above it, aligned to the right gutter. At 640px and below the header's separator and unofficial note hide, the intro tightens to 24px top padding, the footer becomes static and the toast drops to 16px from the bottom.
-
-Spacing is a small 2px-stepped rhythm (4, 6, 8, 10, 12, 14, 16, 20, 24, 32px); 8, 12 and 16 do most of the work.
+At 640px and below the title row collapses to one column, the Unofficial label hides, the bottom bar stops being sticky, and the toast drops to 16px from the bottom. Spacing steps observed in reuse: 6, 8, 14, 16, 24, 32px; the stub column is a fixed 48px.
 
 ## Elevation & Depth
 
-Flat, hairline-led. In dark, cards have no shadow; depth comes from the one-step lift of surface over ground and a 1px border. In light, cards carry a barely-there contact shadow. Real shadows are reserved for things that float above the page: the overflow menu and the status toast.
+Flat paper. Passes, badges, the bottom bar and every resting control have no shadow; depth reads through paper tone (ice ground, teal stock passes, frost fields) and ink rules. Only elements that float over the page get a shadow, and the same one.
 
 ### Shadow Vocabulary
-- **Card contact, light only** (`box-shadow: 0 1px 2px #0000000a`): resting cards in the light theme. Dark: none.
-- **Popover** (dark `box-shadow: 0 16px 36px -12px #000000c0, 0 2px 6px #00000080`; light `0 16px 36px -14px #00000033, 0 2px 6px #0000000f`): overflow menu and status toast only.
-- **Switch knob** (`box-shadow: 0 1px 2px #0000004d`): the white knob of the switch.
+- **Pop** (light `0 14px 30px -14px #17242a73, 0 2px 4px #17242a1f`; dark `0 14px 30px -12px #000000b8, 0 2px 4px #00000066`): the pass menu and the status toast. Nothing else.
 
 ### Named Rules
-**The Only Floaters Cast Shadows Rule.** A shadow means "this is above the page". Menus and the toast get one; cards, buttons and inputs do not (beyond the light-theme contact shadow on cards).
+**The Paper Stays Flat Rule.** A shadow means "this floats above the page". Passes are paper on the table and never get one.
 
 ## Shapes
 
-Soft, consistent corners stepped by nesting: 12px cards contain 8px controls; 10px popovers contain 6px items; key caps are 4px. Badges, meter bars and the switch are full pills (999px). Small round dots (6px in badges, 7px for the Claude Code status) are the only circles. Borders are always 1px hairlines except the 2px active ring, which sits on the card's edge (`inset: -1px`) with the card's own 12px radius. The Add tile is the one dashed border, and turns solid when it opens into the form. Icons are 16px line icons, 1.6 stroke, round caps and joins.
+Squared. Paper elements (passes, badges, key boxes, the count box, meter bars, the stub) have 0 radius; interactive controls (buttons, inputs, selects, the switch, menu, toast) take 2px. Borders do the drawing: 1px hairlines on passes, 1.5px ink on key boxes, the count box and the switch, dashed lines for the stub perforation, the Resting badge, the disabled Active account button and the empty add slot. Icons are 16px line drawings with square caps and mitred joins. The one recurring silhouette is the pass: a body plus a 48px stub.
+
+Two textures belong to the world: the **beaded rule** (a 1px ink hairline at 60% opacity with 1.5px beads every 56px) under the top bar, and the **dot grid** (1px dots on a 9px lattice) in empty slots.
 
 ## Components
 
 ### Buttons
-Standard, quiet, 32px tall.
-- **Shape:** gently rounded (8px), 1px Control Edge border, 13px / 500 labels, 8px icon gap.
-- **Default:** Card Surface fill, Ink text; hover to Hover fill. Colour transitions 0.15s.
-- **Primary:** text-colour fill and border, ground-colour label; hover mixes 84% text into ground. Used for Add account and Sign in.
-- **Ghost / icon:** transparent, muted text, 32px square for the overflow trigger; hover or open shows the Hover fill and Ink text.
-- **Block (Switch):** full card width, 36px tall, with its 1 to 9 key cap pinned 8px from the right. On the active card it reads "Active" with a check icon and is disabled (transparent fill, hairline border, muted text).
-- **Danger:** red text, red-soft fill, 45% red border; used only for the Remove confirmation.
-- **Busy:** pointer events off, key cap hidden, a 12px spinning ring (0.7s linear) appended.
+Square, uppercase, tracked; they look stamped, not soft.
+- **Shape:** 2px corners, 1px ink border, 32px tall (38px full-width block on passes), 0 14px padding, 8px icon gap.
+- **Primary:** ink fill with ice text; Switch on every non-active pass, Add account, Sign in. Hover mixes ink 84% toward the ground.
+- **Outline:** transparent with ink border and text; hover tints ink 9%. Cancel, Keep, Open with `--continue`.
+- **Ghost / Icon:** borderless muted ink, 32px square for the pass menu; hover and open fill with teal panel.
+- **Disabled ("Active account"):** dashed strong-rule border, transparent, muted text. The active pass's own action reads as a state, not a button.
+- **Danger:** pink border, pink text, soft pink fill. Remove only.
+- **Busy:** icon hides and a small spinning ring appears; the button stops taking clicks.
+- **Focus:** 2px ink outline, 2px offset (global).
 
-### Cards / Containers
-- **Corner Style:** 12px.
-- **Background:** Card Surface with a Hairline border.
-- **Shadow Strategy:** none in dark, contact shadow in light (see Elevation).
-- **Active:** a 2px Switch Blue ring over the border (`view-transition-name: active-ring`), plus the Active badge and `aria-current`.
-- **Internal Padding:** 16px, 14px between sections.
+### The Pass (signature)
+The account card, a ticket in teal stock.
+- **Body:** teal stock, 1px hairline border (strong rule on the active pass), 16px padding, 14px stack: name and email · plan with a menu button, the state badge, the usage block (hairline above, two numbered meters), 03 Browser profile select, and the action.
+- **Stub:** a 48px column behind a 1.5px dashed perforation, holding the **key box** (30px, 1.5px ink border, the 1–9 shortcut digit).
+- **Active stub:** filled electric yellow edge to edge, the key box drawn in on-yellow, the word Active set vertically (11px, 700, 0.24em tracking) and an authored barcode block (a 20px wide repeating bar pattern, 36–150px tall) filling the rest.
+- **Motion:** the yellow fill carries `view-transition-name: active-band`; on a switch it slides from the old pass to the new one (0.5s, ease-out-expo `cubic-bezier(.16,1,.3,1)`) while the rest of the page crossfades in 0.18s.
 
-### Badges (account state)
-A 22px pill with a 6px dot in the current colour, 12px / 500 text, raised fill and hairline border. Five plain-word states:
-- **Active:** blue text and dot on Blue Wash, 35% blue border.
-- **Next up:** neutral, Ink text (shown only with three or more accounts).
-- **Available:** neutral, Muted Ink text.
-- **Resting · back at/by {time}:** Limit Amber on Amber Wash, 32% amber border.
-- **Sign-in needed:** Error Red on Red Wash, 32% red border; the usage block then shows the reason and a "Sign in again" button.
+### Badges
+22px, square, 11px tracked uppercase, a 6px square bullet in currentColor.
+- **Active:** yellow fill, on-yellow text.
+- **Next up:** ink border and text (shown when there are more than two accounts).
+- **Available:** strong-rule border, muted text.
+- **Resting:** dashed border, ink text, with the return time ("Resting · back at 11:40 PM").
+- **Sign-in needed:** pink border, soft pink fill, pink text.
 
-### Usage meters
-Two rows, Session and Week. Label at left in muted 13px; value at right in 500 tabular figures, followed by "· resets {time}" in 12px muted. A 4px pill bar on the Track colour; the fill is Muted Ink below 80%, Limit Amber from 80%, Error Red at 100%, and animates width over 0.6s. While data is loading the bar is empty, the value reads "Checking…", and the bar pulses (opacity to 0.4, 1.4s).
+### Meters
+- **Numeral:** display style with a muted % unit; numbered micro-label above (01 Session, 02 Week).
+- **Bar:** 6px teal panel track, ink fill; fill animates width over 0.6s.
+- **Thresholds:** at 80% the fill turns signal pink; at 100% the numeral and unit turn pink text too.
+- **Reset:** micro-label Resets over the time at 12.5px tabular.
+- **Checking:** numeral shows a muted dash, the track pulses (opacity to 0.4, 1.4s loop), label reads Checking.
 
 ### Inputs / Fields
-- **Style:** 32px, 8px radius, Control Edge border, Card Surface fill, 13px text, 10px side padding. Selects use a custom 14px chevron and 30px right padding.
-- **Hover:** border mixes toward Muted Ink (60%).
-- **Focus:** text inputs take a Switch Blue border plus the global 2px blue focus outline at 2px offset.
-- **Read-only:** Raised fill, muted text (the locked name when signing in again).
-- **Field labels:** 13px / 500 with a 6px gap; optional hints in 12px muted.
+- **Style:** 32px, 2px corners, 1px strong-rule border, frost field fill, 13px text; selects use a custom square-capped chevron.
+- **Hover / Focus:** border goes to ink; keyboard focus adds the 2px ink outline.
+- **Read-only:** teal panel fill, muted text.
+- **Labels:** micro-label above the field, with optional plain 12px sub-text.
 
 ### Switch
-A 32 by 18px pill, Control Edge when off, Switch Blue when on, with a 14px white knob that slides 14px on the shared ease (0.25s). Labelled "Switch automatically" at 13px / 500.
+A 38 × 20px square track with a 1.5px ink border and a 13px square knob. On: yellow track, on-yellow border and knob, knob slides 18px (0.25s ease-out-expo). The visible On/Off word sits beside it.
 
-### Overflow menu
-A Raised popover, 10px radius, 4px padding, Control Edge border, popover shadow, at least 232px wide, anchored top-right below its trigger. Items are 32px, 6px radius, 16px muted icon plus 13px label; hover and keyboard focus share the Hover fill. Disabled items drop to 45% opacity; a hairline separates the red "Remove from this computer" item. Opens with a 0.14s pop (from 97% scale, 2px up).
+### Menu
+Pass menu: frost field, 1px ink border, 2px corners, 4px padding, 236px min width, Pop shadow, opens with a 0.14s scale-and-drop from the top right. Items 32px, 13px, muted icons; hover teal panel; the destructive item in pink text; hairline separators.
 
-### Add account tile and form
-The last grid cell: a transparent card with a dashed Control Edge border, a centred 16px plus in an 8px-radius bordered square, a 14px / 600 title and a muted one-line explanation (max 30ch); hover fills it with Card Surface. Opened, it becomes a solid card holding a 15px heading, a muted note, Name and optional Email fields, and Sign in (primary) with Cancel.
+### Add Slot and Add Form
+- **Slot:** last in the grid, dashed strong-rule border over a dot-grid field; a boxed plus, "Add account" in tracked uppercase and one line of sub-text, each on a ground-coloured patch so they read over the dots. Hover washes the slot toward teal stock.
+- **Form (open):** becomes a plain pass (teal stock, hairline border, 16px padding) with a title-size heading, a short note, Name and Email fields, and Sign in / Cancel.
 
-### Status toast
-Bottom right, 12px above the footer, max 440px. Raised fill, Control Edge border, popover shadow, 10px radius, 13px text. Slides up 6px while fading in (opacity 0.2s, transform 0.35s on the shared ease). Messages fade after six seconds; errors turn the text red and stay.
+### Toast
+Ink fill, ice text (toast-error text for errors), 2px corners, 10px 14px padding, Pop shadow, bottom right above the bar. Enters with opacity 0.2s and a 6px rise over 0.35s.
 
-### Footer bar
-Sticky, ground-coloured, with a top hairline. "Claude Code" status with a 7px dot (Control Edge when not running, Running Green when sessions are running), the "Reopen Claude in" label, a recent-folder select in 12px Geist Mono, and an "Open with `--continue`" button.
-
-### Header
-56px, hairline below: the 22px rounded-square two-arrow mark in Ink with ground-coloured arrows, the 14px / 600 name, a 16px vertical hairline, the muted "Unofficial · nothing leaves this computer" note, and Add account (primary) at right.
+### Top Bar, Beaded Rule and Bottom Bar
+- **Top bar:** 24px square ink logo (two opposing arrows cut out), extended wordmark, a micro-label, and the primary Add account; the beaded rule runs beneath at the gutter.
+- **Bottom bar:** sticky, ice ground, strong-rule top border; the Claude Code status is a tracked uppercase label led by a 9px square (filled when sessions are running), then Reopen Claude in, a select and the outline `--continue` button.
 
 ### Motion
-Shared ease `cubic-bezier(.16, 1, .3, 1)`. Signature: on a switch the page update runs in a view transition; the active ring glides from the old card to the new one over 0.45s, while the rest of the page crossfades in 0.18s. Under `prefers-reduced-motion: reduce` every animation and transition is off and the switch applies without a view transition.
+All motion uses ease-out-expo `cubic-bezier(.16,1,.3,1)` except colour fades (0.15s) and the checking pulse (ease-in-out). Under `prefers-reduced-motion: reduce` every animation, transition and view transition is turned off, and the switch skips the view transition entirely.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep every account card the same anatomy and width; the grid decides columns (min 256px).
-- **Do** reserve blue for the active account, keyboard focus, the switch's on state and selection.
-- **Do** fill primary buttons with the text colour, never the accent.
-- **Do** colour meters by threshold only: muted below 80%, amber from 80%, red at 100%.
-- **Do** name states in plain words: Active, Next up, Available, Resting, Sign-in needed.
-- **Do** use tabular figures for every percentage and count.
-- **Do** define every colour for both dark and light themes under the same token name.
-- **Do** keep the ring transition as the only expressive motion, and turn all motion off under reduced motion.
-- **Do** keep the "Unofficial" note visible in the header on desktop widths.
+- **Do** give every account the same pass at the same size, side by side; only the yellow stub marks the active one.
+- **Do** keep yellow to the active account, the switch's on state and selection, and pink to limits at 80%+, sign-in problems and destructive actions.
+- **Do** set usage as condensed display numerals (width 84%, tabular) with a numbered micro-label and a 6px bar.
+- **Do** use Saira for every role and vary it with the width axis and tracking.
+- **Do** keep corners at 0 on paper and 2px on controls, and draw with hairlines, dashed perforations, beaded rules and dot grids.
+- **Do** keep the words plain: Switch, Active, Available, Next up, Resting, Sign-in needed.
+- **Do** define every colour for both schemes (ice light, teal ink dark) and turn all motion off under reduced motion.
 
 ### Don't:
-- **Don't** use Anthropic's logo, wordmark or brand marks, or anything that implies an official product.
-- **Don't** bring back the switchboard metaphor: no jacks, sockets, patch cords, plugs, brass or walnut, and no "connected/patched" vocabulary.
-- **Don't** add avatar circles or initials to accounts; the name and email identify them.
-- **Don't** use blue on buttons, hover states, or decoration.
-- **Don't** colour a healthy meter green; green is only the Claude Code running dot.
-- **Don't** add shadows to cards in dark or to buttons and inputs in either theme.
-- **Don't** use mono for headings, labels or numbers.
-- **Don't** add dashboard chrome (side navigation, charts, stat tiles) around the cards.
+- **Don't** use Anthropic's logo, brand marks or anything implying an official product.
+- **Don't** copy the reference identity's names, marks, badges or text; only its visual language carries over.
+- **Don't** use a switchboard, telephone or patch-cable metaphor.
+- **Don't** bring back the previous Geist/Vercel-era tokens (neutral grey and #0a0a0a grounds, blue accent, amber, green).
+- **Don't** round cards or passes, or use pill shapes.
+- **Don't** put soft generic shadows on passes; Pop is for the menu and toast only.
+- **Don't** use yellow for emphasis or pink for decoration.
+- **Don't** put micro-labels above headings as kickers or eyebrows.
