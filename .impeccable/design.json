@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T20:33:43+00:00",
+  "generatedAt": "2026-11-29T21:15:01+00:00",
   "title": "Design System: claude-switch",
   "extensions": {
     "colorMeta": {
@@ -352,6 +352,10 @@
         "displayName": "Spec Value",
         "purpose": "Title-row data cluster values (Active, Switches at)."
       },
+      "countdown": {
+        "displayName": "Countdown",
+        "purpose": "The relative reset on each meter (\"in 42 min\"), above the 12px muted clock time."
+      },
       "wordmark": {
         "displayName": "Wordmark",
         "purpose": "claude-switch beside the square logo; extended (wdth 112)."
@@ -370,7 +374,7 @@
       },
       "label": {
         "displayName": "Micro-label",
-        "purpose": "Uppercase tracked labels and numbered specs (01 Session, 02 Week, 03 Browser profile)."
+        "purpose": "Uppercase tracked labels, numbered specs (01 Session, 02 Week, 03 Browser profile), the timeline's hour ticks and slot tags."
       },
       "stub-word": {
         "displayName": "Stub Word",
@@ -381,17 +385,17 @@
       {
         "name": "rule",
         "value": "color-mix(in srgb, var(--ink) 22%, transparent)",
-        "purpose": "Pass borders, usage divider, menu separators."
+        "purpose": "Pass borders, usage divider, menu separators, the timeline frame."
       },
       {
         "name": "rule-strong",
         "value": "color-mix(in srgb, var(--ink) 55%, transparent)",
-        "purpose": "Perforation, badge borders, dashed outlines, bottom bar top."
+        "purpose": "Perforation, badge borders, dashed outlines, the divider before Off the scale, bottom bar top."
       },
       {
         "name": "dot",
         "value": "color-mix(in srgb, var(--ink) 26%, transparent)",
-        "purpose": "Dot-grid field of the add slot."
+        "purpose": "Dot-grid field of the add slot and the timeline track."
       }
     ],
     "textures": [
@@ -401,14 +405,24 @@
         "purpose": "Spec-sheet divider under the top bar."
       },
       {
+        "name": "beaded-scale",
+        "value": "1px solid ink line 21px above the track bottom; 5px square ink bead per hour; each tick label a micro-label on var(--bg) with 0 4px padding, which breaks the line around it",
+        "purpose": "The reset timeline's hour scale, Now to +5 h."
+      },
+      {
         "name": "dot-grid",
         "value": "radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/9px 9px",
-        "purpose": "Empty add slot."
+        "purpose": "Empty add slot; the reset timeline's track."
       },
       {
         "name": "barcode-block",
-        "value": "repeating-linear-gradient(180deg,var(--on-yellow) 0 3px,transparent 3px 5px,var(--on-yellow) 5px 6px,transparent 6px 9px,var(--on-yellow) 9px 11px,transparent 11px 13px,var(--on-yellow) 13px 14px,transparent 14px 17px); width 20px",
-        "purpose": "Authored block on the active stub only."
+        "value": "repeating-linear-gradient(180deg,var(--bar-c) 0 3px,transparent 3px 5px,var(--bar-c) 5px 6px,transparent 6px 9px,var(--bar-c) 9px 11px,transparent 11px 13px,var(--bar-c) 13px 14px,transparent 14px 17px); width 20px; 36-150px tall; offset by pass index; --bar-c on-yellow on the active stub, ink at opacity .28 on the rest",
+        "purpose": "Stub serial on every stub: solid on the active yellow stub, faint on the others."
+      },
+      {
+        "name": "meter-segments",
+        "value": "mask-image: repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)",
+        "purpose": "Cuts the 8px meter bar into 20 segments with 2px gaps."
       }
     ],
     "shadows": [
@@ -497,6 +511,20 @@
         "name": "pass-min",
         "value": "290px"
       }
+    ],
+    "detectorExceptions": [
+      {
+        "rule": "design-system-color",
+        "value": "#000",
+        "file": "ui.html",
+        "reason": "Alpha stop in the meter's segment mask, not a painted colour."
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "file": "ui.html",
+        "reason": "The stub barcode block is an authored element of the pinned Nova-1 reference."
+      }
     ]
   },
   "components": [
@@ -536,17 +564,33 @@
       "name": "Badges",
       "kind": "chip",
       "refersTo": "badge",
-      "description": "Account state: Active, Next up, Available, Resting, Sign-in needed.",
-      "html": "<div class=\"ds-row\"><span class=\"ds-badge ds-active\">Active</span><span class=\"ds-badge ds-next\">Next up</span><span class=\"ds-badge\">Available</span><span class=\"ds-badge ds-rest\">Resting · back at 11:40 PM</span><span class=\"ds-badge ds-signin\">Sign-in needed</span></div>",
+      "description": "Account state: Active, Next up (title carries the reason), Available, Resting, Sign-in needed.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-badge ds-active\">Active</span><span class=\"ds-badge ds-next\" title=\"Next up: its session resets in 40 min with 55% left, so that room would otherwise go unused\">Next up</span><span class=\"ds-badge\">Available</span><span class=\"ds-badge ds-rest\">Resting · back at 11:40 PM</span><span class=\"ds-badge ds-signin\">Sign-in needed</span></div>",
       "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-row{display:flex;flex-wrap:wrap;gap:8px} .ds-badge{display:inline-flex;align-items:center;gap:7px;height:22px;padding:0 8px;border:1px solid var(--rule-2);font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-badge::before{content:'';width:6px;height:6px;background:currentColor} .ds-active{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)} .ds-next{border-color:var(--ink);color:var(--ink)} .ds-rest{border-style:dashed;color:var(--ink)} .ds-signin{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-text)}"
     },
     {
       "name": "The Pass",
       "kind": "card",
       "refersTo": "pass",
-      "description": "Signature: account pass with numbered meters and a 48px stub; the active stub is yellow with a vertical word and barcode block.",
+      "description": "Signature: account pass with numbered segmented meters and a 48px stub carrying its barcode serial; the active stub is yellow with a vertical word and a solid barcode.",
       "html": "<div class=\"ds-pass\"><div class=\"ds-body\"><div class=\"ds-name\">work</div><div class=\"ds-email\">sam@acme.example · Max</div><div class=\"ds-usage\"><div class=\"ds-m\"><span class=\"ds-micro\"><b>01</b>Session</span><span class=\"ds-num\">38<small>%</small></span><div class=\"ds-bar\"><i style=\"width:38%\"></i></div></div><div class=\"ds-m ds-full\"><span class=\"ds-micro\"><b>02</b>Week</span><span class=\"ds-num\">100<small>%</small></span><div class=\"ds-bar\"><i style=\"width:100%\"></i></div></div></div></div><div class=\"ds-stub\"><span class=\"ds-key\">1</span><span class=\"ds-word\">Active</span><span class=\"ds-code\"></span></div></div>",
-      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-pass{display:grid;grid-template-columns:minmax(0,1fr) 48px;width:300px;background:var(--paper);border:1px solid var(--rule-2);color:var(--ink);font-family:var(--sans)} .ds-body{display:flex;flex-direction:column;gap:6px;padding:16px} .ds-name{font-size:20px;font-weight:600;font-stretch:104%;line-height:1.15;letter-spacing:-.01em} .ds-email{font-size:12.5px;color:var(--ink-2)} .ds-usage{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;padding-top:14px;border-top:1px solid var(--rule);container-type:inline-size} .ds-m{display:grid;gap:6px} .ds-micro{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-micro b{margin-right:8px;color:var(--ink)} .ds-num{font-size:min(56px,25cqi);font-weight:500;font-stretch:84%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums} .ds-num small{margin-left:2px;font-size:.38em;letter-spacing:0;color:var(--ink-2)} .ds-bar{height:6px;background:var(--panel)} .ds-bar i{display:block;height:100%;background:var(--ink)} .ds-full .ds-bar i{background:var(--pink)} .ds-full .ds-num,.ds-full .ds-num small{color:var(--pink-text)} .ds-stub{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0;background:var(--yellow);border-left:1.5px dashed var(--rule-2)} .ds-key{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--on-yellow);color:var(--on-yellow);font-size:14px;font-weight:600} .ds-word{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--on-yellow)} .ds-code{flex:1;width:20px;min-height:36px;background:repeating-linear-gradient(180deg,var(--on-yellow) 0 3px,transparent 3px 5px,var(--on-yellow) 5px 6px,transparent 6px 9px,var(--on-yellow) 9px 11px,transparent 11px 13px,var(--on-yellow) 13px 14px,transparent 14px 17px)}"
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-pass{display:grid;grid-template-columns:minmax(0,1fr) 48px;width:300px;background:var(--paper);border:1px solid var(--rule-2);color:var(--ink);font-family:var(--sans)} .ds-body{display:flex;flex-direction:column;gap:6px;padding:16px} .ds-name{font-size:20px;font-weight:600;font-stretch:104%;line-height:1.15;letter-spacing:-.01em} .ds-email{font-size:12.5px;color:var(--ink-2)} .ds-usage{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;padding-top:14px;border-top:1px solid var(--rule);container-type:inline-size} .ds-m{display:grid;gap:6px} .ds-micro{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-micro b{margin-right:8px;color:var(--ink)} .ds-num{font-size:min(56px,25cqi);font-weight:500;font-stretch:84%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums} .ds-num small{margin-left:2px;font-size:.38em;letter-spacing:0;color:var(--ink-2)} .ds-bar{height:8px;background:var(--panel);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)} .ds-bar i{display:block;height:100%;background:var(--ink)} .ds-full .ds-bar i{background:var(--pink)} .ds-full .ds-num,.ds-full .ds-num small{color:var(--pink-text)} .ds-stub{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0;background:var(--yellow);border-left:1.5px dashed var(--rule-2)} .ds-key{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--on-yellow);color:var(--on-yellow);font-size:14px;font-weight:600} .ds-word{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--on-yellow)} .ds-code{flex:1;width:20px;min-height:36px;background:repeating-linear-gradient(180deg,var(--on-yellow) 0 3px,transparent 3px 5px,var(--on-yellow) 5px 6px,transparent 6px 9px,var(--on-yellow) 9px 11px,transparent 11px 13px,var(--on-yellow) 13px 14px,transparent 14px 17px)}"
+    },
+    {
+      "name": "Segmented Meter",
+      "kind": "custom",
+      "refersTo": "meter-bar",
+      "description": "Numbered usage meter: condensed numeral, 8px bar in 20 segments, a 2px ink notch at the switch threshold, and a countdown reset.",
+      "html": "<div class=\"ds-usage\" style=\"--at:90%\"><div class=\"ds-m\"><span class=\"ds-micro\"><b>01</b>Session</span><span class=\"ds-num\">38<small>%</small></span><div class=\"ds-gauge\"><div class=\"ds-bar\"><i style=\"width:38%\"></i></div></div><span class=\"ds-reset\"><span class=\"ds-micro\">Resets</span><span class=\"ds-rel\">in 42 min</span><span class=\"ds-clock\">11:10 PM</span></span></div><div class=\"ds-m ds-high\"><span class=\"ds-micro\"><b>02</b>Week</span><span class=\"ds-num\">83<small>%</small></span><div class=\"ds-gauge\"><div class=\"ds-bar\"><i style=\"width:83%\"></i></div></div><span class=\"ds-reset\"><span class=\"ds-micro\">Resets</span><span class=\"ds-rel\">in 1 d 20 h</span><span class=\"ds-clock\">Tue 06:30 PM</span></span></div></div>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-usage{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:280px;padding:16px;background:var(--paper);color:var(--ink);font-family:var(--sans);container-type:inline-size} .ds-m{display:grid;align-content:start;gap:6px;min-width:0} .ds-micro{font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-micro b{margin-right:8px;font-weight:700;color:var(--ink)} .ds-num{font-size:min(56px,25cqi);font-weight:500;font-stretch:84%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums} .ds-num small{margin-left:2px;font-size:.38em;letter-spacing:0;color:var(--ink-2)} .ds-gauge{position:relative} .ds-gauge::after{content:'';position:absolute;left:var(--at,90%);top:-3px;bottom:0;width:2px;margin-left:-1px;background:var(--ink)} .ds-bar{height:8px;background:var(--panel);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)} .ds-bar i{display:block;height:100%;background:var(--ink);transition:width .6s var(--ease)} .ds-high .ds-bar i{background:var(--pink)} .ds-reset{display:grid;gap:2px;font-size:12.5px;line-height:1.25;font-variant-numeric:tabular-nums} .ds-rel{font-size:16px;font-weight:500;line-height:1.2} .ds-clock{font-size:12px;color:var(--ink-2)}"
+    },
+    {
+      "name": "Reset Timeline",
+      "kind": "custom",
+      "refersTo": "timeline",
+      "description": "Signature: the next 5 hours as a beaded scale over a dot grid; key boxes on stems where each session resets (yellow active, ink next up, dashed pink resting), rows stepping up when boxes would touch, and an Off the scale slot that names each reason.",
+      "html": "<section class=\"ds-tl\"><div class=\"ds-top\"><span class=\"ds-micro\">Session resets · next 5 h</span><p class=\"ds-cap\"><span class=\"ds-micro\">Next up</span><b>personal</b> — its session resets in 1 h 44 min with 94% left</p></div><div class=\"ds-track\"><div class=\"ds-line\"></div><span class=\"ds-tick ds-micro\" style=\"left:0%\">Now</span><span class=\"ds-tick ds-micro\" style=\"left:20%\">+1 h</span><span class=\"ds-tick ds-micro\" style=\"left:40%\">+2 h</span><span class=\"ds-tick ds-micro\" style=\"left:60%\">+3 h</span><span class=\"ds-tick ds-micro\" style=\"left:80%\">+4 h</span><span class=\"ds-tick ds-micro\" style=\"left:100%\">+5 h</span><ol class=\"ds-marks\"><li class=\"ds-mark ds-active\" style=\"left:20%\" title=\"work: session resets in 59 min\"><span class=\"ds-key\">1</span></li><li class=\"ds-mark ds-resting\" style=\"left:30%\" title=\"side-project: back in 1 h 29 min\"><span class=\"ds-key\">3</span></li><li class=\"ds-mark ds-next\" data-row=\"1\" style=\"left:35%\" title=\"personal: session resets in 1 h 44 min\"><span class=\"ds-key\">2</span></li></ol></div><div class=\"ds-later\"><span class=\"ds-micro\">Off the scale</span><ol><li class=\"ds-mark\"><span class=\"ds-key\">4</span><span class=\"ds-micro\">Not started</span></li><li class=\"ds-mark\"><span class=\"ds-key\">5</span><span class=\"ds-micro\">Sign-in</span></li></ol></div></section>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-tl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;width:680px;padding:10px 16px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-family:var(--sans)} .ds-micro{font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px} .ds-cap{margin:0;font-size:13px} .ds-cap .ds-micro{margin-right:10px} .ds-cap b{font-weight:600} .ds-track{position:relative;height:92px;margin:0 14px;background:radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/9px 9px} .ds-line{position:absolute;left:0;right:0;bottom:21px;height:1px;background:var(--ink)} .ds-tick{position:absolute;bottom:0;display:grid;justify-items:center;gap:6px;padding:0 4px;background:var(--bg);transform:translateX(-50%);white-space:nowrap} .ds-tick::before{content:'';width:5px;height:5px;background:var(--ink)} .ds-marks{position:absolute;inset:0;margin:0;padding:0;list-style:none} .ds-mark{position:absolute;bottom:22px;display:grid;justify-items:center;transform:translateX(-50%)} .ds-mark::after{content:'';width:1px;height:9px;background:var(--ink)} .ds-mark[data-row='1']::after{height:39px} .ds-mark[data-row='2']::after{height:69px} .ds-key{display:grid;place-items:center;width:26px;height:26px;border:1.5px solid var(--ink);background:var(--bg);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums} .ds-active .ds-key{background:var(--yellow);border-color:var(--on-yellow);color:var(--on-yellow)} .ds-next .ds-key{background:var(--ink);color:var(--bg)} .ds-resting .ds-key{border-style:dashed;border-color:var(--pink);color:var(--pink-text)} .ds-later{display:grid;align-content:start;gap:10px;min-width:120px;padding-left:16px;border-left:1px dashed var(--rule-2)} .ds-later ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none} .ds-later .ds-mark{position:static;display:flex;align-items:center;gap:6px;margin-right:8px;transform:none} .ds-later .ds-mark::after{display:none}"
     },
     {
       "name": "Select",
@@ -583,7 +627,7 @@
   ],
   "narrative": {
     "northStar": "The Race Pass",
-    "overview": "**Creative North Star: \"The Race Pass\"**\n\nEvery account is a pass torn from the same ticket stock: a column of equal weight, its usage set as big squared numerals, ending in a stub behind a dashed perforation. The window reads like a technical spec sheet, with ink on ice paper, tiny tracked micro-labels, numbered specs, beaded hairline rules and dot-grid fields. One electric yellow marks the one thing that matters most, which account is active, and on a switch that yellow stub slides across to the new pass.\n\nThe visual language comes from an aerospace racing identity the user pinned as reference (ice paper, teal stock, ink, one electric yellow, rare pink, squared sans, micro-labels, beaded rules, boxed numbers, ticket stubs, dot grids). Only that language transfers. None of the reference's names, marks, badges or copy appear, and the words stay plain: Switch, Active, Available, Resting, Next up, Sign-in needed.\n\nDensity is moderate: a single page, a 1120px measure, passes in an auto-fill grid so every account's limits sit side by side and compare at a glance. Light and dark are both first-class: ice ground with teal passes in light, teal ink ground with lighter teal passes in dark. Flat paper everywhere; shadows exist only on things that float above the page.",
+    "overview": "**Creative North Star: \"The Race Pass\"**\n\nEvery account is a pass torn from the same ticket stock: a column of equal weight, its usage set as big squared numerals, ending in a stub behind a dashed perforation. Above the passes a reset timeline lays the next five hours out as a beaded scale, showing when each account's room comes back and which account is next up, and why. The window reads like a technical spec sheet, with ink on ice paper, tiny tracked micro-labels, numbered specs, beaded hairline rules and dot-grid fields. One electric yellow marks the one thing that matters most, which account is active, and on a switch that yellow stub slides across to the new pass.\n\nThe visual language comes from an aerospace racing identity the user pinned as reference (ice paper, teal stock, ink, one electric yellow, rare pink, squared sans, micro-labels, beaded rules, boxed numbers, ticket stubs, dot grids). Only that language transfers. None of the reference's names, marks, badges or copy appear, and the words stay plain: Switch, Active, Available, Resting, Next up, Sign-in needed.\n\nDensity is moderate: a single page, a 1120px measure, passes in an auto-fill grid so every account's limits sit side by side and compare at a glance. Light and dark are both first-class: ice ground with teal passes in light, teal ink ground with lighter teal passes in dark. Flat paper everywhere; shadows exist only on things that float above the page.",
     "keyCharacteristics": [
       "Accounts as passes, side by side at equal weight; nothing ranks one account above another except the yellow stub.",
       "Saira for everything, its width axis doing the work: condensed numerals, squared-off wordmark, normal text.",
@@ -594,12 +638,12 @@
     "rules": [
       {
         "name": "The One Yellow Rule",
-        "body": "Yellow means \"this is the active account\" and nothing else: the active stub, the Active badge, the on state of Switch automatically, and selection. Never use it for emphasis, hover or decoration.",
+        "body": "Yellow means \"this is the active account\" and nothing else: the active stub, the Active badge, the active key box on the reset timeline, the on state of Switch automatically, and selection. Never use it for emphasis, hover or decoration.",
         "section": "colors"
       },
       {
         "name": "The Pink Is Trouble Rule",
-        "body": "Pink appears only for limits at 80% or more (bar turns pink at 80%, the numeral too at 100%), sign-in problems, and destructive actions. A screen with nothing wrong shows no pink.",
+        "body": "Pink appears only for limits at 80% or more (bar turns pink at 80%, the numeral too at 100%; a resting account's dashed key box on the timeline), sign-in problems, and destructive actions. A screen with nothing wrong shows no pink.",
         "section": "colors"
       },
       {
@@ -621,11 +665,13 @@
     "dos": [
       "Do give every account the same pass at the same size, side by side; only the yellow stub marks the active one.",
       "Do keep yellow to the active account, the switch's on state and selection, and pink to limits at 80%+, sign-in problems and destructive actions.",
-      "Do set usage as condensed display numerals (width 84%, tabular) with a numbered micro-label and a 6px bar.",
+      "Do set usage as condensed display numerals (width 84%, tabular) with a numbered micro-label, an 8px bar of 20 segments with the threshold notch, and a countdown reset.",
+      "Do place accounts on the reset timeline by their key box and digit, the same box as the stub, and give every account off the scale its reason.",
       "Do use Saira for every role and vary it with the width axis and tracking.",
       "Do keep corners at 0 on paper and 2px on controls, and draw with hairlines, dashed perforations, beaded rules and dot grids.",
       "Do keep the words plain: Switch, Active, Available, Next up, Resting, Sign-in needed.",
-      "Do define every colour for both schemes (ice light, teal ink dark) and turn all motion off under reduced motion."
+      "Do define every colour for both schemes (ice light, teal ink dark) and turn all motion off under reduced motion.",
+      "Do keep the Next up caption in the timeline's top row, beside the scale's label, so the reason reads before the scale (The Reason Reads First Rule)."
     ],
     "donts": [
       "Don't use Anthropic's logo, brand marks or anything implying an official product.",

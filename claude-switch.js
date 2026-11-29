@@ -226,14 +226,14 @@ async function fetchUsage(name) {
   if (!token) return { error: name === activeName() ? 'Open Claude Code once to refresh this login.' : 'No login saved.' };
   const r = await fetch(USAGE_URL, { headers: { Authorization: `Bearer ${token}`, 'anthropic-beta': 'oauth-2025-04-20' }, signal: AbortSignal.timeout(10000) });
   if (r.status === 401) return { error: 'Login expired. Sign in to this account again.' };
-  if (!r.ok) return { error: `Usage not available right now (HTTP ${r.status}).` };
+  if (!r.ok) return { error: `Usage not available right now (HTTP ${r.status}).`, unknown: true };
   const j = await r.json();
   return { session: window_(j.five_hour), week: window_(j.seven_day), at: Date.now() };
 }
 async function allUsage() {
   const out = {};
   await Promise.all(accountNames().map(async (n) => {
-    try { out[n] = await fetchUsage(n); } catch (e) { out[n] = { error: e instanceof UserError ? e.message : 'Usage not available right now.' }; }
+    try { out[n] = await fetchUsage(n); } catch (e) { out[n] = e instanceof UserError ? { error: e.message } : { error: 'Usage not available right now.', unknown: true }; }
   }));
   writeJson(USAGE_CACHE, { at: Date.now(), data: out });
   return out;
@@ -247,20 +247,62 @@ async function cachedUsage(maxAgeMs = 60 * 1000) {
 }
 
 // How full an account is: the fuller of its two windows. Unknown counts as half full.
-const fullness = (u) => {
-  const ws = [u && u.session, u && u.week].filter((w) => w && typeof w.pct === 'number' && !(w.resetsAt && w.resetsAt < Date.now()));
+const fullness = (u, now = Date.now()) => {
+  const ws = [u && u.session, u && u.week].filter((w) => w && typeof w.pct === 'number' && !(w.resetsAt && w.resetsAt < now));
   return ws.length ? Math.max(...ws.map((w) => w.pct)) : 50;
 };
 const SWITCH_AT = Number(process.env.CLAUDE_SWITCH_AT) || 90; // percent of a limit
-// The account with the most room left, or null when none is usable.
+const ROOM_MARGIN = 30; // a target must sit this many points under the switch threshold to count as comfortable
+const PACE_SLACK = 15; // points an account may run ahead of its weekly pace and still be used early
+const WEEK_MS = 7 * 864e5;
+// How far ahead of an even weekly burn an account is: week % used minus the share of the week gone by.
+function weekPace(u, now) {
+  const w = u && u.week;
+  if (!w || typeof w.pct !== 'number' || !w.resetsAt) return 0;
+  const elapsed = Math.min(1, Math.max(0, 1 - (w.resetsAt - now) / WEEK_MS));
+  return w.pct - elapsed * 100;
+}
+// "40 min", "3 h 10 min", "2 d 4 h".
+function inTime(ms) {
+  const m = Math.max(1, Math.round(ms / 60e3));
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return m % 60 ? `${h} h ${m % 60} min` : `${h} h`;
+  return h % 24 ? `${Math.floor(h / 24)} d ${h % 24} h` : `${Math.floor(h / 24)} d`;
+}
+// Where a due switch should go. Use it or lose it: a running session whose room resets soonest goes first,
+// accounts that haven't started a session wait in reserve, and none of them may be far ahead of its weekly pace.
+// Falls back to the most room left. Pure, so the hooks, the CLI and the window all agree.
+function pickNext(cands, { now, switchAt }) {
+  // Usage counts as known only when it reports a window. A failed check (endpoint down, rate-limited)
+  // is unknown usage, not a reason to skip the account; a signed-out account is skipped.
+  const known = (u) => u && !u.error && [u.session, u.week].some((w) => w && typeof w.pct === 'number');
+  const live = cands
+    .filter((c) => !c.limited && !(c.usage && c.usage.error && !c.usage.unknown))
+    .map((c) => { const u = known(c.usage) ? c.usage : undefined; return { ...c, usage: u, f: fullness(u, now), pace: weekPace(u, now) }; })
+    .filter((c) => c.f < 100);
+  if (!live.length) return null;
+  // A session with a reset still ahead is running, even at 0%: its room comes back at that time either way.
+  const running = (c) => { const s = c.usage && c.usage.session; return s && typeof s.pct === 'number' && s.resetsAt > now ? s : null; };
+  const comfy = live.filter((c) => c.usage && c.f <= switchAt - ROOM_MARGIN && c.pace <= PACE_SLACK);
+  const soon = comfy.filter(running).sort((a, b) => running(a).resetsAt - running(b).resetsAt)[0];
+  if (soon) {
+    const s = running(soon);
+    return { n: soon.name, f: soon.f, why: `its session resets in ${inTime(s.resetsAt - now)} with ${100 - s.pct}% left, so that room would otherwise go unused` };
+  }
+  const reserve = comfy.sort((a, b) => a.pace - b.pace)[0];
+  if (reserve) {
+    const w = reserve.usage.week;
+    return { n: reserve.name, f: reserve.f, why: w && typeof w.pct === 'number' && w.resetsAt ? "its session hasn't started and it is furthest behind its weekly pace" : "its session hasn't started yet" };
+  }
+  const most = live.sort((a, b) => a.f - b.f || a.pace - b.pace)[0];
+  return { n: most.name, f: most.f, why: most.usage ? `it has the most room left (${most.f}% used)` : "its usage isn't known right now, and no other account is known to have more room" };
+}
+// Where a due switch from `exclude` goes, or null when no other account is usable.
 function bestAccount(exclude, usage = {}) {
   const now = Date.now();
-  const options = accountNames()
-    .filter((n) => n !== exclude && !isLimited(loadAccount(n), now) && !(usage[n] && usage[n].error))
-    .map((n) => ({ n, f: fullness(usage[n]) }))
-    .filter((x) => x.f < 100)
-    .sort((a, b) => a.f - b.f);
-  return options.length ? options[0] : null;
+  const cands = accountNames().filter((n) => n !== exclude).map((n) => ({ name: n, usage: usage[n], limited: isLimited(loadAccount(n), now) }));
+  return pickNext(cands, { now, switchAt: SWITCH_AT });
 }
 // The reset time of whichever window is full, so a limited account is skipped exactly as long as needed.
 function fullUntil(u) {
@@ -311,11 +353,12 @@ async function runHook() {
   saveAccount(act, acc);
   let usage = {};
   try { usage = await cachedUsage(); } catch {}
-  const next = (bestAccount(act, usage) || {}).n;
-  if (!next) return say(`claude-switch: "${act}" hit its limit and every other account is limited too.`);
+  const pick = bestAccount(act, usage);
+  if (!pick) return say(`claude-switch: "${act}" hit its limit and every other account is limited too.`);
+  const next = pick.n;
   switchTo(next);
   setAppState({ autoSwitchedAt: Date.now() });
-  say(`claude-switch: "${act}" hit its limit. Switched to "${next}" (${loadAccount(next).oauthAccount.emailAddress}). Type "continue" to resume.`);
+  say(`claude-switch: "${act}" hit its limit. Switched to "${next}" (${loadAccount(next).oauthAccount.emailAddress}): ${pick.why}. Type "continue" to resume.`);
 }
 // Runs before every prompt while auto-switch is on. Silent unless it switches.
 async function preSwitch(act) {
@@ -329,7 +372,7 @@ async function preSwitch(act) {
   switchTo(best.n);
   setAppState({ autoSwitchedAt: Date.now() });
   if (fullUntil(mine)) { const a = loadAccount(act); a.limitedAt = Date.now(); a.limitedUntil = fullUntil(mine); saveAccount(act, a); }
-  say(`claude-switch: "${act}" is at ${fullness(mine)}% of its limit. This prompt goes to "${best.n}" (${best.f}% used).`);
+  say(`claude-switch: "${act}" is at ${fullness(mine)}% of its limit. This prompt goes to "${best.n}": ${best.why}.`);
 }
 function say(msg) {
   process.stdout.write(JSON.stringify({ systemMessage: msg }) + '\n');
@@ -443,11 +486,15 @@ function startUi({ open = true, port = 0 } = {}) {
   let lastPing = Date.now();
   let usageInFlight = null;
   const routes = {
-    'GET /api/state': () => ({
-      accounts: accountsView(), autoSwitch: autoSwitchEnabled(), claudeRunning: claudeRunning(),
-      projects: recentProjects(), lastProject: appState().lastProject || null, browsers: detectBrowsers().map(({ exe, ...b }) => b),
-      platform: process.platform,
-    }),
+    'GET /api/state': () => {
+      // The pick follows every switch, rename or removal right away; it reads the shared usage cache, never the network.
+      const c = readJson(USAGE_CACHE, null);
+      return {
+        accounts: accountsView(), autoSwitch: autoSwitchEnabled(), claudeRunning: claudeRunning(),
+        projects: recentProjects(), lastProject: appState().lastProject || null, browsers: detectBrowsers().map(({ exe, ...b }) => b),
+        platform: process.platform, next: c ? bestAccount(activeName(), c.data) : null,
+      };
+    },
     'POST /api/switch': (b) => { const r = switchTo(b.name); if (b.openBrowser) openAccountBrowser(b.name); return r; },
     'POST /api/continue': (b) => { if (b.name) switchTo(b.name); continueIn(b.dir); return {}; },
     'POST /api/add': async (b) => ({ email: await addAccount(b.name, b.email, { interactive: false }) }),
@@ -458,7 +505,8 @@ function startUi({ open = true, port = 0 } = {}) {
     'POST /api/clear-limit': (b) => { const a = loadAccount(b.name); a.limitedAt = null; a.limitedUntil = null; saveAccount(b.name, a); return {}; },
     'GET /api/usage': async () => {
       if (!usageInFlight) usageInFlight = cachedUsage().finally(() => { usageInFlight = null; });
-      return { usage: await usageInFlight, switchAt: SWITCH_AT };
+      const usage = await usageInFlight;
+      return { usage, switchAt: SWITCH_AT, next: bestAccount(activeName(), usage) };
     },
     'POST /api/browser': (b) => {
       const a = loadAccount(b.name);
@@ -512,7 +560,7 @@ function openAppWindow(url) {
   const pref = ['edge', 'chrome', 'brave', 'chromium', 'vivaldi'];
   const bs = detectBrowsers().sort((a, b) => pref.indexOf(a.id) - pref.indexOf(b.id));
   if (bs.length) {
-    spawn(bs[0].exe, [`--app=${url}`, '--window-size=1000,720'], { detached: true, stdio: 'ignore' }).unref();
+    spawn(bs[0].exe, [`--app=${url}`, '--window-size=1000,880'], { detached: true, stdio: 'ignore' }).unref();
   } else if (IS_WIN) {
     spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
   } else {
@@ -536,7 +584,7 @@ async function ui() {
 // ---------- CLI ----------
 const HELP = `claude-switch: switch Claude Code between your Claude accounts
 
-  claude-switch                     switch to the account with the most room left
+  claude-switch                     switch to the next-up account (shown by list)
   claude-switch <name> [-c]         switch to <name>; -c reopens Claude with --continue here
   claude-switch add <name> [email]  sign in to an account and save it
   claude-switch save <name>         save the account Claude Code is signed in to now
@@ -580,6 +628,9 @@ async function main(argv) {
         if (u.error) console.log(`    ${u.error}`);
         else if (u.session || u.week) console.log(`    ${[w('session', u.session), w('week', u.week)].filter(Boolean).join('   ')}`);
       }
+      // Without fetched usage the pick would only guess, so say nothing then.
+      const next = names.length > 1 && !argv.includes('--no-usage') && bestAccount(activeName(), usage);
+      if (next) console.log(`Next up: ${next.n} (${next.why})`);
       return;
     }
   }
@@ -608,4 +659,4 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { accountsView, switchTo, nextAvailable, activeName };
+module.exports = { accountsView, switchTo, nextAvailable, activeName, pickNext };

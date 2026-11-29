@@ -86,6 +86,31 @@ h1{margin:0;font-size:34px;font-weight:600;font-stretch:104%;line-height:1;lette
 .switch input:checked{background:var(--yellow);border-color:var(--on-yellow)}
 .switch input:checked::after{background:var(--on-yellow);transform:translateX(18px)}
 
+/* reset timeline: when each account's session room comes back, over the next 5 hours */
+.timeline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;margin:0 var(--gutter) 18px;padding:10px 16px 12px;border:1px solid var(--rule)}
+.tl-top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
+.tl-track{position:relative;height:92px;margin:0 14px;background:radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/9px 9px}
+.tl-line{position:absolute;left:0;right:0;bottom:21px;height:1px;background:var(--ink)}
+.tl-tick{position:absolute;bottom:0;display:grid;justify-items:center;gap:6px;padding:0 4px;background:var(--bg);transform:translateX(-50%);white-space:nowrap}
+.tl-tick::before{content:"";width:5px;height:5px;background:var(--ink)}
+.tl-marks{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.tl-mark{position:absolute;bottom:22px;display:grid;justify-items:center;transform:translateX(-50%)}
+.tl-mark::after{content:"";width:1px;height:9px;background:var(--ink)}
+.tl-mark[data-row="1"]::after{height:39px}
+.tl-mark[data-row="2"]::after{height:69px}
+.tl-track[data-rows="3"]{height:122px}
+.tl-mark .key,.tl-later .key{width:26px;height:26px;font-size:13px;background:var(--bg)}
+.tl-mark.active .key{background:var(--yellow);border-color:var(--on-yellow);color:var(--on-yellow)}
+.tl-mark.next .key{background:var(--ink);color:var(--bg)}
+.tl-mark.resting .key{border-style:dashed;border-color:var(--pink);color:var(--pink-text)}
+.tl-later{display:grid;align-content:start;gap:10px;min-width:120px;padding-left:16px;border-left:1px dashed var(--rule-2)}
+.tl-later ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tl-later .tl-mark{position:static;display:flex;align-items:center;gap:6px;margin-right:8px;transform:none}
+.tl-later .tl-mark::after{display:none}
+.tl-caption{margin:0;font-size:13px}
+.tl-caption .micro{margin-right:10px}
+.tl-caption b{font-weight:600}
+
 /* account passes */
 main{flex:1;padding:0 var(--gutter) 32px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin:0;padding:0;list-style:none}
@@ -97,7 +122,8 @@ main{flex:1;padding:0 var(--gutter) 32px}
 .stub>*{position:relative}
 .stub>.band{position:absolute;inset:-1px -1px -1px 0;background:var(--yellow);view-transition-name:active-band}
 .stub-word{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--on-yellow)}
-.code{flex:1;width:20px;min-height:36px;max-height:150px;background:repeating-linear-gradient(180deg,var(--on-yellow) 0 3px,transparent 3px 5px,var(--on-yellow) 5px 6px,transparent 6px 9px,var(--on-yellow) 9px 11px,transparent 11px 13px,var(--on-yellow) 13px 14px,transparent 14px 17px)}
+.code{--bar-c:var(--on-yellow);flex:1;width:20px;min-height:36px;max-height:150px;background:repeating-linear-gradient(180deg,var(--bar-c) 0 3px,transparent 3px 5px,var(--bar-c) 5px 6px,transparent 6px 9px,var(--bar-c) 9px 11px,transparent 11px 13px,var(--bar-c) 13px 14px,transparent 14px 17px)}
+.card:not(.active) .code{--bar-c:var(--ink);opacity:.28}
 .card.active .key{border-color:var(--on-yellow);color:var(--on-yellow)}
 .card-head{display:flex;align-items:flex-start;gap:12px}
 .key{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -116,11 +142,16 @@ main{flex:1;padding:0 var(--gutter) 32px}
 .num{font-size:min(56px,25cqi);font-weight:500;font-stretch:84%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .num small{margin-left:2px;font-size:.38em;letter-spacing:0;color:var(--ink-2)}
 .micro b{margin-right:8px;font-weight:700;color:var(--ink)}
-.bar{height:6px;background:var(--panel)}
+.gauge{position:relative}
+/* the switch threshold, a notch standing just proud of the segments */
+.gauge::after{content:"";position:absolute;left:var(--at,90%);top:-3px;bottom:0;width:2px;margin-left:-1px;background:var(--ink)}
+.bar{height:8px;background:var(--panel);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)}
 .bar i{display:block;height:100%;background:var(--ink);transition:width .6s var(--ease)}
 .meter.high .bar i,.meter.full .bar i{background:var(--pink)}
 .meter.full .num,.meter.full .num small{color:var(--pink-text)}
 .reset{display:grid;gap:2px;font-size:12.5px;line-height:1.25;font-variant-numeric:tabular-nums}
+.reset .rel{font-size:16px;font-weight:500;line-height:1.2}
+.reset .clock{font-size:12px;color:var(--ink-2)}
 .meter.wait .num{color:var(--ink-2)}
 .meter.wait .bar{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
@@ -184,6 +215,8 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
 @media (max-width:640px){
   .unofficial{display:none}
   .intro{grid-template-columns:1fr;padding-top:22px}
+  .timeline{grid-template-columns:1fr}
+  .tl-later{padding:10px 0 0;border-left:0;border-top:1px dashed var(--rule-2)}
   .footer{position:static}
   .footer select{max-width:none}
   html{scroll-padding-bottom:0}
@@ -224,6 +257,8 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
     <div><dt class="micro" id="auto-label">Switch automatically</dt><dd><label class="switch"><input type="checkbox" id="auto" role="switch" aria-labelledby="auto-label"><span id="auto-state">Off</span></label></dd></div>
   </dl>
 </section>
+
+<section class="timeline" id="timeline" aria-label="Session resets in the next 5 hours" hidden></section>
 
 <main>
   <ul class="cards" id="cards" aria-label="Accounts"></ul>
@@ -269,17 +304,19 @@ function status(msg, err) {
 const time = (ms) => new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 // Today: "02:40". Later this week: "Sat 23:00".
 const when = (ms) => (new Date(ms).toDateString() === new Date().toDateString() ? time(ms) : new Date(ms).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' }));
-let USAGE = null, SWITCH_AT = 90;
-// Mirrors the app's choice: the fuller of the two windows decides; the emptiest free account goes next.
-const fullness = (u) => { const ws = [u && u.session, u && u.week].filter((w) => w && typeof w.pct === 'number'); return ws.length ? Math.max(...ws.map((w) => w.pct)) : 50; };
-function nextUp() {
-  if (!S || !USAGE) return null;
-  const c = S.accounts.filter((a) => !a.active && !a.limitedUntil && USAGE[a.name] && !USAGE[a.name].error)
-    .map((a) => ({ n: a.name, f: fullness(USAGE[a.name]) })).filter((x) => x.f < 100).sort((a, b) => a.f - b.f);
-  return c.length ? c[0].n : null;
+// NEXT is the app's own pick for the next switch ({ n, f, why }), so the window never second-guesses it.
+let USAGE = null, SWITCH_AT = 90, NEXT = null;
+// "in 40 min", "in 3 h 10 min", "in 2 d 4 h"; a time already past reads "now".
+function rel(t) {
+  const m = Math.round((t - Date.now()) / 60e3);
+  if (m <= 0) return 'now';
+  if (m < 60) return `in ${m} min`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return m % 60 ? `in ${h} h ${m % 60} min` : `in ${h} h`;
+  return h % 24 ? `in ${Math.floor(h / 24)} d ${h % 24} h` : `in ${Math.floor(h / 24)} d`;
 }
 async function refreshUsage() {
-  try { const r = await api('/api/usage'); USAGE = r.usage; SWITCH_AT = r.switchAt; render(); } catch { /* keep the last numbers */ }
+  try { const r = await api('/api/usage'); USAGE = r.usage; SWITCH_AT = r.switchAt; NEXT = r.next || null; render(); } catch { /* keep the last numbers */ }
 }
 function usageHtml(name) {
   const u = USAGE && USAGE[name];
@@ -287,19 +324,19 @@ function usageHtml(name) {
   // Until the numbers arrive, placeholder meters hold the pass's shape.
   const row = (no, label, w) => {
     if (u && !w) return '';
-    if (!w) return `<div class="meter wait" aria-hidden="true"><span class="micro"><b>${no}</b>${label}</span><span class="num">—</span><div class="bar"><i style="width:0"></i></div><span class="reset"><span class="micro">Checking</span>&nbsp;</span></div>`;
+    if (!w) return `<div class="meter wait" aria-hidden="true"><span class="micro"><b>${no}</b>${label}</span><span class="num">—</span><div class="gauge"><div class="bar"><i style="width:0"></i></div></div><span class="reset"><span class="micro">Checking</span>&nbsp;</span></div>`;
     const cls = w.pct >= 100 ? 'full' : w.pct >= 80 ? 'high' : '';
-    const reset = w.resetsAt ? `<span class="micro">Resets</span>${esc(when(w.resetsAt))}` : '&nbsp;';
+    const reset = w.resetsAt ? `<span class="micro">Resets</span><span class="rel">${rel(w.resetsAt)}</span><span class="clock">${esc(when(w.resetsAt))}</span>` : '&nbsp;';
     return `<div class="meter ${cls}"><span class="micro"><b>${no}</b>${label}</span><span class="num">${w.pct}<small>%</small></span>
-      <div class="bar" role="meter" aria-label="${label} limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w.pct}"><i style="width:${Math.min(100, w.pct)}%"></i></div>
+      <div class="gauge"><div class="bar" role="meter" aria-label="${label} limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w.pct}"><i style="width:${Math.min(100, w.pct)}%"></i></div></div>
       <span class="reset">${reset}</span></div>`;
   };
   const rows = row('01', 'Session', u && u.session) + row('02', 'Week', u && u.week);
-  return `<div class="usage" title="Share of this plan's limit used, and when it resets">${rows || '<p class="usage-note">No usage reported for this account.</p>'}</div>`;
+  return `<div class="usage" style="--at:${SWITCH_AT}%" title="Share of this plan's limit used, and when it resets. The notch marks where automatic switching moves on.">${rows || '<p class="usage-note">No usage reported for this account.</p>'}</div>`;
 }
 
 async function refresh() {
-  try { S = await api('/api/state'); render(); }
+  try { S = await api('/api/state'); NEXT = S.next ?? NEXT; render(); }
   catch (e) { status(e.message, true); }
 }
 
@@ -307,7 +344,7 @@ function stateOf(a) {
   if (a.active) return { cls: 'active', label: 'Active' };
   if (needsSignIn(a.name)) return { cls: 'signin', label: 'Sign-in needed' };
   if (a.limitedUntil) return { cls: 'resting', label: `Resting · back ${a.limitExact ? 'at' : 'by'} ${when(a.limitedUntil)}` };
-  return a.name === nextUp() && S.accounts.length > 2 ? { cls: 'next', label: 'Next up' } : { cls: 'free', label: 'Available' };
+  return NEXT && a.name === NEXT.n && S.accounts.length > 2 ? { cls: 'next', label: 'Next up', title: `Next up: ${NEXT.why}` } : { cls: 'free', label: 'Available' };
 }
 
 function browserSelect(a) {
@@ -350,11 +387,11 @@ function cardHtml(a, i) {
       <div class="who">${nameEl}<p class="email" title="${esc(a.email)}">${esc(a.email)}${a.plan ? ' · ' + esc(a.plan) : ''}</p></div>
       <div class="menu"><button class="btn icon ghost" data-act="menu" data-name="${esc(a.name)}" aria-haspopup="menu" aria-expanded="${openMenu === a.name}" aria-label="More for ${esc(a.name)}">${icon('more')}</button>${menu}</div>
     </div>
-    <span class="badge ${st.cls}">${esc(st.label)}</span>
+    <span class="badge ${st.cls}"${st.title ? ` title="${esc(st.title)}"` : ''}>${esc(st.label)}</span>
     ${usageHtml(a.name)}
     ${browserSelect(a)}
     ${actions}
-  </div><div class="stub">${a.active ? '<span class="band" aria-hidden="true"></span>' : ''}${key}${a.active ? '<span class="stub-word" aria-hidden="true">Active</span><span class="code" aria-hidden="true"></span>' : ''}</div></li>`;
+  </div><div class="stub">${a.active ? '<span class="band" aria-hidden="true"></span>' : ''}${key}${a.active ? '<span class="stub-word" aria-hidden="true">Active</span>' : ''}<span class="code" aria-hidden="true" style="background-position:0 ${i * 7}px"></span></div></li>`;
 }
 
 function addHtml() {
@@ -373,11 +410,59 @@ function addHtml() {
   </form></li>`;
 }
 
+// The next 5 hours as a scale: each account's key box sits where its session room comes back
+// (resting accounts where they return). Accounts off the scale sit in a slot that says why.
+const SPAN = 5 * 3600e3;
+function timelineHtml() {
+  const now = Date.now(), on = [], off = [];
+  S.accounts.forEach((a, i) => {
+    const u = USAGE && USAGE[a.name], s = u && !u.error && u.session;
+    const t = a.limitedUntil || (s && typeof s.pct === 'number' && s.resetsAt > now ? s.resetsAt : null);
+    const cls = a.active ? 'active' : a.limitedUntil ? 'resting' : NEXT && NEXT.n === a.name ? 'next' : '';
+    const when_ = t && `${a.limitedUntil ? 'back' : 'session resets'} ${rel(t)}`;
+    const m = { name: a.name, cls, t, key: i < 9 ? i + 1 : '·' };
+    if (t && t - now <= SPAN) on.push({ ...m, label: `${a.name}: ${when_}` });
+    else {
+      const [tag, said] = !u ? ['Checking', 'checking limits'] : needsSignIn(a.name) ? ['Sign-in', 'sign-in needed']
+        : u.error ? ['No data', 'usage not available'] : t ? ['Later', when_] : ['Not started', 'session not started'];
+      off.push({ ...m, tag, label: `${a.name}: ${said}` });
+    }
+  });
+  const li = (m, extra = '', inner = '') => `<li class="tl-mark ${m.cls}" data-name="${esc(m.name)}"${extra} aria-label="${esc(m.label)}" title="${esc(m.label)}"><span class="key">${m.key}</span>${inner}</li>`;
+  const marks = on.sort((x, y) => x.t - y.t).map((m) => li(m, ` style="left:${(Math.max(0, Math.min(1, (m.t - now) / SPAN)) * 100).toFixed(2)}%"`)).join('');
+  // Before the first check there is nothing true to say about the rest, so the slot just says so.
+  const slot = !USAGE ? '<li class="micro">Checking…</li>' : off.map((m) => li(m, '', `<span class="micro">${m.tag}</span>`)).join('') || '<li class="micro">—</li>';
+  const ticks = [0, 1, 2, 3, 4, 5].map((h) => `<span class="tl-tick micro" style="left:${h * 20}%">${h ? `+${h} h` : 'Now'}</span>`).join('');
+  const cap = S.accounts.length < 2 ? '' : !USAGE ? '<p class="tl-caption micro">Checking limits…</p>'
+    : NEXT ? `<p class="tl-caption"><span class="micro">Next up</span><b>${esc(NEXT.n)}</b> — ${esc(NEXT.why)}</p>`
+    : '<p class="tl-caption">No other account has room right now.</p>';
+  return `<div class="tl-top"><span class="micro">Session resets · next 5 h</span>${cap}</div>
+    <div class="tl-track"><div class="tl-line"></div>${ticks}<ol class="tl-marks">${marks}</ol></div>
+    <div class="tl-later"><span class="micro">Off the scale</span><ol>${slot}</ol></div>`;
+}
+// Markers that would touch step up a row (three at most), measured in pixels so it holds at any width.
+function layoutMarks() {
+  const track = $('#timeline .tl-track');
+  if (!track) return;
+  const ends = [];
+  for (const m of track.querySelectorAll('.tl-mark')) {
+    const r = m.querySelector('.key').getBoundingClientRect();
+    let row = 0;
+    while (row < 2 && ends[row] !== undefined && ends[row] + 4 > r.left) row++;
+    ends[row] = r.right;
+    m.dataset.row = row;
+  }
+  track.dataset.rows = Math.max(1, ends.length);
+}
+
 function render() {
   const n = S.claudeRunning;
   $('#claude').textContent = n ? `Claude Code: ${n} session${n > 1 ? 's' : ''} running` : 'Claude Code is not running';
   $('#claude').classList.toggle('on', !!n);
   $('#count').textContent = S.accounts.length ? String(S.accounts.length).padStart(2, '0') : '';
+  $('#timeline').hidden = !S.accounts.length;
+  $('#timeline').innerHTML = timelineHtml();
+  layoutMarks();
   $('header [data-act=add-open]').hidden = !S.accounts.length; // the first-account form is already on screen
   const act = S.accounts.find((a) => a.active);
   $('#spec-active').textContent = act ? act.name : '—';
@@ -386,8 +471,8 @@ function render() {
   $('#auto').checked = S.autoSwitch;
   $('#auto-state').textContent = S.autoSwitch ? 'On' : 'Off';
   $('#hint').innerHTML = S.autoSwitch
-    ? `When the active account passes <b>${SWITCH_AT}%</b> of a limit, your next prompt goes to the account with the most room. If a reply still hits a limit, it switches and you type <b>continue</b>.`
-    : 'Open Claude sessions pick up a switch on their next message. Turn on automatic switching to move to the account with the most room before a limit stops you.';
+    ? `When the active account passes <b>${SWITCH_AT}%</b> of a limit, your next prompt goes to the next-up account on the timeline below. If a reply still hits a limit, it switches and you type <b>continue</b>.`
+    : 'Open Claude sessions pick up a switch on their next message. Turn on automatic switching to move to the next-up account before a limit stops you.';
   if (document.activeElement && document.activeElement.closest('#add-form, [data-rename]')) return; // don't wipe a form being typed in
   if ($('#add-form .busy')) return; // sign-in in progress
   const typed = $('#add-form') ? Object.fromEntries(new FormData($('#add-form'))) : null;
@@ -407,7 +492,7 @@ async function doSwitch(name, btn) {
     msg = r.changed ? `Switched to ${name} (${a.email}).${a.browser ? ' Opening its browser profile.' : ''}` : `${name} is already active.`;
   } catch (e) { status(e.message, true); }
   openMenu = null;
-  try { const s = await api('/api/state'); transition(() => { S = s; render(); }); } catch (e) { status(e.message, true); }
+  try { const s = await api('/api/state'); transition(() => { S = s; NEXT = s.next ?? NEXT; render(); }); } catch (e) { status(e.message, true); }
   if (msg) status(msg);
 }
 
@@ -494,6 +579,7 @@ $('#continue').addEventListener('click', async () => {
 });
 // Notices and scrolled-to fields keep clear of the sticky bottom bar, whatever it wraps to.
 new ResizeObserver(([e]) => document.documentElement.style.setProperty('--footer-h', `${e.target.offsetHeight}px`)).observe($('.footer'));
+new ResizeObserver(layoutMarks).observe($('#timeline'));
 refresh();
 refreshUsage();
 setInterval(() => { if (!document.hidden) refresh(); else api('/api/ping', {}).catch(() => {}); }, 4000);

@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-29T20:35:04.405Z",
         "reason": "finish reviewer: the active stub's barcode block is an authored element of the user-pinned Nova-1 reference"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#000",
+        "files": [
+          "ui.html"
+        ],
+        "createdAt": "2026-11-29T20:59:39.147Z",
+        "reason": "the #000 is the mask-image alpha stop that segments the meters, not a painted colour"
       }
     ]
   }
