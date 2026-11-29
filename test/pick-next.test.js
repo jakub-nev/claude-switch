@@ -1,5 +1,5 @@
 'use strict';
-// Run with: node --test test/
+// Run with: node --test
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { pickNext } = require('../claude-switch.js');
@@ -68,7 +68,37 @@ test('no usage anywhere still picks', () => {
   ], opts);
   assert.ok(['A', 'B'].includes(r.n));
   assert.equal(r.f, 50);
-  assert.match(r.why, /most room left/);
+  assert.match(r.why, /isn't known/);
+});
+
+test('usage endpoint down still picks', () => {
+  const down = { error: 'Usage not available right now (HTTP 503).', unknown: true };
+  const r = pickNext([{ name: 'A', usage: down, limited: false }, { name: 'B', usage: down, limited: false }], opts);
+  assert.ok(r && ['A', 'B'].includes(r.n));
+  assert.match(r.why, /isn't known/);
+});
+
+test('signed-out account is skipped', () => {
+  const r = pickNext([
+    { name: 'A', usage: { error: 'Login expired. Sign in to this account again.' }, limited: false },
+    acc('B', { pct: 70, resetsAt: min(100) }),
+  ], opts);
+  assert.equal(r.n, 'B');
+});
+
+test('no windows reported is not a known pace', () => {
+  const r = pickNext([{ name: 'X', usage: {}, limited: false }], opts);
+  assert.equal(r.n, 'X');
+  assert.match(r.why, /isn't known/);
+});
+
+test('0% session with a future reset counts as running', () => {
+  const r = pickNext([
+    acc('A', { pct: 0, resetsAt: min(30) }, { pct: 10, resetsAt: days(6) }),
+    acc('B', { pct: 20, resetsAt: min(200) }, { pct: 10, resetsAt: days(6) }),
+  ], opts);
+  assert.equal(r.n, 'A');
+  assert.equal(r.why, 'its session resets in 30 min with 100% left, so that room would otherwise go unused');
 });
 
 test('missing week data has pace 0', () => {

@@ -89,21 +89,23 @@ h1{margin:0;font-size:34px;font-weight:600;font-stretch:104%;line-height:1;lette
 /* reset timeline: when each account's session room comes back, over the next 5 hours */
 .timeline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;margin:0 var(--gutter) 18px;padding:10px 16px 12px;border:1px solid var(--rule)}
 .tl-top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
-.tl-track{position:relative;height:84px;margin:0 14px;background:radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/9px 9px}
+.tl-track{position:relative;height:92px;margin:0 14px;background:radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/9px 9px}
 .tl-line{position:absolute;left:0;right:0;bottom:21px;height:1px;background:var(--ink)}
 .tl-tick{position:absolute;bottom:0;display:grid;justify-items:center;gap:6px;padding:0 4px;background:var(--bg);transform:translateX(-50%);white-space:nowrap}
 .tl-tick::before{content:"";width:5px;height:5px;background:var(--ink)}
 .tl-marks{position:absolute;inset:0;margin:0;padding:0;list-style:none}
 .tl-mark{position:absolute;bottom:22px;display:grid;justify-items:center;transform:translateX(-50%)}
 .tl-mark::after{content:"";width:1px;height:9px;background:var(--ink)}
-.tl-mark[data-row="1"]::after{height:33px}
+.tl-mark[data-row="1"]::after{height:39px}
+.tl-mark[data-row="2"]::after{height:69px}
+.tl-track[data-rows="3"]{height:122px}
 .tl-mark .key,.tl-later .key{width:26px;height:26px;font-size:13px;background:var(--bg)}
 .tl-mark.active .key{background:var(--yellow);border-color:var(--on-yellow);color:var(--on-yellow)}
 .tl-mark.next .key{background:var(--ink);color:var(--bg)}
 .tl-mark.resting .key{border-style:dashed;border-color:var(--pink);color:var(--pink-text)}
 .tl-later{display:grid;align-content:start;gap:10px;min-width:120px;padding-left:16px;border-left:1px dashed var(--rule-2)}
 .tl-later ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.tl-later .tl-mark{position:static;transform:none}
+.tl-later .tl-mark{position:static;display:flex;align-items:center;gap:6px;margin-right:8px;transform:none}
 .tl-later .tl-mark::after{display:none}
 .tl-caption{margin:0;font-size:13px}
 .tl-caption .micro{margin-right:10px}
@@ -334,7 +336,7 @@ function usageHtml(name) {
 }
 
 async function refresh() {
-  try { S = await api('/api/state'); render(); }
+  try { S = await api('/api/state'); NEXT = S.next ?? NEXT; render(); }
   catch (e) { status(e.message, true); }
 }
 
@@ -409,31 +411,48 @@ function addHtml() {
 }
 
 // The next 5 hours as a scale: each account's key box sits where its session room comes back
-// (resting accounts where they return); the rest wait in the "not started · later" slot.
+// (resting accounts where they return). Accounts off the scale sit in a slot that says why.
 const SPAN = 5 * 3600e3;
 function timelineHtml() {
-  const now = Date.now(), on = [], later = [];
+  const now = Date.now(), on = [], off = [];
   S.accounts.forEach((a, i) => {
     const u = USAGE && USAGE[a.name], s = u && !u.error && u.session;
-    const t = a.limitedUntil || (s && s.pct > 0 && s.resetsAt > now ? s.resetsAt : null);
+    const t = a.limitedUntil || (s && typeof s.pct === 'number' && s.resetsAt > now ? s.resetsAt : null);
     const cls = a.active ? 'active' : a.limitedUntil ? 'resting' : NEXT && NEXT.n === a.name ? 'next' : '';
-    const label = `${a.name}: ${t ? `${a.limitedUntil ? 'back' : 'session resets'} ${rel(t)}` : 'session not started'}`;
-    (t && t - now <= SPAN ? on : later).push({ name: a.name, cls, label, t, key: i < 9 ? i + 1 : '·' });
+    const when_ = t && `${a.limitedUntil ? 'back' : 'session resets'} ${rel(t)}`;
+    const m = { name: a.name, cls, t, key: i < 9 ? i + 1 : '·' };
+    if (t && t - now <= SPAN) on.push({ ...m, label: `${a.name}: ${when_}` });
+    else {
+      const [tag, said] = !u ? ['Checking', 'checking limits'] : needsSignIn(a.name) ? ['Sign-in', 'sign-in needed']
+        : u.error ? ['No data', 'usage not available'] : t ? ['Later', when_] : ['Not started', 'session not started'];
+      off.push({ ...m, tag, label: `${a.name}: ${said}` });
+    }
   });
-  const li = (m, extra = '') => `<li class="tl-mark ${m.cls}" data-name="${esc(m.name)}"${extra} aria-label="${esc(m.label)}" title="${esc(m.label)}"><span class="key">${m.key}</span></li>`;
-  let last = -100; // markers closer than 6% of the scale step up a row
-  const marks = on.sort((x, y) => x.t - y.t).map((m) => {
-    const pos = Math.max(0, Math.min(100, ((m.t - now) / SPAN) * 100)), row = pos - last < 6 ? 1 : 0;
-    if (!row) last = pos;
-    return li(m, ` data-row="${row}" style="left:${pos.toFixed(2)}%"`);
-  }).join('');
+  const li = (m, extra = '', inner = '') => `<li class="tl-mark ${m.cls}" data-name="${esc(m.name)}"${extra} aria-label="${esc(m.label)}" title="${esc(m.label)}"><span class="key">${m.key}</span>${inner}</li>`;
+  const marks = on.sort((x, y) => x.t - y.t).map((m) => li(m, ` style="left:${(Math.max(0, Math.min(1, (m.t - now) / SPAN)) * 100).toFixed(2)}%"`)).join('');
+  // Before the first check there is nothing true to say about the rest, so the slot just says so.
+  const slot = !USAGE ? '<li class="micro">Checking…</li>' : off.map((m) => li(m, '', `<span class="micro">${m.tag}</span>`)).join('') || '<li class="micro">—</li>';
   const ticks = [0, 1, 2, 3, 4, 5].map((h) => `<span class="tl-tick micro" style="left:${h * 20}%">${h ? `+${h} h` : 'Now'}</span>`).join('');
   const cap = S.accounts.length < 2 ? '' : !USAGE ? '<p class="tl-caption micro">Checking limits…</p>'
     : NEXT ? `<p class="tl-caption"><span class="micro">Next up</span><b>${esc(NEXT.n)}</b> — ${esc(NEXT.why)}</p>`
     : '<p class="tl-caption">No other account has room right now.</p>';
   return `<div class="tl-top"><span class="micro">Session resets · next 5 h</span>${cap}</div>
     <div class="tl-track"><div class="tl-line"></div>${ticks}<ol class="tl-marks">${marks}</ol></div>
-    <div class="tl-later"><span class="micro">Not started · later</span><ol>${later.map((m) => li(m)).join('') || '<li class="micro">—</li>'}</ol></div>`;
+    <div class="tl-later"><span class="micro">Off the scale</span><ol>${slot}</ol></div>`;
+}
+// Markers that would touch step up a row (three at most), measured in pixels so it holds at any width.
+function layoutMarks() {
+  const track = $('#timeline .tl-track');
+  if (!track) return;
+  const ends = [];
+  for (const m of track.querySelectorAll('.tl-mark')) {
+    const r = m.querySelector('.key').getBoundingClientRect();
+    let row = 0;
+    while (row < 2 && ends[row] !== undefined && ends[row] + 4 > r.left) row++;
+    ends[row] = r.right;
+    m.dataset.row = row;
+  }
+  track.dataset.rows = Math.max(1, ends.length);
 }
 
 function render() {
@@ -443,6 +462,7 @@ function render() {
   $('#count').textContent = S.accounts.length ? String(S.accounts.length).padStart(2, '0') : '';
   $('#timeline').hidden = !S.accounts.length;
   $('#timeline').innerHTML = timelineHtml();
+  layoutMarks();
   $('header [data-act=add-open]').hidden = !S.accounts.length; // the first-account form is already on screen
   const act = S.accounts.find((a) => a.active);
   $('#spec-active').textContent = act ? act.name : '—';
@@ -451,8 +471,8 @@ function render() {
   $('#auto').checked = S.autoSwitch;
   $('#auto-state').textContent = S.autoSwitch ? 'On' : 'Off';
   $('#hint').innerHTML = S.autoSwitch
-    ? `When the active account passes <b>${SWITCH_AT}%</b> of a limit, your next prompt goes to the account with the most room. If a reply still hits a limit, it switches and you type <b>continue</b>.`
-    : 'Open Claude sessions pick up a switch on their next message. Turn on automatic switching to move to the account with the most room before a limit stops you.';
+    ? `When the active account passes <b>${SWITCH_AT}%</b> of a limit, your next prompt goes to the next-up account on the timeline below. If a reply still hits a limit, it switches and you type <b>continue</b>.`
+    : 'Open Claude sessions pick up a switch on their next message. Turn on automatic switching to move to the next-up account before a limit stops you.';
   if (document.activeElement && document.activeElement.closest('#add-form, [data-rename]')) return; // don't wipe a form being typed in
   if ($('#add-form .busy')) return; // sign-in in progress
   const typed = $('#add-form') ? Object.fromEntries(new FormData($('#add-form'))) : null;
@@ -472,7 +492,7 @@ async function doSwitch(name, btn) {
     msg = r.changed ? `Switched to ${name} (${a.email}).${a.browser ? ' Opening its browser profile.' : ''}` : `${name} is already active.`;
   } catch (e) { status(e.message, true); }
   openMenu = null;
-  try { const s = await api('/api/state'); transition(() => { S = s; render(); }); } catch (e) { status(e.message, true); }
+  try { const s = await api('/api/state'); transition(() => { S = s; NEXT = s.next ?? NEXT; render(); }); } catch (e) { status(e.message, true); }
   if (msg) status(msg);
 }
 
@@ -559,6 +579,7 @@ $('#continue').addEventListener('click', async () => {
 });
 // Notices and scrolled-to fields keep clear of the sticky bottom bar, whatever it wraps to.
 new ResizeObserver(([e]) => document.documentElement.style.setProperty('--footer-h', `${e.target.offsetHeight}px`)).observe($('.footer'));
+new ResizeObserver(layoutMarks).observe($('#timeline'));
 refresh();
 refreshUsage();
 setInterval(() => { if (!document.hidden) refresh(); else api('/api/ping', {}).catch(() => {}); }, 4000);

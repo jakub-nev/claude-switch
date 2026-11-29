@@ -11,7 +11,8 @@ Switch [Claude Code](https://claude.com/claude-code) between several Claude acco
 
 - **Any number of accounts.** Sign in to each one once; switching swaps Claude Code's stored login instead of logging in again.
 - **See each account's limits.** Every account shows how much of its 5-hour session and weekly limit is used, and when each resets (the same numbers as Claude Code's `/usage`).
-- **Switches before you hit a limit.** With automatic switching on, once the active account passes 90% of its session or weekly limit, your next prompt goes to the account with the most room left. If a reply still runs into a limit, it switches then and you type `continue` in the same window. Open sessions pick up a switch on their next message.
+- **Switches before you hit a limit.** With automatic switching on, once the active account passes 90% of its session or weekly limit, your next prompt goes to the next-up account (see below). If a reply still runs into a limit, it switches then and you type `continue` in the same window. Open sessions pick up a switch on their next message.
+- **Picks the next account smartly.** Use it or lose it: among accounts with plenty of room, the one whose 5-hour session resets soonest goes first, because its unused room would vanish anyway. Accounts that haven't started a session wait in reserve, and an account burning its weekly limit faster than the week passes is held back. When nothing qualifies, the one with the most room wins. The window shows the pick and why, on a timeline of when each account's session resets, and `claude-switch list` prints it. It never switches more often than before.
 - **Browser profiles for Claude in Chrome.** The extension only connects to Claude Code when it is signed in to the same account. Pair each account with a profile in Chrome, Edge, Brave, Vivaldi or Chromium, and switching opens the right one.
 - **App window, tray icon (Windows) and a CLI**, all sharing the same accounts.
 
@@ -30,7 +31,7 @@ Then open claude-switch and click **Add account** for each of your Claude accoun
 
 | | Window | Terminal |
 |---|---|---|
-| Switch account | **Switch**, or press `1`–`9` | `claude-switch <name>` / `claude-switch` (the one with most room) |
+| Switch account | **Switch**, or press `1`–`9` | `claude-switch <name>` / `claude-switch` (the next-up account) |
 | Switch and reopen Claude | ⋯ → **Switch and reopen Claude** | `claude-switch <name> -c` |
 | Automatic switching | **Switch automatically**, above the accounts | `claude-switch auto on` |
 | Add an account | **Add account** | `claude-switch add <name> [email]` |
@@ -41,7 +42,7 @@ Then open claude-switch and click **Add account** for each of your Claude accoun
 
 Claude Code stores its login in `~/.claude/.credentials.json` (or `$CLAUDE_CONFIG_DIR`) and the account details under `oauthAccount` in `~/.claude.json`. claude-switch keeps a copy of both for each account in `~/.claude-accounts/profiles/` and swaps them in. Before every switch it saves the current account's newest tokens, so saved logins don't go stale.
 
-Automatic switching adds two hooks to `~/.claude/settings.json`: a `UserPromptSubmit` hook that, before each prompt, moves to the account with the most room once the active one passes 90% of a limit (set `CLAUDE_SWITCH_AT` to change the threshold; limits are cached for a minute), and a `StopFailure` hook (matcher `rate_limit`) as the fallback when a reply hits a limit anyway. The limited account rests until its real reset time. Turning it off removes both hooks.
+Automatic switching adds two hooks to `~/.claude/settings.json`: a `UserPromptSubmit` hook that, before each prompt, moves to the next-up account once the active one passes 90% of a limit (set `CLAUDE_SWITCH_AT` to change the threshold; limits are cached for a minute), and a `StopFailure` hook (matcher `rate_limit`) as the fallback when a reply hits a limit anyway. The limited account rests until its real reset time. Turning it off removes both hooks.
 
 Limits come from the read-only endpoint Claude Code's `/usage` screen uses. For an account that isn't active, an expired access token is renewed with that account's own refresh token and saved straight back; the active account is left to Claude Code.
 
