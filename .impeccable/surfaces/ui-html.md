@@ -6,13 +6,13 @@ related_targets: []
 ---
 
 Scope: the claude-switch app window (ui.html), the one screen of the app. Mode: Operate.
-Audience/job: a Claude Code user who just hit a usage limit and wants another account working in seconds; also adds accounts, pairs browser profiles, toggles auto-switch.
-Constraints: unofficial, no Anthropic marks; no usage/remaining-quota claims; keyboard operable; light and dark.
+Audience/job: a Claude Code user who just hit a usage limit and wants another account working in seconds; also compares how much room each account has left, adds accounts, pairs browser profiles, toggles automatic switching.
+Constraints: unofficial, no Anthropic marks; keyboard operable (1–9 switch); light and dark follow the system; plain words (Switch, Active, Available, Resting), no switchboard metaphor; usage numbers come only from the /usage endpoint.
 
 ## Direction contract
-THESIS: The terminal is a line; each Claude account is a jack on the board, and the active one is patched with a visible cord. Refuses the category default of a grey settings list with avatar circles.
-OWN-WORLD: walnut-brown shell (#3b2a20 family), cream label cards (#efe4cc), brass rims and rules (#b88a3b), one cord red (#c23b2a) reserved for the live connection and nothing else. Typed-label mono (Courier Prime) for names, emails and times; Archivo for UI text and buttons. Standard buttons, inputs, selects, switches.
-STORY: the user sees at once which account is live, which are free and which are resting with a reset time; one click patches another account in, optionally reopening Claude with --continue in a recent folder and the paired browser profile.
-FIRST VIEWPORT: header (name, Add account), the terminal line strip (Claude running count, auto-switch switch), a cord from the line down into the active jack, a responsive grid of jack cards (hole, typed label, email, plan, browser profile, state, action), footer with Switch & continue folder picker.
-FORM: Switchboard, IMPECCABLE'S PICK (my top-ranked grounded candidate, position 1), seed:695e0dfd57ab7fb2. Signature move: the patch cord re-routes to the newly active jack on switch.
+THESIS: Every account is a column with the same anatomy, side by side at equal weight, so session and week usage compare at a glance and one click switches. Refuses metaphor and ornament: no switchboard, no avatar list, no dashboard chrome.
+OWN-WORLD: Vercel/Linear-grade neutrals. Dark: near-black ground, slightly lifted cards, hairline borders. Light: off-white ground, white cards, light hairlines. One blue accent, only for the active account, keyboard focus and the on state of the switch; primary buttons are monochrome (text-colored fill); amber for resting and meters at 80%+, red for errors and full meters. Geist for all interface text with tabular figures; Geist Mono for paths and key caps. Standard buttons, selects, switch, popover menu.
+STORY: the user sees which account is active, how much of its session and week each account has used and when each resets, switches with one click or 1–9, and can reopen Claude with --continue in a recent folder.
+FIRST VIEWPORT: 56px top bar (mark, name, unofficial note, Add account); title row "Accounts" with its count, the one-line hint and the Switch automatically switch at right; equal-width account cards in an auto-fill grid (name, email · plan, state badge, Session and Week meters with reset times, browser profile, full-width Switch button carrying its 1–9 key), dashed Add account tile last; sticky bottom bar with the Claude Code session status and Reopen Claude in.
+FORM: Canon, the category standard played straight, pinned by the user (modern, minimal; Raycast, Linear, Vercel as references), seed:48d0edcc3fe64cd7. Signature move: on a switch the active ring moves from the old card to the new one (view transition).
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

@@ -4,7 +4,7 @@ Switch [Claude Code](https://claude.com/claude-code) between several Claude acco
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshot-light.png">
-  <img src="docs/screenshot-dark.png" width="760" alt="claude-switch window: three Claude accounts shown as jacks on a switchboard. A red cord runs from the Claude Code bar into the connected account; another account is free and a third is resting until its limit resets.">
+  <img src="docs/screenshot-dark.png" width="760" alt="claude-switch window: three Claude accounts side by side, each with its session and weekly usage. The active account is outlined in blue, one is next up, and a third is resting until its limit resets.">
 </picture>
 
 > Unofficial community tool. Not affiliated with or endorsed by Anthropic. Nothing leaves your computer.
@@ -30,9 +30,9 @@ Then open claude-switch and click **Add account** for each of your Claude accoun
 
 | | Window | Terminal |
 |---|---|---|
-| Switch account | **Patch in**, or press `1`–`9` | `claude-switch <name>` / `claude-switch` (the one with most room) |
-| Switch and reopen Claude | ⋯ → **Patch in & reopen Claude** | `claude-switch <name> -c` |
-| Automatic switching | **Switch automatically** in the top bar | `claude-switch auto on` |
+| Switch account | **Switch**, or press `1`–`9` | `claude-switch <name>` / `claude-switch` (the one with most room) |
+| Switch and reopen Claude | ⋯ → **Switch and reopen Claude** | `claude-switch <name> -c` |
+| Automatic switching | **Switch automatically**, above the accounts | `claude-switch auto on` |
 | Add an account | **Add account** | `claude-switch add <name> [email]` |
 | Pair a browser profile | the browser menu on each account | |
 | List with limits | the Session / Week meters on each account | `claude-switch list` |
