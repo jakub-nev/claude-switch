@@ -4,182 +4,186 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>claude-switch</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23171717'/%3E%3Cpath d='M7 9h10l-3-3M17 15H7l3 3' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%2317242a'/%3E%3Cpath d='M7 9h10l-3-3M17 15H7l3 3' fill='none' stroke='%23f2ee1c' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E">
 <style>
-@font-face{font-family:Geist;font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/geist-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Geist;font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/geist-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Geist Mono";font-style:normal;font-weight:400 600;font-display:swap;src:url("assets/fonts/geist-mono-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Geist Mono";font-style:normal;font-weight:400 600;font-display:swap;src:url("assets/fonts/geist-mono-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Saira;font-style:normal;font-weight:100 900;font-stretch:50% 125%;font-display:swap;src:url("assets/fonts/saira-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Saira;font-style:normal;font-weight:100 900;font-stretch:50% 125%;font-display:swap;src:url("assets/fonts/saira-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
-  color-scheme:dark;
-  --bg:#0a0a0a; --surface:#111; --raised:#171717; --hover:#222; --track:#262626;
-  --border:#242424; --border-2:#363636;
-  --text:#ededed; --text-2:#a1a1a1;
-  --accent:#3b82f6; --accent-text:#6ea8fe; --accent-soft:#3b82f61f;
-  --amber:#f2a93b; --amber-soft:#f2a93b1a;
-  --red:#ff6b6b; --red-soft:#ff6b6b1a;
-  --green:#3fb950;
-  --card-shadow:none;
-  --pop-shadow:0 16px 36px -12px #000000c0,0 2px 6px #00000080;
-  --sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Geist Mono",ui-monospace,"SF Mono","Cascadia Mono",monospace;
+  color-scheme:light;
+  --bg:#d3e7eb; --paper:#c1dee4; --field:#dbedf0; --panel:#a8d0d8;
+  --ink:#17242a; --ink-2:#44585f;
+  --rule:color-mix(in srgb,var(--ink) 22%,transparent); --rule-2:color-mix(in srgb,var(--ink) 55%,transparent);
+  --dot:color-mix(in srgb,var(--ink) 26%,transparent);
+  --yellow:#f2ee1c; --on-yellow:#17242a;
+  --pink:#e0529b; --pink-text:#a8195a; --pink-soft:#e0529b1f; --toast-err:#ff9ccb;
+  --pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;
+  --sans:Saira,"Segoe UI",system-ui,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
   --gutter:max(16px,calc((100vw - 1120px) / 2));
 }
-@media (prefers-color-scheme:light){
+@media (prefers-color-scheme:dark){
   :root{
-    color-scheme:light;
-    --bg:#fafafa; --surface:#fff; --raised:#fff; --hover:#f2f2f3; --track:#ececed;
-    --border:#e6e6e8; --border-2:#d6d6d9;
-    --text:#171717; --text-2:#5e5e63;
-    --accent:#2563eb; --accent-text:#1d4ed8; --accent-soft:#2563eb12;
-    --amber:#9a5800; --amber-soft:#f2a93b24;
-    --red:#cf222e; --red-soft:#cf222e12;
-    --green:#1a7f37;
-    --card-shadow:0 1px 2px #0000000a;
-    --pop-shadow:0 16px 36px -14px #00000033,0 2px 6px #0000000f;
+    color-scheme:dark;
+    --bg:#0d2226; --paper:#14343a; --field:#0f292e; --panel:#1f4a51;
+    --ink:#d6ecef; --ink-2:#93b6bd;
+    --pink:#ff5fa8; --pink-text:#ff8cc4; --pink-soft:#ff5fa81f; --toast-err:#a8195a;
+    --pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066;
   }
 }
 *{box-sizing:border-box}
-html{background:var(--bg);color:var(--text);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-padding-bottom:calc(var(--footer-h,58px) + 12px)}
-[hidden]{display:none!important}
+html{background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-padding-bottom:calc(var(--footer-h,58px) + 12px)}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column}
-::selection{background:color-mix(in srgb,var(--accent) 32%,transparent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+::selection{background:var(--yellow);color:var(--on-yellow)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 ::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-thumb{background:var(--border-2);border:2px solid var(--bg);border-radius:8px}
+::-webkit-scrollbar-thumb{background:var(--rule-2);border:3px solid var(--bg)}
 ::-webkit-scrollbar-track{background:transparent}
 button,input,select{font:inherit;color:inherit}
-code,kbd{font-family:var(--mono)}
-svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square;stroke-linejoin:miter}
+.micro{font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+/* a hairline rule with beads, the spec-sheet divider */
+.ticks{height:9px;color:var(--ink);opacity:.6;background:radial-gradient(circle,currentColor 1.5px,transparent 2px) 28px 50%/56px 9px repeat-x,linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat}
 
 /* buttons */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border-2);background:var(--surface);color:var(--text);font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
-.btn:hover{background:var(--hover)}
-.btn.primary{background:var(--text);border-color:var(--text);color:var(--bg)}
-.btn.primary:hover{background:color-mix(in srgb,var(--text) 84%,var(--bg))}
-.btn.ghost{border-color:transparent;background:transparent;color:var(--text-2)}
-.btn.ghost:hover,.btn.ghost[aria-expanded="true"]{background:var(--hover);color:var(--text)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.btn:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.primary:hover{background:color-mix(in srgb,var(--ink) 84%,var(--bg))}
+.btn.ghost{border-color:transparent;color:var(--ink-2)}
+.btn.ghost:hover,.btn.ghost[aria-expanded="true"]{background:var(--panel);color:var(--ink)}
 .btn.icon{width:32px;padding:0}
-.btn.block{width:100%;height:36px}
-.btn.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent);background:var(--red-soft)}
-.btn.danger:hover{background:color-mix(in srgb,var(--red) 16%,transparent)}
-.btn:disabled{cursor:default;color:var(--text-2);background:transparent;border-color:var(--border)}
-.btn kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
+.btn.block{width:100%;height:38px;justify-content:space-between}
+.btn.danger{border-color:var(--pink);color:var(--pink-text);background:var(--pink-soft)}
+.btn:disabled{cursor:default;border-style:dashed;border-color:var(--rule-2);background:transparent;color:var(--ink-2)}
+.btn code{font:inherit;text-transform:none;letter-spacing:0}
 .btn.busy{pointer-events:none}
-.btn.busy kbd{display:none}
-.btn.busy::after{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+.btn.busy svg{display:none}
+.btn.busy::after{content:"";width:11px;height:11px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
-kbd{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:4px;border:1px solid var(--border-2);background:var(--raised);color:var(--text-2);font-size:11px;font-weight:500;line-height:1}
 
 /* header */
-header{display:flex;align-items:center;gap:12px;height:56px;padding:0 var(--gutter);border-bottom:1px solid var(--border)}
-.brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:-.01em}
-.logo{width:22px;height:22px;flex:none;color:var(--text)}
-.sep{width:1px;height:16px;background:var(--border-2)}
-.unofficial{font-size:13px;color:var(--text-2)}
+header{display:flex;align-items:center;gap:16px;height:60px;padding:0 var(--gutter)}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;font-stretch:112%;letter-spacing:.01em}
+.logo{width:24px;height:24px;flex:none;color:var(--ink)}
 .sp{flex:1}
+.ticks.top{margin:0 var(--gutter)}
 
 /* intro */
-.intro{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 32px;padding:32px var(--gutter) 20px}
-.intro-text{flex:1 1 420px}
-h1{margin:0;font-size:20px;font-weight:600;line-height:1.3;letter-spacing:-.015em}
-#count{margin-left:8px;font-weight:400;color:var(--text-2);font-variant-numeric:tabular-nums}
-.hint{max-width:68ch;margin:4px 0 0;font-size:13px;color:var(--text-2)}
-.hint b{font-weight:500;color:var(--text)}
-.switch{display:inline-flex;align-items:center;gap:10px;padding:6px 0;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer}
-.switch input{appearance:none;flex:none;margin:0;width:32px;height:18px;border-radius:999px;background:var(--border-2);position:relative;cursor:pointer;transition:background-color .2s}
-.switch input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0000004d;transition:transform .25s var(--ease)}
-.switch input:checked{background:var(--accent)}
-.switch input:checked::after{transform:translateX(14px)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 40px;padding:28px var(--gutter) 24px}
+h1{margin:0;font-size:34px;font-weight:600;font-stretch:104%;line-height:1;letter-spacing:-.025em}
+#count{display:inline-block;margin-left:10px;padding:1px 5px;border:1.5px solid var(--ink);font-size:13px;font-weight:600;letter-spacing:.06em;line-height:1.3;vertical-align:top}
+#count:empty{display:none}
+.hint{max-width:62ch;margin:12px 0 0;font-size:13px;color:var(--ink-2)}
+.hint b{font-weight:600;color:var(--ink)}
+.specs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 32px;margin:0}
+.specs div{display:grid;gap:6px}
+.specs dd{max-width:16ch;margin:0;overflow:hidden;font-size:22px;font-weight:500;line-height:1;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.switch input{appearance:none;flex:none;margin:0;width:38px;height:20px;border:1.5px solid var(--ink);border-radius:2px;background:transparent;position:relative;cursor:pointer;transition:background-color .2s}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;background:var(--ink);transition:transform .25s var(--ease)}
+.switch input:checked{background:var(--yellow);border-color:var(--on-yellow)}
+.switch input:checked::after{background:var(--on-yellow);transform:translateX(18px)}
 
-/* accounts */
+/* account passes */
 main{flex:1;padding:0 var(--gutter) 32px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,1fr));gap:16px;margin:0;padding:0;list-style:none}
-.card{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--card-shadow)}
-.ring{position:absolute;inset:-1px;border:2px solid var(--accent);border-radius:12px;pointer-events:none;view-transition-name:active-ring}
-.card-head{display:flex;align-items:flex-start;gap:8px;margin:-4px -6px 0 0}
-.who{flex:1;min-width:0;padding-top:4px}
-.name{margin:0;font-size:15px;font-weight:600;line-height:1.35;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.email{margin:2px 0 0;font-size:13px;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 48px;min-width:0;background:var(--paper);border:1px solid var(--rule)}
+.card.active{border-color:var(--rule-2)}
+.pass{display:flex;flex-direction:column;gap:14px;min-width:0;padding:16px}
+/* the ticket stub, torn off along a perforation; yellow on the active pass */
+.stub{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0;border-left:1.5px dashed var(--rule-2)}
+.stub>*{position:relative}
+.stub>.band{position:absolute;inset:-1px -1px -1px 0;background:var(--yellow);view-transition-name:active-band}
+.stub-word{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--on-yellow)}
+.code{flex:1;width:20px;min-height:36px;max-height:150px;background:repeating-linear-gradient(180deg,var(--on-yellow) 0 3px,transparent 3px 5px,var(--on-yellow) 5px 6px,transparent 6px 9px,var(--on-yellow) 9px 11px,transparent 11px 13px,var(--on-yellow) 13px 14px,transparent 14px 17px)}
+.card.active .key{border-color:var(--on-yellow);color:var(--on-yellow)}
+.card-head{display:flex;align-items:flex-start;gap:12px}
+.key{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.who{flex:1;min-width:0}
+.name{margin:0;overflow:hidden;font-size:20px;font-weight:600;font-stretch:104%;line-height:1.15;letter-spacing:-.01em;text-overflow:ellipsis;white-space:nowrap}
+.email{margin:3px 0 0;overflow:hidden;font-size:12.5px;color:var(--ink-2);text-overflow:ellipsis;white-space:nowrap}
 .rename input{width:100%;height:30px}
-.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:999px;border:1px solid var(--border);background:var(--raised);font-size:12px;font-weight:500;color:var(--text-2);white-space:nowrap}
-.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.badge.active{color:var(--accent-text);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
-.badge.resting{color:var(--amber);background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 32%,transparent)}
-.badge.next{color:var(--text)}
-.badge.signin{color:var(--red);background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 32%,transparent)}
-.usage{display:grid;gap:12px;padding-top:14px;border-top:1px solid var(--border)}
-.meter-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:13px;color:var(--text-2)}
-.val{font-weight:500;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
-.val small{font-size:12px;font-weight:400;color:var(--text-2)}
-.bar{height:4px;border-radius:999px;background:var(--track);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:inherit;background:var(--text-2);transition:width .6s var(--ease)}
-.bar.high i{background:var(--amber)}
-.bar.full i{background:var(--red)}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;height:22px;padding:0 8px;border:1px solid var(--rule-2);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;background:currentColor}
+.badge.active{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)}
+.badge.next{border-color:var(--ink);color:var(--ink)}
+.badge.resting{border-style:dashed;color:var(--ink)}
+.badge.signin{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-text)}
+.usage{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:14px;border-top:1px solid var(--rule);container-type:inline-size}
+.meter{display:grid;align-content:start;gap:6px;min-width:0}
+.num{font-size:min(56px,25cqi);font-weight:500;font-stretch:84%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.num small{margin-left:2px;font-size:.38em;letter-spacing:0;color:var(--ink-2)}
+.micro b{margin-right:8px;font-weight:700;color:var(--ink)}
+.bar{height:6px;background:var(--panel)}
+.bar i{display:block;height:100%;background:var(--ink);transition:width .6s var(--ease)}
+.meter.high .bar i,.meter.full .bar i{background:var(--pink)}
+.meter.full .num,.meter.full .num small{color:var(--pink-text)}
+.reset{display:grid;gap:2px;font-size:12.5px;line-height:1.25;font-variant-numeric:tabular-nums}
+.meter.wait .num{color:var(--ink-2)}
 .meter.wait .bar{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
-.usage-note{margin:0;font-size:13px;color:var(--text-2)}
-.usage .btn{justify-self:start}
-.browser{display:flex;align-items:center;gap:8px;color:var(--text-2)}
-select,input{height:32px;min-width:0;max-width:100%;padding:0 10px;border-radius:8px;border:1px solid var(--border-2);background-color:var(--surface);color:var(--text);font-size:13px;transition:border-color .15s}
-select{appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238f8f94' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:14px;cursor:pointer;text-overflow:ellipsis}
-select:hover,input:hover{border-color:color-mix(in srgb,var(--text-2) 60%,transparent)}
-input:focus{border-color:var(--accent)}
-input::placeholder{color:var(--text-2)}
-input[readonly]{background:var(--raised);color:var(--text-2);cursor:default}
-.browser select{flex:1}
+.usage-note{grid-column:1/-1;margin:0;font-size:13px;color:var(--ink-2)}
+.usage .btn{grid-column:1/-1;justify-self:start}
+.browser{display:grid;gap:6px}
+select,input{height:32px;min-width:0;max-width:100%;padding:0 10px;border-radius:2px;border:1px solid var(--rule-2);background-color:var(--field);color:var(--ink);font-size:13px;transition:border-color .15s}
+select{appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236f878e' stroke-width='1.75' stroke-linecap='square'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:14px;cursor:pointer;text-overflow:ellipsis}
+select:hover,input:hover{border-color:var(--ink)}
+input:focus{border-color:var(--ink)}
+input::placeholder{color:var(--ink-2)}
+input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
+.browser select{width:100%}
 .actions{display:flex;gap:8px;margin-top:auto}
 .confirm{display:grid;gap:10px;margin-top:auto}
-.confirm p{margin:0;font-size:13px;color:var(--text-2)}
+.confirm p{margin:0;font-size:13px;color:var(--ink-2)}
 
 /* menu */
 .menu{position:relative}
-.menu-list{position:absolute;right:0;top:calc(100% + 4px);z-index:10;min-width:232px;margin:0;padding:4px;list-style:none;background:var(--raised);border:1px solid var(--border-2);border-radius:10px;box-shadow:var(--pop-shadow);transform-origin:top right;animation:pop .14s var(--ease)}
+.menu-list{position:absolute;right:0;top:calc(100% + 4px);z-index:10;min-width:236px;margin:0;padding:4px;list-style:none;background:var(--field);border:1px solid var(--ink);border-radius:2px;box-shadow:var(--pop);transform-origin:top right;animation:pop .14s var(--ease)}
 @keyframes pop{from{opacity:0;transform:scale(.97) translateY(-2px)}}
-.menu-list button{display:flex;align-items:center;gap:10px;width:100%;height:32px;padding:0 10px;border:0;border-radius:6px;background:none;color:var(--text);font-size:13px;text-align:left;cursor:pointer}
-.menu-list button svg{color:var(--text-2)}
-.menu-list button:hover,.menu-list button:focus-visible{background:var(--hover);outline:none}
+.menu-list button{display:flex;align-items:center;gap:10px;width:100%;height:32px;padding:0 10px;border:0;background:none;color:var(--ink);font-size:13px;text-align:left;cursor:pointer}
+.menu-list button svg{color:var(--ink-2)}
+.menu-list button:hover,.menu-list button:focus-visible{background:var(--panel);outline:none}
 .menu-list button:disabled{opacity:.45;cursor:default;background:none}
-.menu-list .danger,.menu-list .danger svg{color:var(--red)}
-.menu-list hr{margin:4px -4px;border:0;border-top:1px solid var(--border)}
+.menu-list .danger,.menu-list .danger svg{color:var(--pink-text)}
+.menu-list hr{margin:4px -4px;border:0;border-top:1px solid var(--rule)}
 
-/* add account */
-.card.add{padding:0;border:1px dashed var(--border-2);background:transparent;box-shadow:none}
-.add-tile{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:152px;padding:24px;border:0;border-radius:11px;background:transparent;color:var(--text-2);font-size:13px;text-align:center;cursor:pointer;transition:background-color .15s,color .15s}
-.add-tile:hover{background:var(--surface);color:var(--text)}
-.add-tile svg{width:16px;height:16px;padding:7px;margin-bottom:8px;box-sizing:content-box;border:1px solid var(--border-2);border-radius:8px;background:var(--surface);color:var(--text)}
-.add-title{font-size:14px;font-weight:600;color:var(--text)}
-.add-sub{max-width:30ch}
-.card.add.open{padding:16px;border-style:solid;border-color:var(--border);background:var(--surface)}
+/* the empty slot: add account */
+.card.add{display:flex;padding:0;border:1px dashed var(--rule-2);background:radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/9px 9px}
+.add-tile{flex:1;display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;justify-content:center;gap:8px 10px;min-height:152px;padding:20px 24px 24px;border:0;background:transparent;color:var(--ink-2);font-size:13px;text-align:center;cursor:pointer;transition:background-color .15s}
+.add-tile:hover{background:color-mix(in srgb,var(--paper) 72%,transparent)}
+.add-tile svg{width:16px;height:16px;padding:6px;box-sizing:content-box;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+.add-tile span{padding:1px 6px;background:var(--bg)}
+.add-title{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.add-sub{flex-basis:100%;max-width:30ch}
+.card.add.open{padding:16px;border:1px solid var(--rule);background:var(--paper)}
 #add-form{flex:1;display:flex;flex-direction:column;gap:12px}
-#add-form h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
-#add-form p{margin:-6px 0 0;font-size:13px;color:var(--text-2)}
-.field{display:grid;gap:6px;font-size:13px;font-weight:500}
-.field small{font-size:12px;font-weight:400;color:var(--text-2)}
+#add-form h2{margin:0;font-size:20px;font-weight:600;font-stretch:104%;line-height:1.15;letter-spacing:-.01em}
+#add-form p{margin:-6px 0 0;font-size:13px;color:var(--ink-2)}
+.field{display:grid;gap:6px}
+.field small{font-size:12px;font-weight:400;letter-spacing:0;text-transform:none}
+.field input{font-size:13px;font-weight:400;letter-spacing:normal;text-transform:none}
 
-/* footer: Claude Code */
-.footer{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px var(--gutter);background:var(--bg);border-top:1px solid var(--border);font-size:13px}
-.claude{display:inline-flex;align-items:center;gap:8px;margin-right:8px;font-weight:500}
-.claude::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--border-2)}
-.claude.on::before{background:var(--green)}
-.footer label{color:var(--text-2)}
-.footer select{flex:1 1 240px;max-width:460px;font-family:var(--mono);font-size:12px}
-.btn code{font-size:12px}
+/* bottom bar: Claude Code */
+.footer{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px var(--gutter);background:var(--bg);border-top:1px solid var(--rule-2);font-size:13px}
+.claude{display:inline-flex;align-items:center;gap:8px;margin-right:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.claude::before{content:"";width:9px;height:9px;border:1.5px solid var(--ink)}
+.claude.on::before{background:var(--ink)}
+.footer select{flex:1 1 240px;max-width:460px}
 
 /* status toast */
-#status{position:fixed;bottom:calc(var(--footer-h,58px) + 12px);right:var(--gutter);z-index:20;max-width:min(440px,calc(100vw - 32px));margin:0;padding:10px 14px;border-radius:10px;border:1px solid var(--border-2);background:var(--raised);box-shadow:var(--pop-shadow);font-size:13px;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .35s var(--ease)}
+#status{position:fixed;bottom:calc(var(--footer-h,58px) + 12px);right:var(--gutter);z-index:20;max-width:min(440px,calc(100vw - 32px));margin:0;padding:10px 14px;border-radius:2px;background:var(--ink);color:var(--bg);box-shadow:var(--pop);font-size:13px;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .35s var(--ease)}
 #status.show{opacity:1;transform:none;pointer-events:auto;cursor:default}
-#status.err{color:var(--red)}
+#status.err{color:var(--toast-err)}
 
-::view-transition-group(active-ring){animation-duration:.45s;animation-timing-function:var(--ease)}
+::view-transition-group(active-band){animation-duration:.5s;animation-timing-function:var(--ease)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 
 @media (prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
 @media (max-width:640px){
-  .sep,.unofficial{display:none}
-  .intro{padding-top:24px}
+  .unofficial{display:none}
+  .intro{grid-template-columns:1fr;padding-top:22px}
   .footer{position:static}
   .footer select{max-width:none}
   html{scroll-padding-bottom:0}
@@ -190,31 +194,35 @@ input[readonly]{background:var(--raised);color:var(--text-2);cursor:default}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="19" cy="12" r="1.1"/></symbol>
-  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12 15h5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4.5 11h2v2h-2zM11 11h2v2h-2zM17.5 11h2v2h-2z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3M12 15h5"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 </svg>
 
 <header>
-  <span class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M7 9h10l-3-3M17 15H7l3 3" fill="none" style="stroke:var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>claude-switch</span>
-  <span class="sep" aria-hidden="true"></span>
-  <span class="unofficial">Unofficial · nothing leaves this computer</span>
+  <span class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="currentColor"/><path d="M7 9h10l-3-3M17 15H7l3 3" fill="none" style="stroke:var(--bg)" stroke-width="2" stroke-linecap="square"/></svg>claude-switch</span>
+  <span class="micro unofficial">Unofficial · nothing leaves this computer</span>
   <span class="sp"></span>
-  <button class="btn primary" data-act="add-open">Add account</button>
+  <button class="btn primary" data-act="add-open"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add account</button>
 </header>
+<div class="ticks top" aria-hidden="true"></div>
 
 <section class="intro" aria-labelledby="title">
-  <div class="intro-text">
+  <div>
     <h1 id="title">Accounts<span id="count"></span></h1>
     <p class="hint" id="hint">Open Claude sessions pick up a switch on their next message.</p>
   </div>
-  <label class="switch"><input type="checkbox" id="auto" role="switch"> Switch automatically</label>
+  <dl class="specs">
+    <div><dt class="micro">Active</dt><dd id="spec-active">—</dd></div>
+    <div><dt class="micro">Switches at</dt><dd id="spec-at">90%</dd></div>
+    <div><dt class="micro" id="auto-label">Switch automatically</dt><dd><label class="switch"><input type="checkbox" id="auto" role="switch" aria-labelledby="auto-label"><span id="auto-state">Off</span></label></dd></div>
+  </dl>
 </section>
 
 <main>
@@ -223,7 +231,7 @@ input[readonly]{background:var(--raised);color:var(--text-2);cursor:default}
 
 <section class="footer" aria-label="Claude Code">
   <span class="claude" id="claude">Claude Code</span>
-  <label for="project">Reopen Claude in</label>
+  <label class="micro" for="project">Reopen Claude in</label>
   <select id="project"></select>
   <button class="btn" id="continue">Open with <code>--continue</code></button>
 </section>
@@ -236,7 +244,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = (n) => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// The active ring glides to the newly active card where view transitions exist.
+// The yellow stub slides to the newly active pass where view transitions exist.
 const transition = (fn) => (document.startViewTransition && !reduced ? document.startViewTransition(fn) : fn());
 let S = null, openMenu = null, adding = false, renaming = null, confirmRemove = null, prefill = null;
 // The server's own wording for a login that is gone and needs a new sign-in.
@@ -276,16 +284,17 @@ async function refreshUsage() {
 function usageHtml(name) {
   const u = USAGE && USAGE[name];
   if (u && u.error) return `<div class="usage"><p class="usage-note">${esc(u.error)}</p>${needsSignIn(name) ? `<button class="btn" data-act="resign" data-name="${esc(name)}">Sign in again</button>` : ''}</div>`;
-  // Until the numbers arrive, empty meters hold the card's shape.
-  const row = (label, w) => {
+  // Until the numbers arrive, placeholder meters hold the pass's shape.
+  const row = (no, label, w) => {
     if (u && !w) return '';
-    if (!w) return `<div class="meter wait" aria-hidden="true"><div class="meter-top"><span>${label}</span><span class="val"><small>Checking…</small></span></div><div class="bar"><i style="width:0"></i></div></div>`;
+    if (!w) return `<div class="meter wait" aria-hidden="true"><span class="micro"><b>${no}</b>${label}</span><span class="num">—</span><div class="bar"><i style="width:0"></i></div><span class="reset"><span class="micro">Checking</span>&nbsp;</span></div>`;
     const cls = w.pct >= 100 ? 'full' : w.pct >= 80 ? 'high' : '';
-    const reset = w.resetsAt ? `<small> · resets ${esc(when(w.resetsAt))}</small>` : '';
-    return `<div class="meter"><div class="meter-top"><span>${label}</span><span class="val">${w.pct}%${reset}</span></div>
-      <div class="bar ${cls}" role="meter" aria-label="${label} limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w.pct}"><i style="width:${Math.min(100, w.pct)}%"></i></div></div>`;
+    const reset = w.resetsAt ? `<span class="micro">Resets</span>${esc(when(w.resetsAt))}` : '&nbsp;';
+    return `<div class="meter ${cls}"><span class="micro"><b>${no}</b>${label}</span><span class="num">${w.pct}<small>%</small></span>
+      <div class="bar" role="meter" aria-label="${label} limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w.pct}"><i style="width:${Math.min(100, w.pct)}%"></i></div>
+      <span class="reset">${reset}</span></div>`;
   };
-  const rows = row('Session', u && u.session) + row('Week', u && u.week);
+  const rows = row('01', 'Session', u && u.session) + row('02', 'Week', u && u.week);
   return `<div class="usage" title="Share of this plan's limit used, and when it resets">${rows || '<p class="usage-note">No usage reported for this account.</p>'}</div>`;
 }
 
@@ -312,7 +321,7 @@ function browserSelect(a) {
     }
     opts.push(`<option value="${esc(b.id)}|__new">${esc(b.name)} · New profile…</option></optgroup>`);
   }
-  return `<label class="browser">${icon('globe')}
+  return `<label class="browser"><span class="micro"><b>03</b>Browser profile</span>
     <select data-browser="${esc(a.name)}" aria-label="Browser profile for ${esc(a.name)}">${opts.join('')}</select></label>`;
 }
 
@@ -331,13 +340,12 @@ function cardHtml(a, i) {
   const nameEl = renaming === a.name
     ? `<form class="rename" data-rename="${esc(a.name)}"><input name="to" value="${esc(a.name)}" aria-label="New name" pattern="[A-Za-z0-9][A-Za-z0-9_.\\-]{0,31}" required autofocus></form>`
     : `<h3 class="name" title="${esc(a.name)}">${esc(a.name)}</h3>`;
-  const key = i < 9 ? `<kbd aria-hidden="true">${i + 1}</kbd>` : '';
+  const key = i < 9 ? `<span class="key" title="Press ${i + 1} to switch">${i + 1}</span>` : '<span class="key" aria-hidden="true">·</span>';
   const actions = confirmRemove === a.name
     ? `<div class="confirm"><p>Forget this login on this computer? You can sign in again any time.</p>
         <div class="actions"><button class="btn danger" data-act="remove-yes" data-name="${esc(a.name)}">Remove</button><button class="btn" data-act="remove-no">Keep</button></div></div>`
-    : `<div class="actions"><button class="btn block" data-act="switch" data-name="${esc(a.name)}" ${a.active ? 'disabled' : ''}${i < 9 ? ` aria-keyshortcuts="${i + 1}"` : ''}>${a.active ? icon('check') + 'Active' : 'Switch'}${key}</button></div>`;
-  return `<li class="card ${st.cls}" data-card="${esc(a.name)}"${a.active ? ' aria-current="true"' : ''}>
-    ${a.active ? '<span class="ring" aria-hidden="true"></span>' : ''}
+    : `<div class="actions"><button class="btn block${a.active ? '' : ' primary'}" data-act="switch" data-name="${esc(a.name)}" ${a.active ? 'disabled' : ''}${i < 9 ? ` aria-keyshortcuts="${i + 1}"` : ''}>${a.active ? 'Active account' : 'Switch' + icon('arrow')}</button></div>`;
+  return `<li class="card ${st.cls}" data-card="${esc(a.name)}"${a.active ? ' aria-current="true"' : ''}><div class="pass">
     <div class="card-head">
       <div class="who">${nameEl}<p class="email" title="${esc(a.email)}">${esc(a.email)}${a.plan ? ' · ' + esc(a.plan) : ''}</p></div>
       <div class="menu"><button class="btn icon ghost" data-act="menu" data-name="${esc(a.name)}" aria-haspopup="menu" aria-expanded="${openMenu === a.name}" aria-label="More for ${esc(a.name)}">${icon('more')}</button>${menu}</div>
@@ -346,7 +354,7 @@ function cardHtml(a, i) {
     ${usageHtml(a.name)}
     ${browserSelect(a)}
     ${actions}
-  </li>`;
+  </div><div class="stub">${a.active ? '<span class="band" aria-hidden="true"></span>' : ''}${key}${a.active ? '<span class="stub-word" aria-hidden="true">Active</span><span class="code" aria-hidden="true"></span>' : ''}</div></li>`;
 }
 
 function addHtml() {
@@ -359,8 +367,8 @@ function addHtml() {
   return `<li class="card add open"><form id="add-form">
     <h2>${prefill ? `Sign in to ${esc(pf.name)} again` : first ? 'Add your first account' : 'Add account'}</h2>
     <p>${first ? 'Sign in to each of your Claude accounts once on this computer. A browser page opens for the sign-in.' : 'A browser page opens for the sign-in.'}</p>
-    <label class="field">Name<input name="name" value="${esc(pf.name)}"${prefill ? ' readonly' : ''} required pattern="[A-Za-z0-9][A-Za-z0-9_.\\-]{0,31}" placeholder="work" autocomplete="off" autofocus></label>
-    <label class="field"><span>Email <small>(optional, fills in the sign-in page)</small></span><input name="email" type="email" value="${esc(pf.email)}" placeholder="you@example.com" autocomplete="off"></label>
+    <label class="field micro">Name<input name="name" value="${esc(pf.name)}"${prefill ? ' readonly' : ''} required pattern="[A-Za-z0-9][A-Za-z0-9_.\\-]{0,31}" placeholder="work" autocomplete="off" autofocus></label>
+    <label class="field micro"><span>Email <small>(optional, fills in the sign-in page)</small></span><input name="email" type="email" value="${esc(pf.email)}" placeholder="you@example.com" autocomplete="off"></label>
     <div class="actions"><button class="btn primary" type="submit">Sign in</button>${first ? '' : '<button class="btn" type="button" data-act="add-close">Cancel</button>'}</div>
   </form></li>`;
 }
@@ -369,12 +377,17 @@ function render() {
   const n = S.claudeRunning;
   $('#claude').textContent = n ? `Claude Code: ${n} session${n > 1 ? 's' : ''} running` : 'Claude Code is not running';
   $('#claude').classList.toggle('on', !!n);
-  $('#count').textContent = S.accounts.length || '';
+  $('#count').textContent = S.accounts.length ? String(S.accounts.length).padStart(2, '0') : '';
   $('header [data-act=add-open]').hidden = !S.accounts.length; // the first-account form is already on screen
+  const act = S.accounts.find((a) => a.active);
+  $('#spec-active').textContent = act ? act.name : '—';
+  $('#spec-active').title = act ? act.email : '';
+  $('#spec-at').textContent = `${SWITCH_AT}%`;
   $('#auto').checked = S.autoSwitch;
+  $('#auto-state').textContent = S.autoSwitch ? 'On' : 'Off';
   $('#hint').innerHTML = S.autoSwitch
     ? `When the active account passes <b>${SWITCH_AT}%</b> of a limit, your next prompt goes to the account with the most room. If a reply still hits a limit, it switches and you type <b>continue</b>.`
-    : 'Open Claude sessions pick up a switch on their next message. Turn this on to move to the account with the most room before a limit stops you.';
+    : 'Open Claude sessions pick up a switch on their next message. Turn on automatic switching to move to the account with the most room before a limit stops you.';
   if (document.activeElement && document.activeElement.closest('#add-form, [data-rename]')) return; // don't wipe a form being typed in
   if ($('#add-form .busy')) return; // sign-in in progress
   const typed = $('#add-form') ? Object.fromEntries(new FormData($('#add-form'))) : null;
