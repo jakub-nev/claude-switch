@@ -86,6 +86,29 @@ h1{margin:0;font-size:34px;font-weight:600;font-stretch:104%;line-height:1;lette
 .switch input:checked{background:var(--yellow);border-color:var(--on-yellow)}
 .switch input:checked::after{background:var(--on-yellow);transform:translateX(18px)}
 
+/* reset timeline: when each account's session room comes back, over the next 5 hours */
+.timeline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;margin:0 var(--gutter) 18px;padding:10px 16px 12px;border:1px solid var(--rule)}
+.tl-top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
+.tl-track{position:relative;height:84px;margin:0 14px;background:radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/9px 9px}
+.tl-line{position:absolute;left:0;right:0;bottom:21px;height:1px;background:var(--ink)}
+.tl-tick{position:absolute;bottom:0;display:grid;justify-items:center;gap:6px;padding:0 4px;background:var(--bg);transform:translateX(-50%);white-space:nowrap}
+.tl-tick::before{content:"";width:5px;height:5px;background:var(--ink)}
+.tl-marks{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.tl-mark{position:absolute;bottom:22px;display:grid;justify-items:center;transform:translateX(-50%)}
+.tl-mark::after{content:"";width:1px;height:9px;background:var(--ink)}
+.tl-mark[data-row="1"]::after{height:33px}
+.tl-mark .key,.tl-later .key{width:26px;height:26px;font-size:13px;background:var(--bg)}
+.tl-mark.active .key{background:var(--yellow);border-color:var(--on-yellow);color:var(--on-yellow)}
+.tl-mark.next .key{background:var(--ink);color:var(--bg)}
+.tl-mark.resting .key{border-style:dashed;border-color:var(--pink);color:var(--pink-text)}
+.tl-later{display:grid;align-content:start;gap:10px;min-width:120px;padding-left:16px;border-left:1px dashed var(--rule-2)}
+.tl-later ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tl-later .tl-mark{position:static;transform:none}
+.tl-later .tl-mark::after{display:none}
+.tl-caption{margin:0;font-size:13px}
+.tl-caption .micro{margin-right:10px}
+.tl-caption b{font-weight:600}
+
 /* account passes */
 main{flex:1;padding:0 var(--gutter) 32px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin:0;padding:0;list-style:none}
@@ -190,6 +213,8 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
 @media (max-width:640px){
   .unofficial{display:none}
   .intro{grid-template-columns:1fr;padding-top:22px}
+  .timeline{grid-template-columns:1fr}
+  .tl-later{padding:10px 0 0;border-left:0;border-top:1px dashed var(--rule-2)}
   .footer{position:static}
   .footer select{max-width:none}
   html{scroll-padding-bottom:0}
@@ -230,6 +255,8 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
     <div><dt class="micro" id="auto-label">Switch automatically</dt><dd><label class="switch"><input type="checkbox" id="auto" role="switch" aria-labelledby="auto-label"><span id="auto-state">Off</span></label></dd></div>
   </dl>
 </section>
+
+<section class="timeline" id="timeline" aria-label="Session resets in the next 5 hours" hidden></section>
 
 <main>
   <ul class="cards" id="cards" aria-label="Accounts"></ul>
@@ -381,11 +408,41 @@ function addHtml() {
   </form></li>`;
 }
 
+// The next 5 hours as a scale: each account's key box sits where its session room comes back
+// (resting accounts where they return); the rest wait in the "not started · later" slot.
+const SPAN = 5 * 3600e3;
+function timelineHtml() {
+  const now = Date.now(), on = [], later = [];
+  S.accounts.forEach((a, i) => {
+    const u = USAGE && USAGE[a.name], s = u && !u.error && u.session;
+    const t = a.limitedUntil || (s && s.pct > 0 && s.resetsAt > now ? s.resetsAt : null);
+    const cls = a.active ? 'active' : a.limitedUntil ? 'resting' : NEXT && NEXT.n === a.name ? 'next' : '';
+    const label = `${a.name}: ${t ? `${a.limitedUntil ? 'back' : 'session resets'} ${rel(t)}` : 'session not started'}`;
+    (t && t - now <= SPAN ? on : later).push({ name: a.name, cls, label, t, key: i < 9 ? i + 1 : '·' });
+  });
+  const li = (m, extra = '') => `<li class="tl-mark ${m.cls}" data-name="${esc(m.name)}"${extra} aria-label="${esc(m.label)}" title="${esc(m.label)}"><span class="key">${m.key}</span></li>`;
+  let last = -100; // markers closer than 6% of the scale step up a row
+  const marks = on.sort((x, y) => x.t - y.t).map((m) => {
+    const pos = Math.max(0, Math.min(100, ((m.t - now) / SPAN) * 100)), row = pos - last < 6 ? 1 : 0;
+    if (!row) last = pos;
+    return li(m, ` data-row="${row}" style="left:${pos.toFixed(2)}%"`);
+  }).join('');
+  const ticks = [0, 1, 2, 3, 4, 5].map((h) => `<span class="tl-tick micro" style="left:${h * 20}%">${h ? `+${h} h` : 'Now'}</span>`).join('');
+  const cap = S.accounts.length < 2 ? '' : !USAGE ? '<p class="tl-caption micro">Checking limits…</p>'
+    : NEXT ? `<p class="tl-caption"><span class="micro">Next up</span><b>${esc(NEXT.n)}</b> — ${esc(NEXT.why)}</p>`
+    : '<p class="tl-caption">No other account has room right now.</p>';
+  return `<div class="tl-top"><span class="micro">Session resets · next 5 h</span>${cap}</div>
+    <div class="tl-track"><div class="tl-line"></div>${ticks}<ol class="tl-marks">${marks}</ol></div>
+    <div class="tl-later"><span class="micro">Not started · later</span><ol>${later.map((m) => li(m)).join('') || '<li class="micro">—</li>'}</ol></div>`;
+}
+
 function render() {
   const n = S.claudeRunning;
   $('#claude').textContent = n ? `Claude Code: ${n} session${n > 1 ? 's' : ''} running` : 'Claude Code is not running';
   $('#claude').classList.toggle('on', !!n);
   $('#count').textContent = S.accounts.length ? String(S.accounts.length).padStart(2, '0') : '';
+  $('#timeline').hidden = !S.accounts.length;
+  $('#timeline').innerHTML = timelineHtml();
   $('header [data-act=add-open]').hidden = !S.accounts.length; // the first-account form is already on screen
   const act = S.accounts.find((a) => a.active);
   $('#spec-active').textContent = act ? act.name : '—';

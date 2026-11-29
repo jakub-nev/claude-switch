@@ -549,7 +549,7 @@ function openAppWindow(url) {
   const pref = ['edge', 'chrome', 'brave', 'chromium', 'vivaldi'];
   const bs = detectBrowsers().sort((a, b) => pref.indexOf(a.id) - pref.indexOf(b.id));
   if (bs.length) {
-    spawn(bs[0].exe, [`--app=${url}`, '--window-size=1000,720'], { detached: true, stdio: 'ignore' }).unref();
+    spawn(bs[0].exe, [`--app=${url}`, '--window-size=1000,880'], { detached: true, stdio: 'ignore' }).unref();
   } else if (IS_WIN) {
     spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
   } else {
