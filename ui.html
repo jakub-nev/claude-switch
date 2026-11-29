@@ -404,7 +404,7 @@ document.addEventListener('submit', async (e) => {
     const btn = $('button[type=submit]', f), d = Object.fromEntries(new FormData(f));
     btn.classList.add('busy'); btn.textContent = 'Waiting for sign-in';
     status('Finish the sign-in in the browser page that just opened.');
-    try { const r = await api('/api/add', { name: d.name.trim(), email: d.email.trim() || undefined }); adding = false; status(`Saved ${r.email} as ${d.name.trim()}. It is now patched in.`); }
+    try { const r = await api('/api/add', { name: d.name.trim(), email: d.email.trim() || undefined }); adding = false; btn.classList.remove('busy'); status(`Saved ${r.email} as ${d.name.trim()}. It is now patched in.`); }
     catch (err) { status(err.message, true); btn.classList.remove('busy'); btn.textContent = 'Sign in'; return; }
     refresh();
   } else if (f.dataset.rename) {
