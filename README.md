@@ -3,8 +3,8 @@
 Switch [Claude Code](https://claude.com/claude-code) between several Claude accounts in one click, and keep working in the same conversation when one account hits its usage limit.
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/claude-switch-light.png">
-  <img src="docs/claude-switch-dark.png" width="760" alt="claude-switch window: three Claude accounts side by side as passes, each with its session and weekly usage in large numbers. The active account carries a yellow stub, one is next up, and a third is resting until its limit resets.">
+  <source media="(prefers-color-scheme: light)" srcset="docs/claude-switch-2-light.png">
+  <img src="docs/claude-switch-2-dark.png" width="760" alt="claude-switch window: a timeline of when each account's session resets, with the next-up account and why, above three Claude accounts side by side as passes with their session and weekly usage. The active account carries a yellow stub, one is next up, and a third is resting until its limit resets.">
 </picture>
 
 > Unofficial community tool. Not affiliated with or endorsed by Anthropic. Nothing leaves your computer.
