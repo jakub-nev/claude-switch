@@ -4,166 +4,193 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>claude-switch</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233b2a20'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23171210' stroke='%23c23b2a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23171717'/%3E%3Cpath d='M7 9h10l-3-3M17 15H7l3 3' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-@font-face{font-family:"Courier Prime";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/courier-prime-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Courier Prime";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/courier-prime-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Courier Prime";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/courier-prime-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Courier Prime";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/courier-prime-700-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/archivo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/archivo-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Geist;font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/geist-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Geist;font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/geist-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:400 600;font-display:swap;src:url("assets/fonts/geist-mono-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:400 600;font-display:swap;src:url("assets/fonts/geist-mono-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
   color-scheme:dark;
-  --board:#33251c; --board-edge:#271c15; --rule:#b88a3b55;
-  --on-board:#efe4cc; --on-board-2:#d2bf9a;
-  --label:#efe4cc; --label-2:#e4d6b8; --ink:#1e1712; --ink-2:#5a4330;
-  --brass:#b88a3b; --brass-hi:#d9ae5f; --cord:#c23b2a; --cord-hi:#e0513e;
-  --plate:#171210; --plate-text:#e9dcc2; --plate-2:#b9a582;
-  --ok:#7fb069; --shadow:0 2px 3px #0000004d,0 10px 24px -8px #00000080;
-  --radius:10px;
-  --mono:"Courier Prime",ui-monospace,monospace;
-  --sans:Archivo,system-ui,sans-serif;
+  --bg:#0a0a0a; --surface:#111; --raised:#171717; --hover:#222; --track:#262626;
+  --border:#242424; --border-2:#363636;
+  --text:#ededed; --text-2:#a1a1a1;
+  --accent:#3b82f6; --accent-text:#6ea8fe; --accent-soft:#3b82f61f;
+  --amber:#f2a93b; --amber-soft:#f2a93b1a;
+  --red:#ff6b6b; --red-soft:#ff6b6b1a;
+  --green:#3fb950;
+  --card-shadow:none;
+  --pop-shadow:0 16px 36px -12px #000000c0,0 2px 6px #00000080;
+  --sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono","Cascadia Mono",monospace;
   --ease:cubic-bezier(.16,1,.3,1);
-  --gutter:max(clamp(16px,3vw,28px),calc((100vw - 1180px) / 2));
+  --gutter:max(16px,calc((100vw - 1120px) / 2));
 }
 @media (prefers-color-scheme:light){
   :root{
     color-scheme:light;
-    --board:#cdb48b; --board-edge:#b99d70; --rule:#5a433055;
-    --on-board:#22180f; --on-board-2:#4a3523;
-    --label:#fbf6ea; --label-2:#f1e8d4;
-    --shadow:0 1px 2px #3b2a2033,0 10px 22px -10px #3b2a2066;
+    --bg:#fafafa; --surface:#fff; --raised:#fff; --hover:#f2f2f3; --track:#ececed;
+    --border:#e6e6e8; --border-2:#d6d6d9;
+    --text:#171717; --text-2:#5e5e63;
+    --accent:#2563eb; --accent-text:#1d4ed8; --accent-soft:#2563eb12;
+    --amber:#9a5800; --amber-soft:#f2a93b24;
+    --red:#cf222e; --red-soft:#cf222e12;
+    --green:#1a7f37;
+    --card-shadow:0 1px 2px #0000000a;
+    --pop-shadow:0 16px 36px -14px #00000033,0 2px 6px #0000000f;
   }
 }
 *{box-sizing:border-box}
-html{background:var(--board);color:var(--on-board);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+html{background:var(--bg);color:var(--text);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-padding-bottom:calc(var(--footer-h,58px) + 12px)}
+[hidden]{display:none!important}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column}
-::selection{background:var(--brass);color:var(--ink)}
-:focus-visible{outline:2px solid var(--brass-hi);outline-offset:2px}
-.jack:not(.add) :focus-visible{outline-color:var(--ink)}
-::-webkit-scrollbar{width:12px;height:12px}
-::-webkit-scrollbar-thumb{background:var(--brass);border:3px solid var(--board);border-radius:8px}
-::-webkit-scrollbar-track{background:var(--board)}
+::selection{background:color-mix(in srgb,var(--accent) 32%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--border-2);border:2px solid var(--bg);border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
 button,input,select{font:inherit;color:inherit}
-svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+code,kbd{font-family:var(--mono)}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;border-radius:7px;border:1px solid var(--brass);background:transparent;color:var(--on-board);font-weight:600;font-size:14px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.btn:hover{background:#b88a3b22;border-color:var(--brass-hi)}
-.btn.primary{background:var(--brass);border-color:var(--brass);color:var(--ink)}
-.btn.primary:hover{background:var(--brass-hi);border-color:var(--brass-hi)}
-.btn:disabled{opacity:.55;cursor:default;background:transparent}
-.btn.primary:disabled{background:var(--brass)}
-.btn.icon{padding:0;width:38px;justify-content:center}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border-2);background:var(--surface);color:var(--text);font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--text);border-color:var(--text);color:var(--bg)}
+.btn.primary:hover{background:color-mix(in srgb,var(--text) 84%,var(--bg))}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--text-2)}
+.btn.ghost:hover,.btn.ghost[aria-expanded="true"]{background:var(--hover);color:var(--text)}
+.btn.icon{width:32px;padding:0}
+.btn.block{width:100%;height:36px}
+.btn.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent);background:var(--red-soft)}
+.btn.danger:hover{background:color-mix(in srgb,var(--red) 16%,transparent)}
+.btn:disabled{cursor:default;color:var(--text-2);background:transparent;border-color:var(--border)}
+.btn kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
 .btn.busy{pointer-events:none}
+.btn.busy kbd{display:none}
 .btn.busy::after{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
+kbd{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:4px;border:1px solid var(--border-2);background:var(--raised);color:var(--text-2);font-size:11px;font-weight:500;line-height:1}
 
 /* header */
-header{display:flex;align-items:center;gap:14px;padding:14px var(--gutter);border-bottom:1px solid var(--rule)}
-.mark{font:800 19px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase}
-.unofficial{font:400 13px var(--mono);color:var(--on-board-2)}
-header .sp{flex:1}
+header{display:flex;align-items:center;gap:12px;height:56px;padding:0 var(--gutter);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.logo{width:22px;height:22px;flex:none;color:var(--text)}
+.sep{width:1px;height:16px;background:var(--border-2)}
+.unofficial{font-size:13px;color:var(--text-2)}
+.sp{flex:1}
 
-/* the terminal line */
-.line{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:22px var(--gutter) 0;padding:14px 18px 14px 58px;background:var(--plate);color:var(--plate-text);border-radius:var(--radius);box-shadow:var(--shadow)}
-.plug{position:absolute;left:21px;bottom:16px;width:16px;height:16px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 4px #b88a3b40}
-.line::before{content:"";position:absolute;left:28px;top:18px;bottom:30px;border-left:2px dotted #b88a3b66}
-.line-text{font:400 14px var(--mono)}
-.line-text b{font-weight:700}
-.line .sp{flex:1}
-.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--plate-text)}
-.switch input{appearance:none;margin:0;width:40px;height:22px;border-radius:11px;background:#4a3a2c;position:relative;cursor:pointer;transition:background .2s}
-.switch input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--plate-text);transition:transform .25s var(--ease)}
-.switch input:checked{background:var(--brass)}
-.switch input:checked::after{background:var(--ink)}
-.switch input:checked::after{transform:translateX(18px)}
-.hint{width:100%;margin:0;font-size:13px;color:var(--plate-2)}
-#status{width:100%;margin:0;font:400 13px var(--mono);color:var(--brass-hi);min-height:0}
-#status:empty{display:none}
-#status.err{color:#ff8a78}
+/* intro */
+.intro{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 32px;padding:32px var(--gutter) 20px}
+.intro-text{flex:1 1 420px}
+h1{margin:0;font-size:20px;font-weight:600;line-height:1.3;letter-spacing:-.015em}
+#count{margin-left:8px;font-weight:400;color:var(--text-2);font-variant-numeric:tabular-nums}
+.hint{max-width:68ch;margin:4px 0 0;font-size:13px;color:var(--text-2)}
+.hint b{font-weight:500;color:var(--text)}
+.switch{display:inline-flex;align-items:center;gap:10px;padding:6px 0;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer}
+.switch input{appearance:none;flex:none;margin:0;width:32px;height:18px;border-radius:999px;background:var(--border-2);position:relative;cursor:pointer;transition:background-color .2s}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0000004d;transition:transform .25s var(--ease)}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{transform:translateX(14px)}
 
-/* board */
-main{flex:1;position:relative;padding:44px var(--gutter) 28px}
-#cord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
-#cord-tip{fill:var(--cord);stroke:var(--plate);stroke-width:2.5}
-#cord path{fill:none;stroke:var(--cord);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 3px 2px #00000059)}
-.jacks{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px;list-style:none;margin:0;padding:0}
-.jack{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--label);color:var(--ink);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-.jack.live{box-shadow:0 0 0 2px var(--cord),var(--shadow)}
-.jack-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.hole{width:38px;height:38px;border-radius:50%;background:var(--plate);border:5px solid var(--brass);box-shadow:inset 0 0 0 3px #3b2a20;flex:none}
-.live .hole{border-color:var(--cord)}
-.resting .hole{border-color:#9c8a6d}
-.key{font:700 12px var(--mono);color:var(--ink-2);border:1px solid #5a433044;border-radius:4px;padding:1px 6px}
-.name{margin:0;padding-top:10px;border-top:1px dashed #3b2a2059;font:700 18px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
-.meta{margin:0;font:400 14px/1.5 var(--mono);color:var(--ink-2);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.state{display:flex;align-items:center;gap:8px;font:650 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.state::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.live .state{color:var(--cord)}
-.free .state{color:#3f6b2f}
-.resting .state{color:#8a5a12}
-.usage{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 10px;margin:2px 0 0;padding:10px 0 2px;border-top:1px dashed #3b2a2059}
-.usage dt{font:650 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.usage dd{margin:0}
-.bar{height:6px;border-radius:3px;background:#3b2a2024;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:3px;background:var(--ink-2);transition:width .6s var(--ease)}
-.bar.high i{background:#b07a1f}
-.bar.full i{background:#8a5a12}
-.pct{font:400 13px var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right;white-space:nowrap}
-.pct small{font-size:12px;color:var(--ink-2)}
-.usage-note{grid-column:1/-1;margin:0;font:400 12px/1.4 var(--sans);color:var(--ink-2)}
-.actions{display:flex;gap:8px;margin-top:auto;padding-top:6px}
-.jack .btn{color:var(--ink);border-color:#5a433066}
-.jack .btn:hover{background:#3b2a2012;border-color:var(--ink-2)}
-.jack .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--label)}
-.jack .btn.primary:hover{background:#3b2a20}
-.jack .btn.primary:disabled{background:transparent;color:var(--ink-2);border-color:#5a433044}
-.browser-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
-.browser-row select,.field input,.footer select{min-height:34px;border-radius:6px;border:1px solid #5a433066;background:var(--label-2);color:var(--ink);padding:0 8px;max-width:100%}
-.browser-row select{flex:1;min-width:0}
+/* accounts */
+main{flex:1;padding:0 var(--gutter) 32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.card{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--card-shadow)}
+.ring{position:absolute;inset:-1px;border:2px solid var(--accent);border-radius:12px;pointer-events:none;view-transition-name:active-ring}
+.card-head{display:flex;align-items:flex-start;gap:8px;margin:-4px -6px 0 0}
+.who{flex:1;min-width:0;padding-top:4px}
+.name{margin:0;font-size:15px;font-weight:600;line-height:1.35;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.email{margin:2px 0 0;font-size:13px;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rename input{width:100%;height:30px}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:999px;border:1px solid var(--border);background:var(--raised);font-size:12px;font-weight:500;color:var(--text-2);white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.active{color:var(--accent-text);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.badge.resting{color:var(--amber);background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 32%,transparent)}
+.badge.next{color:var(--text)}
+.badge.signin{color:var(--red);background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 32%,transparent)}
+.usage{display:grid;gap:12px;padding-top:14px;border-top:1px solid var(--border)}
+.meter-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:13px;color:var(--text-2)}
+.val{font-weight:500;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.val small{font-size:12px;font-weight:400;color:var(--text-2)}
+.bar{height:4px;border-radius:999px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:var(--text-2);transition:width .6s var(--ease)}
+.bar.high i{background:var(--amber)}
+.bar.full i{background:var(--red)}
+.meter.wait .bar{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.usage-note{margin:0;font-size:13px;color:var(--text-2)}
+.usage .btn{justify-self:start}
+.browser{display:flex;align-items:center;gap:8px;color:var(--text-2)}
+select,input{height:32px;min-width:0;max-width:100%;padding:0 10px;border-radius:8px;border:1px solid var(--border-2);background-color:var(--surface);color:var(--text);font-size:13px;transition:border-color .15s}
+select{appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238f8f94' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:14px;cursor:pointer;text-overflow:ellipsis}
+select:hover,input:hover{border-color:color-mix(in srgb,var(--text-2) 60%,transparent)}
+input:focus{border-color:var(--accent)}
+input::placeholder{color:var(--text-2)}
+input[readonly]{background:var(--raised);color:var(--text-2);cursor:default}
+.browser select{flex:1}
+.actions{display:flex;gap:8px;margin-top:auto}
+.confirm{display:grid;gap:10px;margin-top:auto}
+.confirm p{margin:0;font-size:13px;color:var(--text-2)}
 
 /* menu */
 .menu{position:relative}
-.menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:5;min-width:220px;margin:0;padding:6px;list-style:none;background:var(--plate);color:var(--plate-text);border-radius:8px;box-shadow:0 4px 6px #0000004d,0 18px 40px -12px #000000a0;transform-origin:top right;animation:pop .18s var(--ease)}
-@keyframes pop{from{opacity:0;transform:scale(.96) translateY(-4px)}}
-.menu-list button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:5px;background:none;text-align:left;font-size:14px;cursor:pointer}
-.menu-list button:hover,.menu-list button:focus-visible{background:#ffffff14;outline:none}
-.menu-list button.danger{color:#ff8a78}
-.menu-list hr{border:0;border-top:1px solid #ffffff1f;margin:5px 4px}
+.menu-list{position:absolute;right:0;top:calc(100% + 4px);z-index:10;min-width:232px;margin:0;padding:4px;list-style:none;background:var(--raised);border:1px solid var(--border-2);border-radius:10px;box-shadow:var(--pop-shadow);transform-origin:top right;animation:pop .14s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(-2px)}}
+.menu-list button{display:flex;align-items:center;gap:10px;width:100%;height:32px;padding:0 10px;border:0;border-radius:6px;background:none;color:var(--text);font-size:13px;text-align:left;cursor:pointer}
+.menu-list button svg{color:var(--text-2)}
+.menu-list button:hover,.menu-list button:focus-visible{background:var(--hover);outline:none}
+.menu-list button:disabled{opacity:.45;cursor:default;background:none}
+.menu-list .danger,.menu-list .danger svg{color:var(--red)}
+.menu-list hr{margin:4px -4px;border:0;border-top:1px solid var(--border)}
 
-/* the empty jack: add account */
-.add{background:transparent;color:var(--on-board);border:2px dashed var(--rule);box-shadow:none}
-.add .hole{background:transparent;border-style:dashed;border-color:var(--rule);box-shadow:none}
-.add h2{margin:0;font:700 18px var(--mono);text-transform:uppercase}
-.add p{margin:0;font-size:14px;color:var(--on-board-2)}
-.field{display:grid;gap:4px;font-size:13px;color:var(--on-board-2)}
-.field input{background:var(--label);border-color:transparent}
-.add .btn{color:var(--on-board);border-color:var(--brass)}
-.add .btn:hover{background:#b88a3b22}
-.add .btn.primary{background:var(--brass);border-color:var(--brass);color:var(--ink)}
-.add .btn.primary:hover{background:var(--brass-hi)}
-.jack .btn.primary:disabled{opacity:1}
+/* add account */
+.card.add{padding:0;border:1px dashed var(--border-2);background:transparent;box-shadow:none}
+.add-tile{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:152px;padding:24px;border:0;border-radius:11px;background:transparent;color:var(--text-2);font-size:13px;text-align:center;cursor:pointer;transition:background-color .15s,color .15s}
+.add-tile:hover{background:var(--surface);color:var(--text)}
+.add-tile svg{width:16px;height:16px;padding:7px;margin-bottom:8px;box-sizing:content-box;border:1px solid var(--border-2);border-radius:8px;background:var(--surface);color:var(--text)}
+.add-title{font-size:14px;font-weight:600;color:var(--text)}
+.add-sub{max-width:30ch}
+.card.add.open{padding:16px;border-style:solid;border-color:var(--border);background:var(--surface)}
+#add-form{flex:1;display:flex;flex-direction:column;gap:12px}
+#add-form h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+#add-form p{margin:-6px 0 0;font-size:13px;color:var(--text-2)}
+.field{display:grid;gap:6px;font-size:13px;font-weight:500}
+.field small{font-size:12px;font-weight:400;color:var(--text-2)}
 
-/* footer: continue */
-.footer{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px var(--gutter);background:var(--board);border-top:1px solid var(--rule);box-shadow:0 -10px 24px -14px #00000066;font-size:14px}
-.footer label{color:var(--on-board-2)}
-.footer select{background:var(--label);flex:1 1 260px;font-family:var(--mono)}
-kbd{font:700 12px var(--mono);border:1px solid var(--rule);border-radius:4px;padding:0 5px}
-.footnote{color:var(--on-board-2);font-size:13px}
+/* footer: Claude Code */
+.footer{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px var(--gutter);background:var(--bg);border-top:1px solid var(--border);font-size:13px}
+.claude{display:inline-flex;align-items:center;gap:8px;margin-right:8px;font-weight:500}
+.claude::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--border-2)}
+.claude.on::before{background:var(--green)}
+.footer label{color:var(--text-2)}
+.footer select{flex:1 1 240px;max-width:460px;font-family:var(--mono);font-size:12px}
+.btn code{font-size:12px}
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:560px){
-  header .unofficial{display:none}
-  .hint{display:none}
+/* status toast */
+#status{position:fixed;bottom:calc(var(--footer-h,58px) + 12px);right:var(--gutter);z-index:20;max-width:min(440px,calc(100vw - 32px));margin:0;padding:10px 14px;border-radius:10px;border:1px solid var(--border-2);background:var(--raised);box-shadow:var(--pop-shadow);font-size:13px;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .35s var(--ease)}
+#status.show{opacity:1;transform:none;pointer-events:auto;cursor:default}
+#status.err{color:var(--red)}
+
+::view-transition-group(active-ring){animation-duration:.45s;animation-timing-function:var(--ease)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+
+@media (prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+@media (max-width:640px){
+  .sep,.unofficial{display:none}
+  .intro{padding-top:24px}
+  .footer{position:static}
+  .footer select{max-width:none}
+  html{scroll-padding-bottom:0}
+  #status{bottom:16px}
 }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="19" cy="12" r="1.1"/></symbol>
   <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12 15h5"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></symbol>
@@ -171,35 +198,37 @@ kbd{font:700 12px var(--mono);border:1px solid var(--rule);border-radius:4px;pad
   <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 </svg>
 
 <header>
-  <span class="mark">claude-switch</span>
-  <span class="unofficial">unofficial · nothing leaves this computer</span>
+  <span class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M7 9h10l-3-3M17 15H7l3 3" fill="none" style="stroke:var(--bg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>claude-switch</span>
+  <span class="sep" aria-hidden="true"></span>
+  <span class="unofficial">Unofficial · nothing leaves this computer</span>
   <span class="sp"></span>
   <button class="btn primary" data-act="add-open">Add account</button>
 </header>
 
-<section class="line" aria-label="Claude Code">
-  <span class="plug" id="plug" aria-hidden="true"></span>
-  <span class="line-text" id="line-text">Claude Code</span>
-  <span class="sp"></span>
+<section class="intro" aria-labelledby="title">
+  <div class="intro-text">
+    <h1 id="title">Accounts<span id="count"></span></h1>
+    <p class="hint" id="hint">Open Claude sessions pick up a switch on their next message.</p>
+  </div>
   <label class="switch"><input type="checkbox" id="auto" role="switch"> Switch automatically</label>
-  <p class="hint" id="hint">Open Claude sessions pick up a switch on their next message.</p>
-  <p id="status" role="status" aria-live="polite"></p>
 </section>
 
 <main>
-  <svg id="cord" aria-hidden="true"><path id="cord-path" d=""/><circle id="cord-tip" r="0"/></svg>
-  <ul class="jacks" id="jacks"></ul>
+  <ul class="cards" id="cards" aria-label="Accounts"></ul>
 </main>
 
-<section class="footer" aria-label="Continue in a project">
+<section class="footer" aria-label="Claude Code">
+  <span class="claude" id="claude">Claude Code</span>
   <label for="project">Reopen Claude in</label>
   <select id="project"></select>
-  <button class="btn" id="continue"><svg class="i"><use href="#i-term"/></svg>Open with <code>--continue</code></button>
-  <span class="footnote">Keys <kbd>1</kbd>–<kbd>9</kbd> patch in an account.</span>
+  <button class="btn" id="continue">Open with <code>--continue</code></button>
 </section>
+
+<p id="status" role="status" aria-live="polite"></p>
 
 <script>
 const TOKEN = '__TOKEN__';
@@ -207,7 +236,11 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = (n) => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let S = null, openMenu = null, adding = false, renaming = null, confirmRemove = null, lastActive = null;
+// The active ring glides to the newly active card where view transitions exist.
+const transition = (fn) => (document.startViewTransition && !reduced ? document.startViewTransition(fn) : fn());
+let S = null, openMenu = null, adding = false, renaming = null, confirmRemove = null, prefill = null;
+// The server's own wording for a login that is gone and needs a new sign-in.
+const needsSignIn = (name) => !!(USAGE && USAGE[name] && /sign in/i.test(USAGE[name].error || ''));
 
 async function api(path, body) {
   const r = await fetch(path, { method: body === undefined ? 'GET' : 'POST', headers: { 'x-token': TOKEN, 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
@@ -215,7 +248,16 @@ async function api(path, body) {
   if (!r.ok) throw new Error(j.error || 'Something went wrong.');
   return j;
 }
-function status(msg, err) { const s = $('#status'); s.textContent = msg || ''; s.classList.toggle('err', !!err); }
+let statusTimer;
+// Messages fade after a few seconds; errors stay until clicked or replaced.
+function status(msg, err) {
+  const s = $('#status');
+  clearTimeout(statusTimer);
+  s.textContent = msg || '';
+  s.classList.toggle('err', !!err);
+  s.classList.toggle('show', !!msg);
+  if (msg && !err) statusTimer = setTimeout(() => s.classList.remove('show'), 6000);
+}
 const time = (ms) => new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 // Today: "02:40". Later this week: "Sat 23:00".
 const when = (ms) => (new Date(ms).toDateString() === new Date().toDateString() ? time(ms) : new Date(ms).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' }));
@@ -233,16 +275,18 @@ async function refreshUsage() {
 }
 function usageHtml(name) {
   const u = USAGE && USAGE[name];
-  if (!u) return `<dl class="usage"><p class="usage-note">Checking limits…</p></dl>`;
-  if (u.error) return `<dl class="usage"><p class="usage-note">${esc(u.error)}</p></dl>`;
+  if (u && u.error) return `<div class="usage"><p class="usage-note">${esc(u.error)}</p>${needsSignIn(name) ? `<button class="btn" data-act="resign" data-name="${esc(name)}">Sign in again</button>` : ''}</div>`;
+  // Until the numbers arrive, empty meters hold the card's shape.
   const row = (label, w) => {
-    if (!w) return '';
+    if (u && !w) return '';
+    if (!w) return `<div class="meter wait" aria-hidden="true"><div class="meter-top"><span>${label}</span><span class="val"><small>Checking…</small></span></div><div class="bar"><i style="width:0"></i></div></div>`;
     const cls = w.pct >= 100 ? 'full' : w.pct >= 80 ? 'high' : '';
-    const reset = w.resetsAt ? ` <small>· ${esc(when(w.resetsAt))}</small>` : '';
-    return `<dt>${label}</dt><dd><div class="bar ${cls}" role="meter" aria-label="${label} limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w.pct}"><i style="width:${Math.min(100, w.pct)}%"></i></div></dd>
-      <dd class="pct">${w.pct}%${reset}</dd>`;
+    const reset = w.resetsAt ? `<small> · resets ${esc(when(w.resetsAt))}</small>` : '';
+    return `<div class="meter"><div class="meter-top"><span>${label}</span><span class="val">${w.pct}%${reset}</span></div>
+      <div class="bar ${cls}" role="meter" aria-label="${label} limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w.pct}"><i style="width:${Math.min(100, w.pct)}%"></i></div></div>`;
   };
-  return `<dl class="usage" title="Share of this plan's limit used, and when it resets">${row('Session', u.session)}${row('Week', u.week)}</dl>`;
+  const rows = row('Session', u && u.session) + row('Week', u && u.week);
+  return `<div class="usage" title="Share of this plan's limit used, and when it resets">${rows || '<p class="usage-note">No usage reported for this account.</p>'}</div>`;
 }
 
 async function refresh() {
@@ -251,30 +295,31 @@ async function refresh() {
 }
 
 function stateOf(a) {
-  if (a.active) return { cls: 'live', label: 'Connected' };
+  if (a.active) return { cls: 'active', label: 'Active' };
+  if (needsSignIn(a.name)) return { cls: 'signin', label: 'Sign-in needed' };
   if (a.limitedUntil) return { cls: 'resting', label: `Resting · back ${a.limitExact ? 'at' : 'by'} ${when(a.limitedUntil)}` };
-  return { cls: 'free', label: a.name === nextUp() && S.accounts.length > 2 ? 'Free · next up' : 'Free' };
+  return a.name === nextUp() && S.accounts.length > 2 ? { cls: 'next', label: 'Next up' } : { cls: 'free', label: 'Available' };
 }
 
-function browserSelect(a, i) {
+function browserSelect(a) {
   const opts = ['<option value="">No browser profile</option>'];
   for (const b of S.browsers) {
     opts.push(`<optgroup label="${esc(b.name)}">`);
     for (const p of b.profiles) {
       const v = `${b.id}|${p.dir}`;
       const sel = a.browser && a.browser.id === b.id && a.browser.dir === p.dir ? ' selected' : '';
-      opts.push(`<option value="${esc(v)}"${sel}>${esc(b.name)} · ${esc(p.name)}${p.user ? ' (' + esc(p.user) + ')' : ''}</option>`);
+      opts.push(`<option value="${esc(v)}"${sel}>${esc(b.name)} · ${esc(p.name)}${p.user && p.user !== a.email ? ' (' + esc(p.user) + ')' : ''}</option>`);
     }
     opts.push(`<option value="${esc(b.id)}|__new">${esc(b.name)} · New profile…</option></optgroup>`);
   }
-  return `<label class="browser-row">${icon('globe')}
+  return `<label class="browser">${icon('globe')}
     <select data-browser="${esc(a.name)}" aria-label="Browser profile for ${esc(a.name)}">${opts.join('')}</select></label>`;
 }
 
-function jackHtml(a, i) {
+function cardHtml(a, i) {
   const st = stateOf(a);
   const menu = openMenu === a.name ? `<ul class="menu-list" role="menu">
-      <li><button role="menuitem" data-act="continue" data-name="${esc(a.name)}">${icon('term')}Patch in &amp; reopen Claude</button></li>
+      <li><button role="menuitem" data-act="continue" data-name="${esc(a.name)}">${icon('term')}Switch and reopen Claude</button></li>
       ${a.browser ? `<li><button role="menuitem" data-act="open-browser" data-name="${esc(a.name)}">${icon('globe')}Open its browser profile</button></li>` : ''}
       ${a.limitedUntil ? `<li><button role="menuitem" data-act="clear-limit" data-name="${esc(a.name)}">${icon('reset')}Mark as not limited</button></li>` : ''}
       <li><button role="menuitem" data-act="rename" data-name="${esc(a.name)}">${icon('edit')}Rename</button></li>
@@ -284,104 +329,88 @@ function jackHtml(a, i) {
       <li><button role="menuitem" class="danger" data-act="remove" data-name="${esc(a.name)}">${icon('trash')}Remove from this computer</button></li>
     </ul>` : '';
   const nameEl = renaming === a.name
-    ? `<form class="field" data-rename="${esc(a.name)}"><input name="to" value="${esc(a.name)}" aria-label="New name" pattern="[A-Za-z0-9][A-Za-z0-9_.-]{0,31}" required autofocus></form>`
-    : `<h3 class="name">${esc(a.name)}</h3>`;
-  const removeRow = confirmRemove === a.name
-    ? `<div class="actions"><button class="btn primary" data-act="remove-yes" data-name="${esc(a.name)}">Remove</button><button class="btn" data-act="remove-no">Keep</button></div>
-       <p class="meta">Forgets this login here. You can sign in again any time.</p>`
-    : `<div class="actions">
-        <button class="btn primary" data-act="switch" data-name="${esc(a.name)}" ${a.active ? 'disabled' : ''}>${a.active ? 'Patched in' : 'Patch in'}</button>
-        <div class="menu"><button class="btn icon" data-act="menu" data-name="${esc(a.name)}" aria-haspopup="menu" aria-expanded="${openMenu === a.name}" aria-label="More for ${esc(a.name)}">${icon('more')}</button>${menu}</div>
-      </div>`;
-  return `<li class="jack ${st.cls}" data-jack="${esc(a.name)}">
-    <div class="jack-top"><span class="hole" aria-hidden="true"></span>${i < 9 ? `<span class="key" title="Press ${i + 1}">${i + 1}</span>` : ''}</div>
-    ${nameEl}
-    <p class="meta">${esc(a.email)}${a.plan ? '<br>' + esc(a.plan) : ''}</p>
-    <span class="state">${esc(st.label)}</span>
+    ? `<form class="rename" data-rename="${esc(a.name)}"><input name="to" value="${esc(a.name)}" aria-label="New name" pattern="[A-Za-z0-9][A-Za-z0-9_.\\-]{0,31}" required autofocus></form>`
+    : `<h3 class="name" title="${esc(a.name)}">${esc(a.name)}</h3>`;
+  const key = i < 9 ? `<kbd aria-hidden="true">${i + 1}</kbd>` : '';
+  const actions = confirmRemove === a.name
+    ? `<div class="confirm"><p>Forget this login on this computer? You can sign in again any time.</p>
+        <div class="actions"><button class="btn danger" data-act="remove-yes" data-name="${esc(a.name)}">Remove</button><button class="btn" data-act="remove-no">Keep</button></div></div>`
+    : `<div class="actions"><button class="btn block" data-act="switch" data-name="${esc(a.name)}" ${a.active ? 'disabled' : ''}${i < 9 ? ` aria-keyshortcuts="${i + 1}"` : ''}>${a.active ? icon('check') + 'Active' : 'Switch'}${key}</button></div>`;
+  return `<li class="card ${st.cls}" data-card="${esc(a.name)}"${a.active ? ' aria-current="true"' : ''}>
+    ${a.active ? '<span class="ring" aria-hidden="true"></span>' : ''}
+    <div class="card-head">
+      <div class="who">${nameEl}<p class="email" title="${esc(a.email)}">${esc(a.email)}${a.plan ? ' · ' + esc(a.plan) : ''}</p></div>
+      <div class="menu"><button class="btn icon ghost" data-act="menu" data-name="${esc(a.name)}" aria-haspopup="menu" aria-expanded="${openMenu === a.name}" aria-label="More for ${esc(a.name)}">${icon('more')}</button>${menu}</div>
+    </div>
+    <span class="badge ${st.cls}">${esc(st.label)}</span>
     ${usageHtml(a.name)}
-    ${browserSelect(a, i)}
-    ${removeRow}
+    ${browserSelect(a)}
+    ${actions}
   </li>`;
 }
 
 function addHtml() {
   const first = !S.accounts.length;
   if (!adding && !first) {
-    return `<li class="jack add"><div class="jack-top"><span class="hole" aria-hidden="true"></span></div>
-      <h2>Empty jack</h2><p>Sign in to another Claude account once on this computer.</p>
-      <div class="actions"><button class="btn" data-act="add-open">${icon('plus')}Add account</button></div></li>`;
+    return `<li class="card add"><button class="add-tile" data-act="add-open">${icon('plus')}<span class="add-title">Add account</span>
+      <span class="add-sub">Sign in to another Claude account once on this computer.</span></button></li>`;
   }
-  return `<li class="jack add"><form id="add-form" style="display:contents">
-    <div class="jack-top"><span class="hole" aria-hidden="true"></span></div>
-    <h2>${first ? 'Add your first account' : 'Add account'}</h2>
+  const pf = prefill || {};
+  return `<li class="card add open"><form id="add-form">
+    <h2>${prefill ? `Sign in to ${esc(pf.name)} again` : first ? 'Add your first account' : 'Add account'}</h2>
     <p>${first ? 'Sign in to each of your Claude accounts once on this computer. A browser page opens for the sign-in.' : 'A browser page opens for the sign-in.'}</p>
-    <label class="field">Name<input name="name" required pattern="[A-Za-z0-9][A-Za-z0-9_.-]{0,31}" placeholder="work" autocomplete="off" autofocus></label>
-    <label class="field">Email (optional, fills in the sign-in page)<input name="email" type="email" placeholder="you@example.com" autocomplete="off"></label>
+    <label class="field">Name<input name="name" value="${esc(pf.name)}"${prefill ? ' readonly' : ''} required pattern="[A-Za-z0-9][A-Za-z0-9_.\\-]{0,31}" placeholder="work" autocomplete="off" autofocus></label>
+    <label class="field"><span>Email <small>(optional, fills in the sign-in page)</small></span><input name="email" type="email" value="${esc(pf.email)}" placeholder="you@example.com" autocomplete="off"></label>
     <div class="actions"><button class="btn primary" type="submit">Sign in</button>${first ? '' : '<button class="btn" type="button" data-act="add-close">Cancel</button>'}</div>
   </form></li>`;
 }
 
 function render() {
   const n = S.claudeRunning;
-  $('#line-text').innerHTML = n ? `Claude Code · <b>${n} session${n > 1 ? 's' : ''}</b> running` : 'Claude Code · not running';
+  $('#claude').textContent = n ? `Claude Code: ${n} session${n > 1 ? 's' : ''} running` : 'Claude Code is not running';
+  $('#claude').classList.toggle('on', !!n);
+  $('#count').textContent = S.accounts.length || '';
+  $('header [data-act=add-open]').hidden = !S.accounts.length; // the first-account form is already on screen
   $('#auto').checked = S.autoSwitch;
   $('#hint').innerHTML = S.autoSwitch
-    ? `When the patched-in account passes <b>${SWITCH_AT}%</b> of a limit, your next prompt goes to the account with the most room. If a reply still hits a limit, it switches and you type <b>continue</b>.`
-    : 'Open Claude sessions pick up a switch on their next message. Turn on automatic switching to move to the account with the most room before a limit stops you.';
-  const focused = document.activeElement && document.activeElement.closest('[data-jack], .add');
-  if (focused && (adding || renaming)) return; // don't wipe a form being typed in
+    ? `When the active account passes <b>${SWITCH_AT}%</b> of a limit, your next prompt goes to the account with the most room. If a reply still hits a limit, it switches and you type <b>continue</b>.`
+    : 'Open Claude sessions pick up a switch on their next message. Turn this on to move to the account with the most room before a limit stops you.';
+  if (document.activeElement && document.activeElement.closest('#add-form, [data-rename]')) return; // don't wipe a form being typed in
   if ($('#add-form .busy')) return; // sign-in in progress
   const typed = $('#add-form') ? Object.fromEntries(new FormData($('#add-form'))) : null;
-  $('#jacks').innerHTML = S.accounts.map(jackHtml).join('') + addHtml();
+  $('#cards').innerHTML = S.accounts.map(cardHtml).join('') + addHtml();
   if (typed && $('#add-form')) for (const [k, v] of Object.entries(typed)) $(`#add-form [name=${k}]`).value = v;
   const sel = $('#project'), cur = sel.value || S.lastProject;
   sel.innerHTML = S.projects.length ? S.projects.map((p) => { const cut = Math.max(p.lastIndexOf('/'), p.lastIndexOf(String.fromCharCode(92))); const leaf = p.slice(cut + 1) || p; return `<option value="${esc(p)}"${p === cur ? ' selected' : ''}>${esc(leaf)} — ${esc(p.slice(0, cut))}</option>`; }).join('') : '<option value="">No recent projects</option>';
   $('#continue').disabled = !S.projects.length;
-  const act = S.accounts.find((a) => a.active);
-  drawCord(act && act.name !== lastActive && lastActive !== null);
-  lastActive = act ? act.name : '';
-}
-
-// The signature: a patch cord from the terminal line into the live jack.
-function drawCord(animate) {
-  const svg = $('#cord'), path = $('#cord-path');
-  const live = $('.jack.live .hole');
-  const tip = $('#cord-tip');
-  if (!live) { path.setAttribute('d', ''); tip.setAttribute('r', 0); return; }
-  const box = svg.getBoundingClientRect(), p = $('#plug').getBoundingClientRect(), h = live.getBoundingClientRect();
-  const x1 = p.left + p.width / 2 - box.left, y1 = p.top + p.height / 2 - box.top;
-  const x2 = h.left + h.width / 2 - box.left, y2 = h.top + h.height / 2 - box.top;
-  const sag = Math.min(120, 40 + Math.abs(x2 - x1) * 0.18);
-  path.setAttribute('d', `M${x1},${y1} C${x1},${y1 + sag + 30} ${x2},${y2 - sag} ${x2},${y2}`);
-  tip.setAttribute('cx', x2); tip.setAttribute('cy', y2); tip.setAttribute('r', 7);
-  if (animate && !reduced) {
-    const len = path.getTotalLength();
-    path.animate([{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' });
-  }
 }
 
 async function doSwitch(name, btn) {
   btn && btn.classList.add('busy');
+  let msg = null;
   try {
     const r = await api('/api/switch', { name, openBrowser: true });
     const a = S.accounts.find((x) => x.name === name);
-    status(r.changed ? `Patched in ${name} (${a.email}).${a.browser ? ' Opening its browser profile.' : ''}` : `${name} is already patched in.`);
+    msg = r.changed ? `Switched to ${name} (${a.email}).${a.browser ? ' Opening its browser profile.' : ''}` : `${name} is already active.`;
   } catch (e) { status(e.message, true); }
-  openMenu = null; await refresh();
+  openMenu = null;
+  try { const s = await api('/api/state'); transition(() => { S = s; render(); }); } catch (e) { status(e.message, true); }
+  if (msg) status(msg);
 }
 
 document.addEventListener('click', async (e) => {
+  if (e.target.closest('#status')) return status('');
   const b = e.target.closest('[data-act]');
   if (!b) { if (openMenu && !e.target.closest('.menu')) { openMenu = null; render(); } return; }
   const name = b.dataset.name;
   try {
     switch (b.dataset.act) {
       case 'switch': return doSwitch(name, b);
-      case 'menu': openMenu = openMenu === name ? null : name; render(); if (openMenu) $(`[data-jack="${CSS.escape(name)}"] .menu-list button`)?.focus(); return;
+      case 'menu': openMenu = openMenu === name ? null : name; render(); if (openMenu) $(`[data-card="${CSS.escape(name)}"] .menu-list button`)?.focus(); return;
       case 'continue': {
         const dir = $('#project').value;
         if (!dir) return status('No recent project folder to reopen Claude in.', true);
-        await api('/api/continue', { name, dir }); status(`Patched in ${name} and reopened Claude in ${dir}.`); break;
+        await api('/api/continue', { name, dir }); status(`Switched to ${name} and reopened Claude in ${dir}.`); break;
       }
       case 'open-browser': await api('/api/open-browser', { name }); status(`Opened the browser profile for ${name}.`); break;
       case 'clear-limit': await api('/api/clear-limit', { name }); break;
@@ -390,7 +419,10 @@ document.addEventListener('click', async (e) => {
       case 'remove': confirmRemove = name; openMenu = null; render(); return;
       case 'remove-no': confirmRemove = null; render(); return;
       case 'remove-yes': await api('/api/remove', { name }); confirmRemove = null; status(`Removed ${name} from this computer.`); break;
-      case 'add-open': adding = true; render(); $('#add-form')?.closest('.jack').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); $('#add-form input')?.focus(); return;
+      case 'add-open': case 'resign':
+        adding = true; prefill = b.dataset.act === 'resign' ? { name, email: (S.accounts.find((a) => a.name === name) || {}).email } : null; render();
+        $('#add-form')?.closest('.card').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        $(prefill ? '#add-form [type=submit]' : '#add-form input')?.focus({ preventScroll: true }); return;
       case 'add-close': adding = false; render(); return;
     }
   } catch (err) { status(err.message, true); }
@@ -404,7 +436,7 @@ document.addEventListener('submit', async (e) => {
     const btn = $('button[type=submit]', f), d = Object.fromEntries(new FormData(f));
     btn.classList.add('busy'); btn.textContent = 'Waiting for sign-in';
     status('Finish the sign-in in the browser page that just opened.');
-    try { const r = await api('/api/add', { name: d.name.trim(), email: d.email.trim() || undefined }); adding = false; btn.classList.remove('busy'); status(`Saved ${r.email} as ${d.name.trim()}. It is now patched in.`); }
+    try { const r = await api('/api/add', { name: d.name.trim(), email: d.email.trim() || undefined }); adding = false; btn.classList.remove('busy'); status(`Saved ${r.email} as ${d.name.trim()}. It is now active.`); }
     catch (err) { status(err.message, true); btn.classList.remove('busy'); btn.textContent = 'Sign in'; return; }
     refresh();
   } else if (f.dataset.rename) {
@@ -441,14 +473,14 @@ document.addEventListener('keydown', (e) => {
   }
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,select,textarea')) return;
   const n = Number(e.key);
-  if (n >= 1 && n <= 9 && S && S.accounts[n - 1]) doSwitch(S.accounts[n - 1].name, $(`[data-jack="${CSS.escape(S.accounts[n - 1].name)}"] [data-act=switch]`));
+  if (n >= 1 && n <= 9 && S && S.accounts[n - 1]) doSwitch(S.accounts[n - 1].name, $(`[data-card="${CSS.escape(S.accounts[n - 1].name)}"] [data-act=switch]`));
 });
 $('#continue').addEventListener('click', async () => {
   const dir = $('#project').value;
   try { await api('/api/continue', { dir }); status(`Reopened Claude in ${dir}.`); } catch (e) { status(e.message, true); }
 });
-addEventListener('resize', () => drawCord(false));
-new ResizeObserver(() => drawCord(false)).observe(document.body);
+// Notices and scrolled-to fields keep clear of the sticky bottom bar, whatever it wraps to.
+new ResizeObserver(([e]) => document.documentElement.style.setProperty('--footer-h', `${e.target.offsetHeight}px`)).observe($('.footer'));
 refresh();
 refreshUsage();
 setInterval(() => { if (!document.hidden) refresh(); else api('/api/ping', {}).catch(() => {}); }, 4000);

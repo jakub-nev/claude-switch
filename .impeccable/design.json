@@ -1,536 +1,565 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-25T22:04:34.276Z",
+  "generatedAt": "2026-11-29T19:32:27+00:00",
   "title": "Design System: claude-switch",
   "extensions": {
     "colorMeta": {
-      "cord": {
+      "accent": {
         "role": "primary",
-        "displayName": "Cord Red",
-        "canonical": "oklch(54.9% 0.174 30.5)",
+        "displayName": "Switch Blue",
+        "canonical": "oklch(62.3% 0.188 259.8)",
         "tonalRamp": [
-          "#140706",
-          "#41120c",
-          "#741a10",
-          "#aa2112",
-          "#d04937",
-          "#e87a68",
-          "#f6b0a4",
-          "#fee9e5"
+          "#000332",
+          "#00186a",
+          "#00369d",
+          "#0e59c9",
+          "#3b7eec",
+          "#6aa4ff",
+          "#a2cbff",
+          "#e1f0ff"
         ],
-        "purpose": "The live connection only: cord, live socket rim, live ring, Connected label."
+        "purpose": "Active ring, switch on state, keyboard focus, selection tint.",
+        "lightValue": "#2563eb"
       },
-      "brass": {
+      "accent-text": {
         "role": "primary",
-        "displayName": "Panel Brass",
-        "canonical": "oklch(66.3% 0.111 78.2)",
+        "displayName": "Active Badge Blue",
+        "canonical": "oklch(72.9% 0.140 258.1)",
         "tonalRamp": [
-          "#0f0a05",
-          "#302105",
-          "#563900",
-          "#7f5400",
-          "#a17421",
-          "#bd985d",
-          "#d7c19e",
-          "#f4ede4"
+          "#000828",
+          "#002158",
+          "#083e86",
+          "#285faf",
+          "#4d82d1",
+          "#78a6eb",
+          "#abcbfc",
+          "#e4efff"
         ],
-        "purpose": "Pressable and structural metal: board primary buttons, outlines, plug, free socket rims, toggle on."
+        "purpose": "Text and dot of the Active badge.",
+        "lightValue": "#1d4ed8"
       },
-      "brass-hi": {
+      "accent-soft": {
         "role": "primary",
-        "displayName": "Polished Brass",
-        "canonical": "oklch(77.4% 0.110 81.2)",
+        "displayName": "Blue Wash",
+        "canonical": "oklch(62.3% 0.188 259.8)",
         "tonalRamp": [
-          "#0e0b05",
-          "#2f2105",
-          "#553a00",
-          "#7d5500",
-          "#9e7521",
-          "#ba995d",
-          "#d6c19e",
-          "#f4eee4"
+          "#000332",
+          "#00186a",
+          "#00369d",
+          "#0e59c9",
+          "#3b7eec",
+          "#6aa4ff",
+          "#a2cbff",
+          "#e1f0ff"
         ],
-        "purpose": "Hover state of brass, focus outlines, status text on the plate."
+        "purpose": "Active badge fill.",
+        "lightValue": "#2563eb12",
+        "note": "Translucent wash (8-digit hex alpha); ramp derived from its opaque hue."
       },
-      "board": {
-        "role": "neutral",
-        "displayName": "Walnut Board",
-        "canonical": "oklch(27.8% 0.027 54.1)",
+      "amber": {
+        "role": "secondary",
+        "displayName": "Limit Amber",
+        "canonical": "oklch(78.7% 0.147 73.0)",
         "tonalRamp": [
-          "#0c0b0a",
-          "#29231f",
-          "#483d36",
-          "#6a5a50",
-          "#8a796f",
-          "#aa9b92",
-          "#cbc2bd",
-          "#f0eeec"
+          "#1c0300",
+          "#441500",
+          "#6c2f00",
+          "#914f00",
+          "#b47200",
+          "#d29949",
+          "#eac28e",
+          "#faecdb"
         ],
-        "purpose": "Page, header and footer background.",
-        "lightValue": "#cdb48b"
+        "purpose": "Resting badge; meter fills at 80%+.",
+        "lightValue": "#9a5800"
       },
-      "board-edge": {
-        "role": "neutral",
-        "displayName": "Walnut Edge",
-        "canonical": "oklch(23.8% 0.022 53.9)",
+      "amber-soft": {
+        "role": "secondary",
+        "displayName": "Amber Wash",
+        "canonical": "oklch(78.7% 0.147 73.0)",
         "tonalRamp": [
-          "#0c0b0a",
-          "#282320",
-          "#473e38",
-          "#685b52",
-          "#887a71",
-          "#a89c95",
-          "#cac2be",
-          "#f0eeed"
+          "#1c0300",
+          "#441500",
+          "#6c2f00",
+          "#914f00",
+          "#b47200",
+          "#d29949",
+          "#eac28e",
+          "#faecdb"
         ],
-        "purpose": "Darker board edge tone.",
-        "lightValue": "#b99d70"
+        "purpose": "Resting badge fill.",
+        "lightValue": "#f2a93b24",
+        "note": "Translucent wash (8-digit hex alpha); ramp derived from its opaque hue."
       },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Brass Rule",
-        "canonical": "oklch(66.3% 0.111 78.2)",
-        "tonalRamp": [
-          "#0f0a05",
-          "#302105",
-          "#563900",
-          "#7f5400",
-          "#a17421",
-          "#bd985d",
-          "#d7c19e",
-          "#f4ede4"
-        ],
-        "purpose": "Hairline dividers, empty-jack dashed border, key caps on the board.",
-        "lightValue": "#5a433055"
-      },
-      "on-board": {
-        "role": "neutral",
-        "displayName": "Board Text",
-        "canonical": "oklch(92.1% 0.034 86.3)",
-        "tonalRamp": [
-          "#0c0b09",
-          "#27241c",
-          "#453f31",
-          "#665d48",
-          "#867c67",
-          "#a69e8c",
-          "#c9c4b8",
-          "#f0eeeb"
-        ],
-        "purpose": "Primary text on the board.",
-        "lightValue": "#22180f"
-      },
-      "on-board-2": {
-        "role": "neutral",
-        "displayName": "Board Text Muted",
-        "canonical": "oklch(81.1% 0.054 83.9)",
-        "tonalRamp": [
-          "#0d0b08",
-          "#292317",
-          "#4a3e27",
-          "#6c5b39",
-          "#8d7b58",
-          "#ab9d80",
-          "#ccc3b2",
-          "#f1eee9"
-        ],
-        "purpose": "Secondary text on the board.",
-        "lightValue": "#4a3523"
-      },
-      "label": {
-        "role": "neutral",
-        "displayName": "Cream Label",
-        "canonical": "oklch(92.1% 0.034 86.3)",
-        "tonalRamp": [
-          "#0c0b09",
-          "#27241c",
-          "#453f31",
-          "#665d48",
-          "#867c67",
-          "#a69e8c",
-          "#c9c4b8",
-          "#f0eeeb"
-        ],
-        "purpose": "Jack card face.",
-        "lightValue": "#fbf6ea"
-      },
-      "label-2": {
-        "role": "neutral",
-        "displayName": "Cream Label Shade",
-        "canonical": "oklch(88.0% 0.043 86.0)",
-        "tonalRamp": [
-          "#0c0b09",
-          "#28231a",
-          "#473f2d",
-          "#685c42",
-          "#897c60",
-          "#a89d87",
-          "#cac3b5",
-          "#f0eeea"
-        ],
-        "purpose": "Field fill inside cards.",
-        "lightValue": "#f1e8d4"
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Label Ink",
-        "canonical": "oklch(21.1% 0.015 57.4)",
-        "tonalRamp": [
-          "#0c0b0a",
-          "#262321",
-          "#443e3a",
-          "#645c56",
-          "#847b75",
-          "#a49d97",
-          "#c8c3c0",
-          "#efeeed"
-        ],
-        "purpose": "Text and primary button fill on cards."
-      },
-      "ink-2": {
-        "role": "neutral",
-        "displayName": "Label Ink Muted",
-        "canonical": "oklch(40.3% 0.044 60.7)",
-        "tonalRamp": [
-          "#0d0b09",
-          "#2b221b",
-          "#4c3c2f",
-          "#705845",
-          "#917863",
-          "#af9a89",
-          "#cfc1b7",
-          "#f1eeeb"
-        ],
-        "purpose": "Meta lines, key caps, default state label on cards."
-      },
-      "plate": {
-        "role": "neutral",
-        "displayName": "Line Plate",
-        "canonical": "oklch(18.8% 0.009 43.0)",
-        "tonalRamp": [
-          "#0c0b0b",
-          "#262322",
-          "#433f3d",
-          "#625c59",
-          "#827c79",
-          "#a39d9b",
-          "#c7c3c2",
-          "#efeeee"
-        ],
-        "purpose": "Terminal line and overflow menu; dark in both schemes."
-      },
-      "plate-text": {
-        "role": "neutral",
-        "displayName": "Plate Text",
-        "canonical": "oklch(89.8% 0.037 84.6)",
-        "tonalRamp": [
-          "#0c0b09",
-          "#28241b",
-          "#463f30",
-          "#675c45",
-          "#887c64",
-          "#a79d8a",
-          "#c9c3b7",
-          "#f0eeeb"
-        ],
-        "purpose": "Text on the plate."
-      },
-      "plate-2": {
-        "role": "neutral",
-        "displayName": "Plate Text Muted",
-        "canonical": "oklch(73.0% 0.053 81.5)",
-        "tonalRamp": [
-          "#0d0b08",
-          "#2a2317",
-          "#4a3e28",
-          "#6d5b3a",
-          "#8d7a59",
-          "#ac9c81",
-          "#cdc3b2",
-          "#f1eee9"
-        ],
-        "purpose": "Hint text on the plate."
-      },
-      "state-free": {
+      "red": {
         "role": "tertiary",
-        "displayName": "Free Green",
-        "canonical": "oklch(48.1% 0.102 138.0)",
+        "displayName": "Error Red",
+        "canonical": "oklch(71.2% 0.181 22.8)",
         "tonalRamp": [
-          "#080d07",
-          "#192914",
-          "#2b4921",
-          "#3f6b2f",
-          "#5e8c4e",
-          "#85ab79",
-          "#b5ccae",
-          "#eaf1e8"
+          "#270000",
+          "#570000",
+          "#86000e",
+          "#b11d2c",
+          "#d64d4f",
+          "#f37d7a",
+          "#ffb0ab",
+          "#ffe6e4"
         ],
-        "purpose": "Free state text and dot on cards."
+        "purpose": "Sign-in needed badge, full meters, danger actions, error toast.",
+        "lightValue": "#cf222e"
       },
-      "state-resting": {
+      "red-soft": {
         "role": "tertiary",
-        "displayName": "Resting Amber",
-        "canonical": "oklch(50.9% 0.103 70.8)",
+        "displayName": "Red Wash",
+        "canonical": "oklch(71.2% 0.181 22.8)",
         "tonalRamp": [
-          "#0f0a06",
-          "#31200a",
-          "#583809",
-          "#815202",
-          "#a37230",
-          "#bf9665",
-          "#d9bfa2",
-          "#f5ede5"
+          "#270000",
+          "#570000",
+          "#86000e",
+          "#b11d2c",
+          "#d64d4f",
+          "#f37d7a",
+          "#ffb0ab",
+          "#ffe6e4"
         ],
-        "purpose": "Resting state text and dot on cards."
+        "purpose": "Sign-in badge and danger button fill.",
+        "lightValue": "#cf222e12",
+        "note": "Translucent wash (8-digit hex alpha); ramp derived from its opaque hue."
       },
-      "rim-resting": {
+      "green": {
         "role": "tertiary",
-        "displayName": "Dulled Rim",
-        "canonical": "oklch(64.2% 0.046 79.6)",
+        "displayName": "Running Green",
+        "canonical": "oklch(69.5% 0.181 145.6)",
         "tonalRamp": [
-          "#0d0b08",
-          "#292319",
-          "#493e2b",
-          "#6c5b3f",
-          "#8c7b5e",
-          "#ab9c85",
-          "#ccc3b4",
-          "#f1eeea"
+          "#001300",
+          "#003400",
+          "#005600",
+          "#007900",
+          "#239c39",
+          "#63bd6a",
+          "#a0dba2",
+          "#e1f5e1"
         ],
-        "purpose": "Socket rim of a resting jack."
+        "purpose": "Claude Code running dot in the footer only.",
+        "lightValue": "#1a7f37"
       },
-      "alert": {
-        "role": "tertiary",
-        "displayName": "Alert Salmon",
-        "canonical": "oklch(75.8% 0.145 30.0)",
+      "bg": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "oklch(14.5% 0.000 89.9)",
         "tonalRamp": [
-          "#120807",
-          "#3d1611",
-          "#6c241b",
-          "#9f3327",
-          "#c55646",
-          "#dd8173",
-          "#eeb4aa",
-          "#fbeae7"
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
         ],
-        "purpose": "Errors and destructive menu item, on the plate only."
+        "purpose": "Page, header, footer; primary button label.",
+        "lightValue": "#fafafa"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Card Surface",
+        "canonical": "oklch(17.8% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "purpose": "Cards, default buttons, inputs, selects.",
+        "lightValue": "#ffffff"
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "canonical": "oklch(20.5% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "purpose": "Menus, toast, badges, key caps, read-only inputs.",
+        "lightValue": "#ffffff"
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover",
+        "canonical": "oklch(25.2% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "purpose": "Hover fill for buttons and menu items.",
+        "lightValue": "#f2f2f3"
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Track",
+        "canonical": "oklch(26.9% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "purpose": "Empty meter track.",
+        "lightValue": "#ececed"
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(26.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "purpose": "Card borders, header/footer rules, usage divider.",
+        "lightValue": "#e6e6e8"
+      },
+      "border-2": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "oklch(33.3% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "purpose": "Control borders, menu border, dashed Add tile, switch off.",
+        "lightValue": "#d6d6d9"
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(94.6% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "purpose": "Primary text; primary button fill.",
+        "lightValue": "#171717"
+      },
+      "text-2": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(70.9% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "purpose": "Secondary text, labels, meters below 80%, icons.",
+        "lightValue": "#5e5e63"
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Header wordmark only, uppercase."
+      "title-page": {
+        "displayName": "Page title",
+        "purpose": "\"Accounts\" heading with muted tabular count."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Account name on each jack and the empty-jack heading, uppercase."
+      "title-card": {
+        "displayName": "Card title",
+        "purpose": "Account name and Add form heading."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Base interface text; hints and field labels at 13px."
+        "purpose": "Document base (14px/1.5)."
       },
-      "data": {
-        "displayName": "Data",
-        "purpose": "Emails, plans, times, paths, terminal line text, status line."
-      },
-      "button": {
-        "displayName": "Button",
-        "purpose": "Every button label."
+      "body-ui": {
+        "displayName": "Interface text",
+        "purpose": "Buttons (500), hint, emails, meter labels, menu, footer, toast."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Jack state line with 8px dot, uppercase."
+        "purpose": "State badges; 400 weight for reset times and field hints."
+      },
+      "figure": {
+        "displayName": "Figures",
+        "purpose": "Meter percentages and counts, always tabular."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Paths and command flags (footer select, --continue)."
+      },
+      "key": {
+        "displayName": "Key cap",
+        "purpose": "1-9 shortcut caps on Switch buttons."
       }
     },
     "shadows": [
       {
-        "name": "raised",
-        "value": "0 2px 3px #0000004d, 0 10px 24px -8px #00000080",
-        "lightValue": "0 1px 2px #3b2a2033, 0 10px 22px -10px #3b2a2066",
-        "purpose": "Jack cards and the terminal line."
+        "name": "card-contact",
+        "value": "none",
+        "lightValue": "0 1px 2px #0000000a",
+        "purpose": "Resting cards; light theme only."
       },
       {
-        "name": "live-ring",
-        "value": "0 0 0 2px #c23b2a",
-        "purpose": "Stacked on raised, live jack only."
+        "name": "pop",
+        "value": "0 16px 36px -12px #000000c0,0 2px 6px #00000080",
+        "lightValue": "0 16px 36px -14px #00000033,0 2px 6px #0000000f",
+        "purpose": "Overflow menu and status toast only."
       },
       {
-        "name": "menu",
-        "value": "0 4px 6px #0000004d, 0 18px 40px -12px #000000a0",
-        "purpose": "Overflow menu."
-      },
-      {
-        "name": "footer-lift",
-        "value": "0 -10px 24px -14px #00000066",
-        "purpose": "Sticky footer."
-      },
-      {
-        "name": "socket-inset",
-        "value": "inset 0 0 0 3px #3b2a20",
-        "purpose": "Inside every jack socket."
-      },
-      {
-        "name": "cord-shadow",
-        "value": "drop-shadow(0 3px 2px #00000059)",
-        "purpose": "Filter under the patch cord."
+        "name": "knob",
+        "value": "0 1px 2px #0000004d",
+        "purpose": "Switch knob."
       }
     ],
     "motion": [
       {
         "name": "ease",
         "value": "cubic-bezier(.16,1,.3,1)",
-        "purpose": "System ease: cord draw, toggle knob, card transitions, menu pop."
+        "purpose": "Shared easing for ring, pop, toast, knob, meter fill."
       },
       {
-        "name": "cord-draw",
-        "value": "700ms cubic-bezier(.16,1,.3,1)",
-        "purpose": "Signature: cord redraws into the newly live jack via stroke-dashoffset. Never under reduced motion."
+        "name": "active-ring",
+        "value": "view-transition group active-ring .45s var(--ease); root crossfade .18s",
+        "purpose": "Signature: the active ring travels to the newly active card on switch."
       },
       {
         "name": "menu-pop",
-        "value": "180ms cubic-bezier(.16,1,.3,1)",
-        "purpose": "Overflow menu scales from .96 and fades in from top-right."
+        "value": ".14s var(--ease), from opacity 0 scale(.97) translateY(-2px)",
+        "purpose": "Overflow menu open."
       },
       {
-        "name": "control",
-        "value": "150ms",
-        "purpose": "Button background, border and color transitions."
+        "name": "toast-slide",
+        "value": "opacity .2s, transform .35s var(--ease), from translateY(6px)",
+        "purpose": "Status toast in/out."
       },
       {
-        "name": "toggle",
-        "value": "250ms cubic-bezier(.16,1,.3,1)",
-        "purpose": "Toggle knob slide."
+        "name": "meter-fill",
+        "value": "width .6s var(--ease)",
+        "purpose": "Meter fill changes."
+      },
+      {
+        "name": "meter-pulse",
+        "value": "1.4s ease-in-out infinite, opacity to .4",
+        "purpose": "Empty meters while usage is checking."
+      },
+      {
+        "name": "switch-knob",
+        "value": "transform .25s var(--ease); track background .2s",
+        "purpose": "Switch toggle."
+      },
+      {
+        "name": "color-change",
+        "value": ".15s",
+        "purpose": "Hover background/border/colour on controls."
+      },
+      {
+        "name": "busy-spin",
+        "value": ".7s linear infinite",
+        "purpose": "Busy spinner on a button."
       },
       {
         "name": "reduced-motion",
-        "value": "animation:none; transition:none",
-        "purpose": "All motion off under prefers-reduced-motion."
+        "value": "all animation and transition none",
+        "purpose": "prefers-reduced-motion: reduce disables everything, including the view transition."
       }
     ],
     "breakpoints": [
       {
-        "name": "compact",
-        "value": "560px",
-        "purpose": "Below this, hide the header note and the line hint."
+        "name": "narrow",
+        "value": "640px",
+        "purpose": "max-width: hides separator and unofficial note, static footer."
       },
       {
         "name": "content-max",
-        "value": "1180px",
-        "purpose": "Gutter grows to cap content width."
+        "value": "1120px",
+        "purpose": "Gutter = max(16px, (100vw - 1120px)/2)."
       }
     ]
   },
   "components": [
     {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Standard 32px button on card surface; used for Cancel, Keep, Open with --continue.",
+      "html": "<button class=\"ds-btn\">Open with <code>--continue</code></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border-2,#363636);background:var(--surface,#111);color:var(--text,#ededed);font-family:Geist,system-ui,sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}.ds-btn:hover{background:var(--hover,#222)}.ds-btn:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}.ds-btn code{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px}"
+    },
+    {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Brass button on the board, e.g. Add account.",
-      "html": "<div style=\"background:#33251c;padding:16px\"><button class=\"ds-btn\">Add account</button></div>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;border-radius:7px;border:1px solid #b88a3b;background:#b88a3b;color:#1e1712;font:600 14px Archivo,system-ui,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}.ds-btn:hover{background:#d9ae5f;border-color:#d9ae5f}.ds-btn:focus-visible{outline:2px solid #d9ae5f;outline-offset:2px}"
+      "description": "Monochrome primary: text-coloured fill, ground-coloured label. Add account, Sign in.",
+      "html": "<button class=\"ds-btn-primary\">Add account</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--text,#ededed);background:var(--text,#ededed);color:var(--bg,#0a0a0a);font-family:Geist,system-ui,sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:background-color .15s}.ds-btn-primary:hover{background:color-mix(in srgb,var(--text,#ededed) 84%,var(--bg,#0a0a0a))}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}"
     },
     {
-      "name": "Secondary Button",
+      "name": "Switch Button",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Brass outline button on the board.",
-      "html": "<div style=\"background:#33251c;padding:16px\"><button class=\"ds-btn2\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"m7 9 3 3-3 3M12 15h5\"/></svg>Open with --continue</button></div>",
-      "css": ".ds-btn2{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;border-radius:7px;border:1px solid #b88a3b;background:transparent;color:#efe4cc;font:600 14px Archivo,system-ui,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}.ds-btn2:hover{background:#b88a3b22;border-color:#d9ae5f}.ds-btn2:focus-visible{outline:2px solid #d9ae5f;outline-offset:2px}"
+      "refersTo": "button-block",
+      "description": "Full-width card action carrying its 1-9 key cap.",
+      "html": "<button class=\"ds-btn-block\">Switch<kbd class=\"ds-kbd\">2</kbd></button>",
+      "css": ".ds-btn-block{position:relative;display:flex;align-items:center;justify-content:center;width:240px;height:36px;border-radius:8px;border:1px solid var(--border-2,#363636);background:var(--surface,#111);color:var(--text,#ededed);font-family:Geist,system-ui,sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:background-color .15s}.ds-btn-block:hover{background:var(--hover,#222)}.ds-btn-block:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}.ds-kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:4px;border:1px solid var(--border-2,#363636);background:var(--raised,#171717);color:var(--text-2,#a1a1a1);font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;line-height:1}"
     },
     {
-      "name": "Card Primary Button",
+      "name": "Danger Button",
       "kind": "button",
-      "refersTo": "button-on-label-primary",
-      "description": "Ink button on a cream jack, e.g. Patch in.",
-      "html": "<div style=\"background:#efe4cc;padding:16px\"><button class=\"ds-btn3\">Patch in</button></div>",
-      "css": ".ds-btn3{min-height:38px;padding:0 16px;border-radius:7px;border:1px solid #1e1712;background:#1e1712;color:#efe4cc;font:600 14px Archivo,system-ui,sans-serif;cursor:pointer;transition:background .15s}.ds-btn3:hover{background:#3b2a20}.ds-btn3:focus-visible{outline:2px solid #1e1712;outline-offset:2px}"
+      "refersTo": "button-danger",
+      "description": "Destructive confirmation only (Remove).",
+      "html": "<button class=\"ds-btn-danger\">Remove</button>",
+      "css": ".ds-btn-danger{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;border:1px solid color-mix(in srgb,var(--red,#ff6b6b) 45%,transparent);background:var(--red-soft,#ff6b6b1a);color:var(--red,#ff6b6b);font-family:Geist,system-ui,sans-serif;font-size:13px;font-weight:500;cursor:pointer}.ds-btn-danger:hover{background:color-mix(in srgb,var(--red,#ff6b6b) 16%,transparent)}.ds-btn-danger:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}"
     },
     {
-      "name": "Jack",
-      "kind": "card",
-      "refersTo": "jack",
-      "description": "Signature account card; the live variant gets the cord-red rim and ring.",
-      "html": "<div style=\"background:#33251c;padding:20px\"><div class=\"ds-jack ds-live\"><div class=\"ds-top\"><span class=\"ds-hole\"></span><span class=\"ds-key\">2</span></div><h3 class=\"ds-name\">Second</h3><p class=\"ds-meta\">ana.second@example.com<br>Pro</p><span class=\"ds-state\">Connected</span></div></div>",
-      "css": ".ds-jack{display:flex;flex-direction:column;gap:10px;width:260px;background:#efe4cc;color:#1e1712;border-radius:10px;padding:18px;box-shadow:0 2px 3px #0000004d,0 10px 24px -8px #00000080}.ds-live{box-shadow:0 0 0 2px #c23b2a,0 2px 3px #0000004d,0 10px 24px -8px #00000080}.ds-top{display:flex;justify-content:space-between;align-items:flex-start}.ds-hole{width:38px;height:38px;border-radius:50%;background:#171210;border:5px solid #b88a3b;box-shadow:inset 0 0 0 3px #3b2a20}.ds-live .ds-hole{border-color:#c23b2a}.ds-key{font:700 12px \"Courier Prime\",ui-monospace,monospace;color:#5a4330;border:1px solid #5a433044;border-radius:4px;padding:1px 6px}.ds-name{margin:0;padding-top:10px;border-top:1px dashed #3b2a2059;font:700 18px/1.2 \"Courier Prime\",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.02em}.ds-meta{margin:0;font:400 14px/1.5 \"Courier Prime\",ui-monospace,monospace;color:#5a4330}.ds-state{display:flex;align-items:center;gap:8px;font:650 12px Archivo,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c23b2a}.ds-state::before{content:\"\";width:8px;height:8px;border-radius:50%;background:currentColor}"
+      "name": "State Badges",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Plain-word account states: Active, Next up, Available, Resting, Sign-in needed.",
+      "html": "<span class=\"ds-badge ds-active\">Active</span> <span class=\"ds-badge ds-next\">Next up</span> <span class=\"ds-badge\">Available</span> <span class=\"ds-badge ds-resting\">Resting · back at 23:40</span> <span class=\"ds-badge ds-signin\">Sign-in needed</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:999px;border:1px solid var(--border,#242424);background:var(--raised,#171717);font-family:Geist,system-ui,sans-serif;font-size:12px;font-weight:500;color:var(--text-2,#a1a1a1);white-space:nowrap}.ds-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.ds-active{color:var(--accent-text,#6ea8fe);background:var(--accent-soft,#3b82f61f);border-color:color-mix(in srgb,var(--accent,#3b82f6) 35%,transparent)}.ds-next{color:var(--text,#ededed)}.ds-resting{color:var(--amber,#f2a93b);background:var(--amber-soft,#f2a93b1a);border-color:color-mix(in srgb,var(--amber,#f2a93b) 32%,transparent)}.ds-signin{color:var(--red,#ff6b6b);background:var(--red-soft,#ff6b6b1a);border-color:color-mix(in srgb,var(--red,#ff6b6b) 32%,transparent)}"
     },
     {
-      "name": "Terminal Line",
+      "name": "Usage Meter",
       "kind": "custom",
-      "refersTo": "terminal-line",
-      "description": "Dark plate with the brass plug the cord leaves from.",
-      "html": "<div class=\"ds-line\"><span class=\"ds-plug\"></span><span class=\"ds-lt\">Claude Code · <b>4 sessions</b> running</span></div>",
-      "css": ".ds-line{position:relative;padding:14px 18px 14px 58px;background:#171210;color:#e9dcc2;border-radius:10px;box-shadow:0 2px 3px #0000004d,0 10px 24px -8px #00000080}.ds-plug{position:absolute;left:21px;top:50%;margin-top:-8px;width:16px;height:16px;border-radius:50%;background:#b88a3b;box-shadow:0 0 0 4px #b88a3b40}.ds-lt{font:400 14px \"Courier Prime\",ui-monospace,monospace}"
+      "refersTo": "meter-bar",
+      "description": "Session/Week meter; muted below 80%, amber from 80%, red at 100%.",
+      "html": "<div class=\"ds-meter\"><div class=\"ds-top\"><span>Session</span><span class=\"ds-val\">38%<small> · resets 23:10</small></span></div><div class=\"ds-bar\"><i style=\"width:38%\"></i></div><div class=\"ds-top\"><span>Week</span><span class=\"ds-val\">83%<small> · resets Tue 18:30</small></span></div><div class=\"ds-bar ds-high\"><i style=\"width:83%\"></i></div><div class=\"ds-top\"><span>Session</span><span class=\"ds-val\">100%</span></div><div class=\"ds-bar ds-full\"><i style=\"width:100%\"></i></div></div>",
+      "css": ".ds-meter{width:240px;font-family:Geist,system-ui,sans-serif;}.ds-top{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 6px;font-size:13px;color:var(--text-2,#a1a1a1)}.ds-val{font-weight:500;color:var(--text,#ededed);font-variant-numeric:tabular-nums}.ds-val small{font-size:12px;font-weight:400;color:var(--text-2,#a1a1a1)}.ds-bar{height:4px;border-radius:999px;background:var(--track,#262626);overflow:hidden}.ds-bar i{display:block;height:100%;border-radius:inherit;background:var(--text-2,#a1a1a1);transition:width .6s cubic-bezier(.16,1,.3,1)}.ds-high i{background:var(--amber,#f2a93b)}.ds-full i{background:var(--red,#ff6b6b)}"
     },
     {
-      "name": "Browser Profile Select",
-      "kind": "input",
-      "refersTo": "select",
-      "description": "Native select inside a jack.",
-      "html": "<div style=\"background:#efe4cc;padding:16px\"><select class=\"ds-sel\"><option>Brave · Personal</option></select></div>",
-      "css": ".ds-sel{min-height:34px;border-radius:6px;border:1px solid #5a433066;background:#e4d6b8;color:#1e1712;padding:0 8px;font:400 14px Archivo,system-ui,sans-serif}.ds-sel:focus-visible{outline:2px solid #1e1712;outline-offset:2px}"
+      "name": "Account Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Equal-anatomy account card; the active one carries the 2px blue ring.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-ring\"></span><p class=\"ds-name\">work</p><p class=\"ds-email\">sam@acme.example · Max</p><div class=\"ds-usage\">Session 38%</div></div>",
+      "css": ".ds-card{position:relative;display:flex;flex-direction:column;gap:4px;width:256px;padding:16px;background:var(--surface,#111);border:1px solid var(--border,#242424);border-radius:12px;box-shadow:var(--card-shadow,none);font-family:Geist,system-ui,sans-serif;color:var(--text,#ededed)}.ds-ring{position:absolute;inset:-1px;border:2px solid var(--accent,#3b82f6);border-radius:12px;pointer-events:none}.ds-name{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}.ds-email{margin:0;font-size:13px;color:var(--text-2,#a1a1a1)}.ds-usage{margin-top:10px;padding-top:14px;border-top:1px solid var(--border,#242424);font-size:13px;color:var(--text-2,#a1a1a1)}"
     },
     {
-      "name": "Auto-switch Toggle",
+      "name": "Select",
       "kind": "input",
-      "description": "Native checkbox with role=switch on the plate.",
-      "html": "<label class=\"ds-sw\"><input type=\"checkbox\" role=\"switch\" checked> Switch automatically</label>",
-      "css": ".ds-sw{display:inline-flex;align-items:center;gap:10px;font:14px Archivo,system-ui,sans-serif;color:#e9dcc2;background:#171210;padding:12px;border-radius:10px}.ds-sw input{appearance:none;margin:0;width:40px;height:22px;border-radius:11px;background:#4a3a2c;position:relative;cursor:pointer;transition:background .2s}.ds-sw input::after{content:\"\";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#e9dcc2;transition:transform .25s cubic-bezier(.16,1,.3,1)}.ds-sw input:checked{background:#b88a3b}.ds-sw input:checked::after{background:#1e1712;transform:translateX(18px)}.ds-sw input:focus-visible{outline:2px solid #d9ae5f;outline-offset:2px}"
+      "refersTo": "input",
+      "description": "32px select with custom chevron; browser profile and recent folder.",
+      "html": "<select class=\"ds-select\"><option>Chrome · Work</option><option>No browser profile</option></select>",
+      "css": ".ds-select{appearance:none;height:32px;width:240px;padding:0 30px 0 10px;border-radius:8px;border:1px solid var(--border-2,#363636);background:var(--surface,#111) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238f8f94' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E\") no-repeat right 9px center/14px;color:var(--text,#ededed);font-family:Geist,system-ui,sans-serif;font-size:13px;cursor:pointer;transition:border-color .15s}.ds-select:hover{border-color:color-mix(in srgb,var(--text-2,#a1a1a1) 60%,transparent)}.ds-select:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}"
+    },
+    {
+      "name": "Switch",
+      "kind": "input",
+      "refersTo": "switch",
+      "description": "Switch automatically toggle; blue only when on.",
+      "html": "<label class=\"ds-switch\"><input type=\"checkbox\" role=\"switch\" checked> Switch automatically</label>",
+      "css": ".ds-switch{display:inline-flex;align-items:center;gap:10px;font-family:Geist,system-ui,sans-serif;font-size:13px;font-weight:500;color:var(--text,#ededed);cursor:pointer}.ds-switch input{appearance:none;margin:0;width:32px;height:18px;border-radius:999px;background:var(--border-2,#363636);position:relative;cursor:pointer;transition:background-color .2s}.ds-switch input::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0000004d;transition:transform .25s cubic-bezier(.16,1,.3,1)}.ds-switch input:checked{background:var(--accent,#3b82f6)}.ds-switch input:checked::after{transform:translateX(14px)}.ds-switch input:focus-visible{outline:2px solid var(--accent,#3b82f6);outline-offset:2px}"
     },
     {
       "name": "Overflow Menu",
       "kind": "nav",
       "refersTo": "menu",
-      "description": "Plate menu of jack actions; the destructive item is Alert Salmon.",
-      "html": "<ul class=\"ds-menu\"><li><button>Rename</button></li><li><hr></li><li><button class=\"ds-danger\">Remove from this computer</button></li></ul>",
-      "css": ".ds-menu{min-width:220px;margin:0;padding:6px;list-style:none;background:#171210;color:#e9dcc2;border-radius:8px;box-shadow:0 4px 6px #0000004d,0 18px 40px -12px #000000a0}.ds-menu button{display:block;width:100%;padding:9px 10px;border:0;border-radius:5px;background:none;color:inherit;text-align:left;font:14px Archivo,system-ui,sans-serif;cursor:pointer}.ds-menu button:hover,.ds-menu button:focus-visible{background:#ffffff14;outline:none}.ds-menu .ds-danger{color:#ff8a78}.ds-menu hr{border:0;border-top:1px solid #ffffff1f;margin:5px 4px}"
+      "description": "Per-card popover menu with a separated danger item.",
+      "html": "<ul class=\"ds-menu\"><li><button>Rename</button></li><li><button>Move left</button></li><li><hr></li><li><button class=\"ds-danger\">Remove from this computer</button></li></ul>",
+      "css": ".ds-menu{min-width:232px;margin:0;padding:4px;list-style:none;background:var(--raised,#171717);border:1px solid var(--border-2,#363636);border-radius:10px;box-shadow:var(--pop-shadow,0 16px 36px -12px #000000c0,0 2px 6px #00000080)}.ds-menu button{display:flex;align-items:center;width:100%;height:32px;padding:0 10px;border:0;border-radius:6px;background:none;color:var(--text,#ededed);font-family:Geist,system-ui,sans-serif;font-size:13px;text-align:left;cursor:pointer}.ds-menu button:hover,.ds-menu button:focus-visible{background:var(--hover,#222);outline:none}.ds-menu .ds-danger{color:var(--red,#ff6b6b)}.ds-menu hr{margin:4px -4px;border:0;border-top:1px solid var(--border,#242424)}"
     }
   ],
   "narrative": {
-    "northStar": "The Switchboard",
-    "overview": "The terminal is a line and every Claude account is a jack on a walnut board. Exactly one jack is patched in, and a red cord runs from the terminal line's brass plug down into that jack's socket. The whole system exists to make that one fact, which account Claude Code is using right now, readable at a glance and changeable in one click.\n\nThe material is an old operator's console: a walnut-brown shell, cream label cards that read like typed index tags, brass for rims, rules and the controls you press, and a near-black plate for the terminal line. Names, emails, times and paths are typed in Courier Prime as if on a label maker; everything the interface itself says (buttons, hints, states) is in Archivo. Density is calm: a handful of cards in an auto-filling grid, one sticky footer, no sidebars. Controls are standard native widgets dressed in the board's materials, not reinvented.\n\nThe system refuses the grey settings list with avatar circles. Accounts are physical jacks with sockets and number keys, not rows.",
+    "northStar": "The Quiet Utility",
+    "overview": "claude-switch is a small local tool built to the category standard: the neutral, hairline, near-monochrome register of Vercel, Linear and Raycast, played straight. Nothing in the window is a metaphor. Accounts are cards with identical anatomy laid side by side at equal weight, so session and week usage compare at a glance and the switch is one click (or one key, 1 to 9) away. The visual system exists to make three facts legible: which account is active, how full each one is, and when each resets.\n\nDensity is moderate and even. One sans family (Geist) carries every word of interface text with tabular figures for numbers; Geist Mono appears only for paths, command flags and key caps. Colour is held back so that the few places it appears carry meaning: blue marks the active account and keyboard focus, amber and red speak only about limits and failure. Both system themes are first-class; every token has a dark and a light value and the window follows `prefers-color-scheme`.\n\nMotion is functional and short. The one signature move is the active ring travelling from the old card to the new one on a switch. Everything else is a quick fade, pop or slide, and all of it stops under reduced motion.",
     "keyCharacteristics": [
-      "One cord red, reserved for the live connection.",
-      "Cream label cards on a walnut board; a dark plate for the terminal line in both color schemes.",
-      "Courier Prime for data, Archivo for interface text.",
-      "Brass for every rim, rule and pressable surface on the board.",
-      "The patch cord is the only signature motion."
+      "Equal-weight account cards in an auto-fill grid, same anatomy every time.",
+      "Neutral greys with hairline borders; one blue accent with a fixed job list.",
+      "Monochrome primary buttons (text-coloured fill), never blue.",
+      "Plain-word states: Active, Next up, Available, Resting, Sign-in needed.",
+      "Dark and light themes from the same token names.",
+      "One signature motion: the active ring moves on switch."
     ],
     "rules": [
       {
-        "name": "The One Cord Rule",
-        "body": "Cord red appears only where the live connection is: the cord, the live socket, the live ring, the \"Connected\" label. Errors and destructive actions use Alert Salmon, never cord red. If a screen has two red things that are not the same connection, one of them is wrong.",
+        "name": "The Four Jobs Rule",
+        "body": "Blue does exactly four things: marks the active account (ring and badge), shows keyboard focus, fills the switch when on, and tints text selection. It never fills a button, never decorates, never marks hover.",
         "section": "colors"
       },
       {
-        "name": "The Brass Is Metal Rule",
-        "body": "Brass marks things you could touch on a real board: rims, plugs, rules, buttons. It is not a text color for prose on the board.",
+        "name": "The Monochrome Primary Rule",
+        "body": "The primary button is filled with the text colour and labelled in the ground colour. Emphasis comes from contrast, not hue.",
         "section": "colors"
       },
       {
-        "name": "The Typed Label Rule",
-        "body": "If the user named it, owns it, or a machine reports it (account, email, plan, time, path, key number), it is set in Courier Prime. If the interface is speaking, it is Archivo.",
+        "name": "The Limits Speak in Warm Colours Rule",
+        "body": "Amber and red only ever report a limit or a failure: amber at 80% and up or a resting account, red at 100%, a needed sign-in, an error, or a destructive action. Below 80% a meter is muted grey, not green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every percentage and count uses tabular figures so meters line up across cards.",
         "section": "typography"
       },
       {
-        "name": "The Flat Empty Jack Rule",
-        "body": "The empty jack has no shadow and no fill: a dashed outline on the bare board. Only accounts that exist are raised.",
+        "name": "The Mono Is for Typing Rule",
+        "body": "Geist Mono appears only for paths, command flags and key caps; never for headings, labels or numbers.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Floaters Cast Shadows Rule",
+        "body": "A shadow means \"this is above the page\". Menus and the toast get one; cards, buttons and inputs do not (beyond the light-theme contact shadow on cards).",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep cord red for the live connection only (cord, live socket rim, live ring, \"Connected\").",
-      "Do set account names, emails, plans, times, paths and key numbers in Courier Prime; set interface text in Archivo.",
-      "Do keep the terminal line and menu on the dark plate in both color schemes.",
-      "Do give every jack a socket, a number key cap, and its state as text plus a dot, not color alone.",
-      "Do use stroke SVG icons at 18px, 1.75 stroke, from the inline sprite.",
-      "Do switch off all animation and transition under `prefers-reduced-motion`."
+      "**Do** keep every account card the same anatomy and width; the grid decides columns (min 256px).",
+      "**Do** reserve blue for the active account, keyboard focus, the switch's on state and selection.",
+      "**Do** fill primary buttons with the text colour, never the accent.",
+      "**Do** colour meters by threshold only: muted below 80%, amber from 80%, red at 100%.",
+      "**Do** name states in plain words: Active, Next up, Available, Resting, Sign-in needed.",
+      "**Do** use tabular figures for every percentage and count.",
+      "**Do** define every colour for both dark and light themes under the same token name.",
+      "**Do** keep the ring transition as the only expressive motion, and turn all motion off under reduced motion.",
+      "**Do** keep the \"Unofficial\" note visible in the header on desktop widths."
     ],
     "donts": [
-      "Don't render accounts as a grey settings list with avatar circles.",
-      "Don't use cord red for errors, warnings or destructive actions; use Alert Salmon.",
-      "Don't raise the empty jack; it stays a flat dashed outline.",
-      "Don't add a second signature motion; the cord redraw is the only one.",
-      "Don't use Anthropic's logo or brand marks anywhere in the interface."
+      "**Don't** use Anthropic's logo, wordmark or brand marks, or anything that implies an official product.",
+      "**Don't** bring back the switchboard metaphor: no jacks, sockets, patch cords, plugs, brass or walnut, and no \"connected/patched\" vocabulary.",
+      "**Don't** add avatar circles or initials to accounts; the name and email identify them.",
+      "**Don't** use blue on buttons, hover states, or decoration.",
+      "**Don't** colour a healthy meter green; green is only the Claude Code running dot.",
+      "**Don't** add shadows to cards in dark or to buttons and inputs in either theme.",
+      "**Don't** use mono for headings, labels or numbers.",
+      "**Don't** add dashboard chrome (side navigation, charts, stat tiles) around the cards."
     ]
   }
 }

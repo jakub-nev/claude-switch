@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-11-29T19:24:57.000Z",
+        "reason": "finish reviewer: user pinned a Vercel/Linear/Raycast canon (modern, minimal); Geist is Vercel's own face"
+      }
+    ]
+  }
+}
