@@ -97,7 +97,8 @@ main{flex:1;padding:0 var(--gutter) 32px}
 .stub>*{position:relative}
 .stub>.band{position:absolute;inset:-1px -1px -1px 0;background:var(--yellow);view-transition-name:active-band}
 .stub-word{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--on-yellow)}
-.code{flex:1;width:20px;min-height:36px;max-height:150px;background:repeating-linear-gradient(180deg,var(--on-yellow) 0 3px,transparent 3px 5px,var(--on-yellow) 5px 6px,transparent 6px 9px,var(--on-yellow) 9px 11px,transparent 11px 13px,var(--on-yellow) 13px 14px,transparent 14px 17px)}
+.code{--bar-c:var(--on-yellow);flex:1;width:20px;min-height:36px;max-height:150px;background:repeating-linear-gradient(180deg,var(--bar-c) 0 3px,transparent 3px 5px,var(--bar-c) 5px 6px,transparent 6px 9px,var(--bar-c) 9px 11px,transparent 11px 13px,var(--bar-c) 13px 14px,transparent 14px 17px)}
+.card:not(.active) .code{--bar-c:var(--ink);opacity:.28}
 .card.active .key{border-color:var(--on-yellow);color:var(--on-yellow)}
 .card-head{display:flex;align-items:flex-start;gap:12px}
 .key{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -116,11 +117,16 @@ main{flex:1;padding:0 var(--gutter) 32px}
 .num{font-size:min(56px,25cqi);font-weight:500;font-stretch:84%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .num small{margin-left:2px;font-size:.38em;letter-spacing:0;color:var(--ink-2)}
 .micro b{margin-right:8px;font-weight:700;color:var(--ink)}
-.bar{height:6px;background:var(--panel)}
+.gauge{position:relative}
+/* the switch threshold, a notch standing just proud of the segments */
+.gauge::after{content:"";position:absolute;left:var(--at,90%);top:-3px;bottom:0;width:2px;margin-left:-1px;background:var(--ink)}
+.bar{height:8px;background:var(--panel);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)}
 .bar i{display:block;height:100%;background:var(--ink);transition:width .6s var(--ease)}
 .meter.high .bar i,.meter.full .bar i{background:var(--pink)}
 .meter.full .num,.meter.full .num small{color:var(--pink-text)}
 .reset{display:grid;gap:2px;font-size:12.5px;line-height:1.25;font-variant-numeric:tabular-nums}
+.reset .rel{font-size:16px;font-weight:500;line-height:1.2}
+.reset .clock{font-size:12px;color:var(--ink-2)}
 .meter.wait .num{color:var(--ink-2)}
 .meter.wait .bar{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
@@ -269,17 +275,19 @@ function status(msg, err) {
 const time = (ms) => new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 // Today: "02:40". Later this week: "Sat 23:00".
 const when = (ms) => (new Date(ms).toDateString() === new Date().toDateString() ? time(ms) : new Date(ms).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' }));
-let USAGE = null, SWITCH_AT = 90;
-// Mirrors the app's choice: the fuller of the two windows decides; the emptiest free account goes next.
-const fullness = (u) => { const ws = [u && u.session, u && u.week].filter((w) => w && typeof w.pct === 'number'); return ws.length ? Math.max(...ws.map((w) => w.pct)) : 50; };
-function nextUp() {
-  if (!S || !USAGE) return null;
-  const c = S.accounts.filter((a) => !a.active && !a.limitedUntil && USAGE[a.name] && !USAGE[a.name].error)
-    .map((a) => ({ n: a.name, f: fullness(USAGE[a.name]) })).filter((x) => x.f < 100).sort((a, b) => a.f - b.f);
-  return c.length ? c[0].n : null;
+// NEXT is the app's own pick for the next switch ({ n, f, why }), so the window never second-guesses it.
+let USAGE = null, SWITCH_AT = 90, NEXT = null;
+// "in 40 min", "in 3 h 10 min", "in 2 d 4 h"; a time already past reads "now".
+function rel(t) {
+  const m = Math.round((t - Date.now()) / 60e3);
+  if (m <= 0) return 'now';
+  if (m < 60) return `in ${m} min`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return m % 60 ? `in ${h} h ${m % 60} min` : `in ${h} h`;
+  return h % 24 ? `in ${Math.floor(h / 24)} d ${h % 24} h` : `in ${Math.floor(h / 24)} d`;
 }
 async function refreshUsage() {
-  try { const r = await api('/api/usage'); USAGE = r.usage; SWITCH_AT = r.switchAt; render(); } catch { /* keep the last numbers */ }
+  try { const r = await api('/api/usage'); USAGE = r.usage; SWITCH_AT = r.switchAt; NEXT = r.next || null; render(); } catch { /* keep the last numbers */ }
 }
 function usageHtml(name) {
   const u = USAGE && USAGE[name];
@@ -287,15 +295,15 @@ function usageHtml(name) {
   // Until the numbers arrive, placeholder meters hold the pass's shape.
   const row = (no, label, w) => {
     if (u && !w) return '';
-    if (!w) return `<div class="meter wait" aria-hidden="true"><span class="micro"><b>${no}</b>${label}</span><span class="num">—</span><div class="bar"><i style="width:0"></i></div><span class="reset"><span class="micro">Checking</span>&nbsp;</span></div>`;
+    if (!w) return `<div class="meter wait" aria-hidden="true"><span class="micro"><b>${no}</b>${label}</span><span class="num">—</span><div class="gauge"><div class="bar"><i style="width:0"></i></div></div><span class="reset"><span class="micro">Checking</span>&nbsp;</span></div>`;
     const cls = w.pct >= 100 ? 'full' : w.pct >= 80 ? 'high' : '';
-    const reset = w.resetsAt ? `<span class="micro">Resets</span>${esc(when(w.resetsAt))}` : '&nbsp;';
+    const reset = w.resetsAt ? `<span class="micro">Resets</span><span class="rel">${rel(w.resetsAt)}</span><span class="clock">${esc(when(w.resetsAt))}</span>` : '&nbsp;';
     return `<div class="meter ${cls}"><span class="micro"><b>${no}</b>${label}</span><span class="num">${w.pct}<small>%</small></span>
-      <div class="bar" role="meter" aria-label="${label} limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w.pct}"><i style="width:${Math.min(100, w.pct)}%"></i></div>
+      <div class="gauge"><div class="bar" role="meter" aria-label="${label} limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w.pct}"><i style="width:${Math.min(100, w.pct)}%"></i></div></div>
       <span class="reset">${reset}</span></div>`;
   };
   const rows = row('01', 'Session', u && u.session) + row('02', 'Week', u && u.week);
-  return `<div class="usage" title="Share of this plan's limit used, and when it resets">${rows || '<p class="usage-note">No usage reported for this account.</p>'}</div>`;
+  return `<div class="usage" style="--at:${SWITCH_AT}%" title="Share of this plan's limit used, and when it resets. The notch marks where automatic switching moves on.">${rows || '<p class="usage-note">No usage reported for this account.</p>'}</div>`;
 }
 
 async function refresh() {
@@ -307,7 +315,7 @@ function stateOf(a) {
   if (a.active) return { cls: 'active', label: 'Active' };
   if (needsSignIn(a.name)) return { cls: 'signin', label: 'Sign-in needed' };
   if (a.limitedUntil) return { cls: 'resting', label: `Resting · back ${a.limitExact ? 'at' : 'by'} ${when(a.limitedUntil)}` };
-  return a.name === nextUp() && S.accounts.length > 2 ? { cls: 'next', label: 'Next up' } : { cls: 'free', label: 'Available' };
+  return NEXT && a.name === NEXT.n && S.accounts.length > 2 ? { cls: 'next', label: 'Next up', title: `Next up: ${NEXT.why}` } : { cls: 'free', label: 'Available' };
 }
 
 function browserSelect(a) {
@@ -350,11 +358,11 @@ function cardHtml(a, i) {
       <div class="who">${nameEl}<p class="email" title="${esc(a.email)}">${esc(a.email)}${a.plan ? ' · ' + esc(a.plan) : ''}</p></div>
       <div class="menu"><button class="btn icon ghost" data-act="menu" data-name="${esc(a.name)}" aria-haspopup="menu" aria-expanded="${openMenu === a.name}" aria-label="More for ${esc(a.name)}">${icon('more')}</button>${menu}</div>
     </div>
-    <span class="badge ${st.cls}">${esc(st.label)}</span>
+    <span class="badge ${st.cls}"${st.title ? ` title="${esc(st.title)}"` : ''}>${esc(st.label)}</span>
     ${usageHtml(a.name)}
     ${browserSelect(a)}
     ${actions}
-  </div><div class="stub">${a.active ? '<span class="band" aria-hidden="true"></span>' : ''}${key}${a.active ? '<span class="stub-word" aria-hidden="true">Active</span><span class="code" aria-hidden="true"></span>' : ''}</div></li>`;
+  </div><div class="stub">${a.active ? '<span class="band" aria-hidden="true"></span>' : ''}${key}${a.active ? '<span class="stub-word" aria-hidden="true">Active</span>' : ''}<span class="code" aria-hidden="true" style="background-position:0 ${i * 7}px"></span></div></li>`;
 }
 
 function addHtml() {
