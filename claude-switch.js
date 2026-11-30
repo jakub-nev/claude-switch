@@ -83,18 +83,20 @@ function switchTo(name) {
   const from = syncActive();
   if (from === name) return { name, changed: false };
   const acc = loadAccount(name);
+  const rc = remoteSessions(); // Claude Code ends their Remote Control on the account change
   writeJson(CRED_FILE, acc.credentials);
   const st = readJson(STATE_FILE, {});
   st.oauthAccount = acc.oauthAccount;
   writeJson(STATE_FILE, st);
   setAppState({ active: name, switchedAt: Date.now() });
-  return { name, changed: true, from };
+  return { name, changed: true, from, remote: reviveRemoteControl(rc) };
 }
 
 async function addAccount(name, email, { interactive = true } = {}) {
   if (!validName(name)) fail('Name: letters, digits, dot, dash or underscore, up to 32 characters.');
   if (email && !/^[^\s@]+@[^\s@]+$/.test(email)) fail('That email address does not look right.');
   syncActive();
+  const rc = remoteSessions();
   const status = await new Promise((resolve) => {
     const p = spawn('claude', ['auth', 'login', ...(email ? ['--email', email] : [])], { stdio: interactive ? 'inherit' : 'ignore', shell: IS_WIN, windowsHide: true });
     p.on('exit', (code) => resolve(code));
@@ -108,6 +110,7 @@ async function addAccount(name, email, { interactive = true } = {}) {
   const prev = fs.existsSync(profilePath(name)) ? loadAccount(name) : {};
   saveAccount(name, { ...prev, credentials: live.credentials, oauthAccount: live.oauthAccount, limitedAt: null });
   setAppState({ active: name, switchedAt: Date.now(), order: [...new Set([...(appState().order || accountNames()), name])] });
+  reviveRemoteControl(rc);
   return live.oauthAccount.emailAddress;
 }
 
@@ -357,9 +360,9 @@ async function runHook() {
   const pick = bestAccount(act, usage);
   if (!pick) return say(`claude-switch: "${act}" hit its limit and every other account is limited too.`);
   const next = pick.n;
-  switchTo(next);
+  const r = switchTo(next);
   setAppState({ autoSwitchedAt: Date.now() });
-  say(`claude-switch: "${act}" hit its limit. Switched to "${next}" (${loadAccount(next).oauthAccount.emailAddress}): ${pick.why}. Type "continue" to resume.`);
+  say(`claude-switch: "${act}" hit its limit. Switched to "${next}" (${loadAccount(next).oauthAccount.emailAddress}): ${pick.why}. Type "continue" to resume.${remoteNote(r)}`);
 }
 // Runs before every prompt while auto-switch is on. Silent unless it switches.
 async function preSwitch(act) {
@@ -370,10 +373,10 @@ async function preSwitch(act) {
   if (!mine || mine.error || fullness(mine) < SWITCH_AT) return;
   const best = bestAccount(act, usage);
   if (!best || best.f >= SWITCH_AT) return; // nowhere better to go: keep going until the real limit
-  switchTo(best.n);
+  const r = switchTo(best.n);
   setAppState({ autoSwitchedAt: Date.now() });
   if (fullUntil(mine)) { const a = loadAccount(act); a.limitedAt = Date.now(); a.limitedUntil = fullUntil(mine); saveAccount(act, a); }
-  say(`claude-switch: "${act}" is at ${fullness(mine)}% of its limit. This prompt goes to "${best.n}": ${best.why}.`);
+  say(`claude-switch: "${act}" is at ${fullness(mine)}% of its limit. This prompt goes to "${best.n}": ${best.why}.${remoteNote(r)}`);
 }
 function say(msg) {
   process.stdout.write(JSON.stringify({ systemMessage: msg }) + '\n');
@@ -465,19 +468,129 @@ function recentProjects(limit = 8) {
 function continueIn(dir) {
   if (!dir || !fs.existsSync(dir)) fail('That folder no longer exists.');
   setAppState({ lastProject: dir });
-  if (IS_WIN) {
-    const wt = spawnSync('where', ['wt'], { windowsHide: true }).status === 0;
-    if (wt) spawn('wt', ['-d', dir, 'cmd', '/k', 'claude --continue'], { detached: true, stdio: 'ignore' }).unref();
-    else spawn('cmd', ['/c', 'start', '"claude"', '/d', dir, 'cmd', '/k', 'claude --continue'], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
-    return;
+  if (!openTerminal(dir, ['claude', '--continue'])) fail('No terminal emulator found. Run `claude --continue` in that folder yourself.');
+}
+// A new terminal window in dir running cmd (plain words only), as [program, args], or null when none is found.
+// x-terminal-emulator usually links to a real terminal, whose own flags are used (Ptyxis has no -e).
+const TERMINALS = {
+  ptyxis: (d) => ['--new-window', '-d', d, '--'],
+  'gnome-terminal': (d) => [`--working-directory=${d}`, '--'],
+  konsole: (d) => ['--workdir', d, '-e'],
+  xterm: () => ['-e'],
+};
+const onPath = (bin) => spawnSync(IS_WIN ? 'where' : 'which', [bin], { windowsHide: true }).status === 0;
+function terminalCommand(dir, cmd) {
+  // CLAUDE_SWITCH_TERMINAL: a program started in dir with the command as its arguments (tests, terminals not listed here)
+  if (process.env.CLAUDE_SWITCH_TERMINAL) return [process.env.CLAUDE_SWITCH_TERMINAL, cmd];
+  if (IS_WIN) return onPath('wt') ? ['wt', ['-d', dir, 'cmd', '/k', cmd.join(' ')]] : ['cmd', ['/c', 'start', '"claude"', '/d', dir, 'cmd', '/k', cmd.join(' ')]];
+  let xt = null;
+  try { xt = fs.realpathSync(spawnSync('which', ['x-terminal-emulator'], { encoding: 'utf8' }).stdout.trim()); } catch {}
+  for (const name of [xt && path.basename(xt), ...Object.keys(TERMINALS)]) {
+    if (name && TERMINALS[name] && onPath(name)) return [name, [...TERMINALS[name](dir), ...cmd]];
   }
-  for (const [term, args] of [['x-terminal-emulator', ['-e']], ['gnome-terminal', ['--']], ['konsole', ['-e']], ['xterm', ['-e']]]) {
-    if (spawnSync('which', [term]).status === 0) {
-      spawn(term, [...args, 'claude', '--continue'], { cwd: dir, detached: true, stdio: 'ignore' }).unref();
-      return;
+  return xt ? ['x-terminal-emulator', ['-e', ...cmd]] : null;
+}
+function openTerminal(dir, cmd) {
+  const t = terminalCommand(dir, cmd);
+  if (t) spawn(t[0], t[1], { cwd: dir, detached: true, stdio: 'ignore', windowsHide: true }).unref();
+  return !!t;
+}
+
+// ---------- Remote Control across a switch ----------
+// Claude Code ends Remote Control when the signed-in account changes: a remote session belongs to one
+// claude.ai account. So after a switch, each session that had it on gets it back on the new account once
+// its current reply is done: /remote-control typed into it when it runs in tmux, otherwise the same
+// conversation reopened in a new window with --remote-control (the old window's Claude is closed).
+const SESSIONS_DIR = path.join(CONFIG_DIR, 'sessions');
+const SESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const RC_WAIT_MS = 6 * 3600e3; // a long reply, or Remote Control that only notices the change late
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function isAlive(pid) { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } }
+// Pids get reused, so a registry entry counts only while its pid still runs Claude.
+function isClaude(pid) {
+  if (!isAlive(pid)) return false;
+  try { return /claude/i.test(fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8')); } catch { return true; } // no /proc (Windows)
+}
+const sessionEntry = (pid) => readJson(path.join(SESSIONS_DIR, `${pid}.json`), null);
+// Running interactive Claude Code sessions with Remote Control on, from Claude Code's own session registry.
+function remoteSessions() {
+  let files = [];
+  try { files = fs.readdirSync(SESSIONS_DIR).filter((f) => /^\d+\.json$/.test(f)); } catch { return []; }
+  return files.map((f) => readJson(path.join(SESSIONS_DIR, f), null))
+    .filter((e) => e && e.kind === 'interactive' && Number.isInteger(e.pid) && typeof e.bridgeSessionId === 'string'
+      && SESSION_ID.test(e.sessionId || '') && typeof e.cwd === 'string' && isClaude(e.pid))
+    .map((e) => ({ pid: e.pid, sessionId: e.sessionId, cwd: e.cwd, bridge: e.bridgeSessionId }));
+}
+// Hands the waiting to a background helper, so a switch (or a hook) returns at once.
+function reviveRemoteControl(sessions) {
+  if (!sessions.length) return 0;
+  spawn(process.execPath, [SELF, 'rc-revive', JSON.stringify(sessions)], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
+  return sessions.length;
+}
+const remoteNote = (r) => (r && r.remote ? ` Remote Control ends with the account change; it comes back on "${r.name}" once the current reply is done.` : '');
+// The tmux pane a process runs in, read from its environment (Linux).
+function tmuxPane(pid) {
+  let env;
+  try { env = fs.readFileSync(`/proc/${pid}/environ`, 'utf8').split('\0'); } catch { return null; }
+  const get = (k) => (env.find((e) => e.startsWith(`${k}=`)) || '').slice(k.length + 1);
+  const socket = get('TMUX').split(',')[0], pane = get('TMUX_PANE');
+  return socket && /^%\d+$/.test(pane) ? { socket, pane } : null;
+}
+// Closes a Claude session the way closing its window does (SIGHUP), then SIGTERM. True once it is gone.
+async function stopClaude(pid) {
+  for (const sig of ['SIGHUP', 'SIGTERM']) {
+    try { process.kill(pid, sig); } catch (e) { if (e.code === 'ESRCH') return true; continue; } // Windows has no SIGHUP
+    for (let i = 0; i < 40 && isAlive(pid); i++) await sleep(250);
+    if (!isAlive(pid)) return true;
+  }
+  return false;
+}
+async function restoreRemoteControl(s, tmux) {
+  if (tmux) {
+    const send = (...keys) => spawnSync('tmux', ['-S', tmux.socket, 'send-keys', '-t', tmux.pane, ...keys], { stdio: 'ignore' }).status === 0;
+    return send('-l', '/remote-control') && send('Enter') ? 'typed /remote-control into its tmux pane' : 'could not reach its tmux pane; left as is';
+  }
+  if (!fs.existsSync(s.cwd)) return 'its folder is gone; left as is';
+  const cmd = ['claude', '--resume', s.sessionId, '--remote-control'];
+  const term = terminalCommand(s.cwd, cmd);
+  if (!term) return 'no terminal emulator found; left as is';
+  if (!await stopClaude(s.pid)) return 'its Claude did not close; left as is';
+  spawn(term[0], term[1], { cwd: s.cwd, detached: true, stdio: 'ignore', windowsHide: true }).unref();
+  return 'reopened in a new window with Remote Control';
+}
+// Background helper: waits until Claude Code has ended each session's Remote Control and the session is
+// free (idle for tmux, since keys are typed; not mid-reply for a reopen), then brings it back.
+async function rcRevive(list) {
+  const dir = path.join(STORE, 'remote-control');
+  fs.mkdirSync(dir, { recursive: true });
+  const log = (m) => { try { fs.appendFileSync(path.join(dir, 'log.txt'), `${new Date().toISOString()} ${m}\n`); } catch {} };
+  for (const f of fs.readdirSync(dir)) if (f.endsWith('.claim') && Date.now() - fs.statSync(path.join(dir, f)).mtimeMs > 86400e3) fs.rmSync(path.join(dir, f), { force: true });
+  // Two switches in a row start two helpers; only one may act on a given Remote Control session.
+  const claim = (s) => { try { fs.closeSync(fs.openSync(path.join(dir, `${s.pid}-${crypto.createHash('sha1').update(s.bridge).digest('hex').slice(0, 12)}.claim`), 'wx')); return true; } catch { return false; } };
+  const start = Date.now();
+  let todo = list.filter((s) => s && Number.isInteger(s.pid) && SESSION_ID.test(s.sessionId) && typeof s.cwd === 'string' && typeof s.bridge === 'string');
+  while (todo.length) {
+    const waiting = [];
+    for (const s of todo) {
+      const tag = `${s.sessionId.slice(0, 8)} in ${s.cwd}`;
+      const now = sessionEntry(s.pid);
+      if (!now || now.sessionId !== s.sessionId || !isClaude(s.pid)) { log(`${tag}: closed; nothing to do`); continue; }
+      const timedOut = Date.now() - start > RC_WAIT_MS;
+      if (typeof now.bridgeSessionId === 'string') {
+        if (now.bridgeSessionId !== s.bridge) log(`${tag}: Remote Control is already back on`);
+        else if (timedOut) log(`${tag}: Remote Control stayed on; left alone`);
+        else waiting.push(s);
+        continue;
+      }
+      const tmux = IS_WIN ? null : tmuxPane(s.pid);
+      const free = tmux ? (now.status || 'idle') === 'idle' : now.status !== 'busy';
+      if (!free) { if (timedOut) log(`${tag}: still busy after ${RC_WAIT_MS / 3600e3} h; left alone`); else waiting.push(s); continue; }
+      if (!claim(s)) continue;
+      try { log(`${tag}: ${await restoreRemoteControl(s, tmux)}`); } catch (e) { log(`${tag}: ${e.message}`); }
     }
+    todo = waiting;
+    if (todo.length) await sleep(1000);
   }
-  fail('No terminal emulator found. Run `claude --continue` in that folder yourself.');
 }
 
 // ---------- UI server ----------
@@ -624,6 +737,7 @@ async function main(argv) {
   switch (cmd) {
     case 'help': case '-h': case '--help': return console.log(HELP);
     case 'hook': return runHook();
+    case 'rc-revive': { let list = []; try { list = JSON.parse(a1); } catch {} return rcRevive(Array.isArray(list) ? list : []); }
     case 'ui': return ui();
     case 'serve': return startUi({ open: false, port: Number(a1) || 0 });
     case 'add': { if (!a1) fail('usage: claude-switch add <name> [email]'); const e = await addAccount(a1, a2); return console.log(`Saved ${e} as "${a1}".`); }
@@ -670,7 +784,7 @@ async function main(argv) {
   }
   const r = switchTo(target);
   const acc = loadAccount(target);
-  console.log(r.changed ? `Switched to "${target}" (${acc.oauthAccount.emailAddress}).` : `Already on "${target}".`);
+  console.log(r.changed ? `Switched to "${target}" (${acc.oauthAccount.emailAddress}).${remoteNote(r)}` : `Already on "${target}".`);
   if (acc.browser && r.changed) openAccountBrowser(target);
   if (cont) {
     const p = spawnSync('claude', ['--continue'], { stdio: 'inherit', shell: IS_WIN });
