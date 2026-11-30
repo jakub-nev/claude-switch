@@ -485,6 +485,8 @@ function continueIn(dir) {
 function listBackgrounds() {
   try { return fs.readdirSync(path.join(__dirname, 'assets', 'bg')).filter((f) => /^[a-z0-9-]+\.webp$/.test(f)).sort(); } catch { return []; }
 }
+// The window's look: 'pass' (default) or 'orbit'. Anything else reads as pass.
+const uiDesign = () => (appState().design === 'orbit' ? 'orbit' : 'pass');
 function startUi({ open = true, port = 0 } = {}) {
   const token = crypto.randomBytes(16).toString('hex');
   const html = fs.readFileSync(path.join(__dirname, 'ui.html'), 'utf8');
@@ -498,7 +500,7 @@ function startUi({ open = true, port = 0 } = {}) {
         accounts: accountsView(), autoSwitch: autoSwitchEnabled(), claudeRunning: claudeRunning(),
         projects: recentProjects(), lastProject: appState().lastProject || null, browsers: detectBrowsers().map(({ exe, ...b }) => b),
         platform: process.platform, next: c ? bestAccount(activeName(), c.data) : null, smartPick: appState().smartPick !== false,
-        backgrounds: listBackgrounds(),
+        backgrounds: listBackgrounds(), design: uiDesign(),
       };
     },
     'POST /api/switch': (b) => { const r = switchTo(b.name); if (b.openBrowser) openAccountBrowser(b.name); return r; },
@@ -509,6 +511,7 @@ function startUi({ open = true, port = 0 } = {}) {
     'POST /api/move': (b) => (moveAccount(b.name, b.delta), {}),
     'POST /api/auto': (b) => (setAutoSwitch(!!b.on), {}),
     'POST /api/smart': (b) => (setAppState({ smartPick: !!b.on }), {}),
+    'POST /api/design': (b) => (setAppState({ design: b.design === 'orbit' ? 'orbit' : 'pass' }), {}),
     'POST /api/clear-limit': (b) => { const a = loadAccount(b.name); a.limitedAt = null; a.limitedUntil = null; saveAccount(b.name, a); return {}; },
     'GET /api/usage': async () => {
       if (!usageInFlight) usageInFlight = cachedUsage().finally(() => { usageInFlight = null; });
@@ -535,7 +538,7 @@ function startUi({ open = true, port = 0 } = {}) {
     const url = new URL(req.url, 'http://x');
     if (req.method === 'GET' && url.pathname === '/') {
       if (url.searchParams.get('t') !== token) return send(403, 'Open claude-switch from its own launcher.', 'text/plain');
-      return send(200, html.replace('__TOKEN__', token), 'text/html; charset=utf-8');
+      return send(200, html.replace('__TOKEN__', token).replace('__DESIGN__', uiDesign()), 'text/html; charset=utf-8');
     }
     const font = req.method === 'GET' && url.pathname.match(/^\/assets\/fonts\/([a-z0-9-]+\.woff2)$/);
     if (font) {

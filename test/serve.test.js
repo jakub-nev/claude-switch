@@ -55,3 +55,15 @@ test('smart pick off is remembered', async (t) => {
   assert.equal((await fetch(`${base}/api/smart`, { method: 'POST', headers, body: '{"on":false}' })).status, 200);
   assert.equal((await (await fetch(`${base}/api/state`, { headers })).json()).smartPick, false);
 });
+
+test('the chosen design is remembered and stamped on the page', async (t) => {
+  const s = startServer(); t.after(s.stop);
+  const base = await s.base, headers = { 'x-token': s.token, 'content-type': 'application/json' };
+  const page = async () => (await (await fetch(`${base}/?t=${s.token}`)).text()).match(/data-design="([^"]*)"/)[1];
+  assert.equal(await page(), 'pass');
+  assert.equal((await fetch(`${base}/api/design`, { method: 'POST', headers, body: '{"design":"orbit"}' })).status, 200);
+  assert.equal((await (await fetch(`${base}/api/state`, { headers })).json()).design, 'orbit');
+  assert.equal(await page(), 'orbit');
+  await fetch(`${base}/api/design`, { method: 'POST', headers, body: '{"design":"<x>"}' });
+  assert.equal(await page(), 'pass');
+});
