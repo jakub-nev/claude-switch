@@ -31,7 +31,7 @@ function setup(t, env = {}) {
     { env: { ...process.env, CLAUDE_CONFIG_DIR: config, CLAUDE_SWITCH_HOME: path.join(root, 'accounts'), ...extraEnv }, stdio: 'ignore' });
   };
   t.after(() => { claude.kill('SIGKILL'); helper && helper.kill('SIGKILL'); fs.rmSync(root, { recursive: true, force: true }); });
-  return { root, project, claude, write, start };
+  return { root, project, claude, write, start, helper: () => helper };
 }
 
 test('reopens the conversation with Remote Control once it has ended and the reply is done', { skip: process.platform === 'win32' }, async (t) => {
@@ -78,4 +78,18 @@ test('does nothing when Remote Control is already back on', { skip: process.plat
   s.start({ CLAUDE_SWITCH_TERMINAL: '/bin/false' });
   await sleep(1500);
   assert.ok(alive(s.claude.pid));
+});
+
+test('turning it off stops a waiting helper; nothing is reopened', { skip: process.platform === 'win32' }, async (t) => {
+  const s = setup(t);
+  const record = path.join(s.root, 'opened');
+  fs.writeFileSync(path.join(s.root, 'term'), `#!/bin/sh\ntouch "${record}"\n`, { mode: 0o755 });
+  s.write({ bridgeSessionId: 'bridge-1', status: 'busy' });
+  s.start({ CLAUDE_SWITCH_TERMINAL: path.join(s.root, 'term') });
+  await sleep(1200);
+  fs.mkdirSync(path.join(s.root, 'accounts'), { recursive: true });
+  fs.writeFileSync(path.join(s.root, 'accounts', 'state.json'), JSON.stringify({ remoteFollow: false }));
+  s.write({ status: 'idle' }); // Remote Control ended, session free: it would reopen now if still on
+  assert.ok(await until(() => s.helper().exitCode !== null, 5000), 'the helper stops');
+  assert.ok(alive(s.claude.pid) && !fs.existsSync(record), 'the session is left as it is');
 });
