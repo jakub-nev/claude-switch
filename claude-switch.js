@@ -481,6 +481,10 @@ function continueIn(dir) {
 }
 
 // ---------- UI server ----------
+// The account backgrounds that ship in assets/bg; account i in list order shows number i mod count.
+function listBackgrounds() {
+  try { return fs.readdirSync(path.join(__dirname, 'assets', 'bg')).filter((f) => /^[a-z0-9-]+\.webp$/.test(f)).sort(); } catch { return []; }
+}
 function startUi({ open = true, port = 0 } = {}) {
   const token = crypto.randomBytes(16).toString('hex');
   const html = fs.readFileSync(path.join(__dirname, 'ui.html'), 'utf8');
@@ -494,6 +498,7 @@ function startUi({ open = true, port = 0 } = {}) {
         accounts: accountsView(), autoSwitch: autoSwitchEnabled(), claudeRunning: claudeRunning(),
         projects: recentProjects(), lastProject: appState().lastProject || null, browsers: detectBrowsers().map(({ exe, ...b }) => b),
         platform: process.platform, next: c ? bestAccount(activeName(), c.data) : null, smartPick: appState().smartPick !== false,
+        backgrounds: listBackgrounds(),
       };
     },
     'POST /api/switch': (b) => { const r = switchTo(b.name); if (b.openBrowser) openAccountBrowser(b.name); return r; },
@@ -539,6 +544,15 @@ function startUi({ open = true, port = 0 } = {}) {
       res.writeHead(200, { 'Content-Type': 'font/woff2', 'Cache-Control': 'max-age=86400' });
       return res.end(fs.readFileSync(f));
     }
+    const bg = req.method === 'GET' && url.pathname.match(/^\/assets\/bg\/([a-z0-9-]+\.webp)$/);
+    if (bg) {
+      const f = path.join(__dirname, 'assets', 'bg', bg[1]);
+      if (!fs.existsSync(f)) return send(404, '');
+      res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'max-age=86400' });
+      return res.end(fs.readFileSync(f));
+    }
+    // Anything else under /assets/ is a missing file, not a forbidden API call.
+    if (req.method === 'GET' && url.pathname.startsWith('/assets/')) return send(404, '');
     if (req.headers['x-token'] !== token) return send(403, '{"error":"forbidden"}');
     const fn = routes[`${req.method} ${url.pathname}`];
     if (!fn) return send(404, '{"error":"not found"}');
