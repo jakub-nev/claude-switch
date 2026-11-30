@@ -239,6 +239,12 @@ async function allUsage() {
     try { out[n] = await fetchUsage(n); } catch (e) { out[n] = e instanceof UserError ? { error: e.message } : { error: 'Usage not available right now.', unknown: true }; }
   }));
   writeJson(USAGE_CACHE, { at: Date.now(), data: out });
+  const now = Date.now();
+  for (const n of Object.keys(out)) {
+    const acc = loadAccount(n), end = limitEndFromUsage(acc, out[n], now);
+    if (end === null || end === acc.limitedUntil) continue;
+    saveAccount(n, end ? { ...acc, limitedUntil: end } : { ...acc, limitedAt: null, limitedUntil: null });
+  }
   return out;
 }
 // Shared between the window, the CLI and the hooks so a prompt never waits on the network twice a minute.
@@ -313,6 +319,17 @@ function fullUntil(u) {
   const full = [u && u.session, u && u.week].filter((w) => w && w.pct >= 100 && w.resetsAt);
   return full.length ? Math.max(...full.map((w) => w.resetsAt)) : null;
 }
+// When a limited account is back, read from usage fetched after the limit hit: the end of a full window,
+// else the reset of the session that was running when it hit; 0 once that session has rolled over (free);
+// null when the usage can't tell. A limit stored while the check failed is only a guess (limitedAt + 5 h).
+function limitEndFromUsage(acc, u, now) {
+  if (!acc.limitedAt || !u || u.error) return null;
+  const full = fullUntil(u);
+  if (full > now) return full;
+  const s = u.session;
+  if (s && typeof s.pct === 'number' && s.resetsAt > now && s.resetsAt <= acc.limitedAt + LIMIT_WINDOW_MS) return s.resetsAt;
+  return 0;
+}
 
 // ---------- auto-switch (Claude Code StopFailure hook) ----------
 const HOOK_MARK = 'claude-switch.js" hook';
@@ -353,7 +370,7 @@ async function runHook() {
   const acc = loadAccount(act);
   acc.limitedAt = Date.now();
   acc.limitedUntil = null;
-  try { acc.limitedUntil = fullUntil(await fetchUsage(act)); } catch {}
+  try { acc.limitedUntil = limitEndFromUsage(acc, await fetchUsage(act), acc.limitedAt) || null; } catch {}
   saveAccount(act, acc);
   let usage = {};
   try { usage = await cachedUsage(); } catch {}
@@ -808,4 +825,4 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { accountsView, switchTo, nextAvailable, activeName, pickNext };
+module.exports = { accountsView, switchTo, nextAvailable, activeName, pickNext, limitEndFromUsage };
