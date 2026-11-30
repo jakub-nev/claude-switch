@@ -85,7 +85,9 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:56
 .hero .bgimg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:var(--photo-opacity);
   -webkit-mask-image:linear-gradient(90deg,transparent 0 38%,rgba(0,0,0,.55) 58%,#000 84%);mask-image:linear-gradient(90deg,transparent 0 38%,rgba(0,0,0,.55) 58%,#000 84%)}
 .hero>*:not(.bgimg){position:relative;z-index:1}
-.who{margin:4px 0 6px;font-size:68px;font-weight:600;font-stretch:88%;line-height:.82;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+.who-line{display:flex;align-items:flex-end;gap:14px}
+.hkey{width:38px;height:38px;margin-bottom:6px;font-size:19px;border-width:2px}
+.who{margin:0 0 8px;font-size:68px;font-weight:600;font-stretch:88%;line-height:.82;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
 .who-sub{margin:0;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
 .hstats{display:flex;gap:28px}
 .hstat .n{font-size:46px;font-weight:500;font-stretch:84%;line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -134,7 +136,7 @@ main{flex:1;padding:12px var(--gutter) 16px}
 .stub::before{top:-8px}.stub::after{bottom:-8px}
 .stub>*{position:relative;z-index:1}
 .stub>.band{position:absolute;inset:-1px 0 -1px -1px;z-index:0;background:var(--yellow);view-transition-name:active-band}
-.stub-word{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--on-yellow)}
+.stub-word{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--on-yellow)}
 .code{--bar-c:var(--on-yellow);width:40px;height:9px;background:repeating-linear-gradient(90deg,var(--bar-c) 0 2px,transparent 2px 3px,var(--bar-c) 3px 4px,transparent 4px 6px,var(--bar-c) 6px 9px,transparent 9px 10px,var(--bar-c) 10px 11px,transparent 11px 13px)}
 .row:not(.act) .code{--bar-c:var(--ink);opacity:.28}
 .row.act .stub .key{width:38px;height:38px;font-size:19px;border-color:var(--on-yellow);color:var(--on-yellow)}
@@ -272,7 +274,7 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
 <p class="sr-only" id="smart-hint"></p>
 
 <section class="hero" id="hero" aria-label="Active account" hidden>
-  <div class="now"><span class="micro" id="now-label">Now on</span><h1 class="who" id="who"></h1><p class="who-sub" id="who-sub"></p></div>
+  <div class="now"><div class="who-line"><span class="key hkey" id="hkey" aria-hidden="true"></span><h1 class="who" id="who"></h1></div><p class="who-sub" id="who-sub"></p></div>
   <div class="hstats" id="hstats"></div>
 </section>
 
@@ -438,7 +440,8 @@ function renderHero() {
     img.addEventListener('error', () => img.remove());
     $('#hero').prepend(img);
   }
-  $('#now-label').textContent = i < 9 ? `Now on · key ${i + 1}` : 'Now on';
+  $('#hkey').textContent = i < 9 ? i + 1 : '·';
+  $('#hkey').title = i < 9 ? `Press ${i + 1} to switch back to ${a.name}` : '';
   $('#who').textContent = a.name;
   $('#who').title = a.name;
   const br = a.browser && S.browsers.find((b) => b.id === a.browser.id);
