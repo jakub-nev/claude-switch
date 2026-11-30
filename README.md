@@ -15,6 +15,12 @@ Switch [Claude Code](https://claude.com/claude-code) between several Claude acco
 - **Picks the next account smartly.** Use it or lose it: among accounts with plenty of room, the one whose 5-hour session resets soonest goes first, because its unused room would vanish anyway. Accounts that haven't started a session wait in reserve, and an account burning its weekly limit faster than the week passes is held back. When nothing qualifies, the one with the most room wins. The window shows the pick and why, on a timeline of when each account's session resets, and `claude-switch list` prints it. It never switches more often than before. Prefer the plain rule? Turn **Smart pick** off in the window or run `claude-switch smart off`, and it simply takes the account with the most room left.
 - **Browser profiles for Claude in Chrome.** The extension only connects to Claude Code when it is signed in to the same account. Pair each account with a profile in Chrome, Edge, Brave, Vivaldi or Chromium, and switching opens the right one.
 - **App window, tray icon (Windows) and a CLI**, all sharing the same accounts.
+- **Two looks for the window.** *Pass* (the default) or *Orbit*, a frosted dashboard where the active account's session usage is an arc around its key and a Switch card offers the next-up account. Pick one with **Pass / Orbit** in the top bar; the window remembers it.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/claude-switch-orbit-light.png">
+  <img src="docs/claude-switch-orbit-dark.png" width="760" alt="claude-switch window in the Orbit design: on a soft haze, the active account's key number sits in a glass coin ringed by an orange arc showing its session usage, above a frosted card with its session and weekly limits and its name in large light type. Beside it, frosted cards show when each account's session resets, a Switch card from the active account to the next-up one with one dark button, and a list of every account with session and week meters, a browser profile and a Switch button.">
+</picture>
 
 Works on **Windows** and **Linux**. macOS is not supported (Claude Code keeps its login in the Keychain there).
 
@@ -35,6 +41,7 @@ Then open claude-switch and click **Add account** for each of your Claude accoun
 | Switch and reopen Claude | ⋯ → **Switch and reopen Claude** | `claude-switch <name> -c` |
 | Automatic switching | **Auto switch** in the top bar | `claude-switch auto on` |
 | Smart pick on or off | **Smart pick** in the top bar | `claude-switch smart on` / `off` |
+| Change the window's look | **Pass / Orbit** in the top bar | |
 | Add an account | **Add account** | `claude-switch add <name> [email]` |
 | Pair a browser profile | the browser menu on each account | |
 | List with limits | the Session / Week meters on each account | `claude-switch list` |
