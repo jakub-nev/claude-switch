@@ -14,12 +14,14 @@ function startServer() {
     env: { ...process.env, CLAUDE_SWITCH_HOME: path.join(home, 'accounts'), CLAUDE_CONFIG_DIR: path.join(home, 'config') },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
+  const s = {};
   const base = new Promise((resolve, reject) => {
     let out = '';
-    child.stdout.on('data', (d) => { out += d; const m = out.match(/http:\/\/127\.0\.0\.1:(\d+)\//); if (m) resolve(`http://127.0.0.1:${m[1]}`); });
+    child.stdout.on('data', (d) => { out += d; const m = out.match(/http:\/\/127\.0\.0\.1:(\d+)\/\?t=([0-9a-f]+)/); if (m) { s.token = m[2]; resolve(`http://127.0.0.1:${m[1]}`); } });
     child.on('exit', (code) => reject(new Error(`server exited early (${code})`)));
+    setTimeout(() => reject(new Error('server did not start within 10 s')), 10000).unref();
   });
-  return { base, stop: () => { child.kill(); fs.rmSync(home, { recursive: true, force: true }); } };
+  return Object.assign(s, { base, stop: () => { child.kill(); fs.rmSync(home, { recursive: true, force: true }); } });
 }
 
 test('serves a background', async (t) => {
@@ -36,4 +38,20 @@ test('refuses traversal and other file types', async (t) => {
   for (const p of ['/assets/bg/..%2Fclaude-switch.js', '/assets/bg/x.png', '/assets/bg/missing-file.webp']) {
     assert.equal((await fetch(base + p)).status, 404, p);
   }
+});
+
+test('the API still needs the token', async (t) => {
+  const s = startServer(); t.after(s.stop);
+  const base = await s.base;
+  assert.equal((await fetch(`${base}/api/state`)).status, 403);
+  assert.equal((await fetch(`${base}/api/smart`, { method: 'POST', body: '{"on":false}' })).status, 403);
+  assert.equal((await fetch(`${base}/api/state`, { headers: { 'x-token': s.token } })).status, 200);
+});
+
+test('smart pick off is remembered', async (t) => {
+  const s = startServer(); t.after(s.stop);
+  const base = await s.base, headers = { 'x-token': s.token, 'content-type': 'application/json' };
+  assert.equal((await (await fetch(`${base}/api/state`, { headers })).json()).smartPick, true);
+  assert.equal((await fetch(`${base}/api/smart`, { method: 'POST', headers, body: '{"on":false}' })).status, 200);
+  assert.equal((await (await fetch(`${base}/api/state`, { headers })).json()).smartPick, false);
 });

@@ -165,7 +165,7 @@ main{flex:1;padding:12px var(--gutter) 16px}
 .reset{font-size:12px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .reset .rel{font-size:13px;font-weight:600}
 .reset .clock{color:var(--ink-2)}
-.metric.wait .num{color:var(--ink-2)}
+.metric:is(.wait,.none) .num{color:var(--ink-2)}
 .metric.wait .bar{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
 .note{grid-column:span 2;align-self:stretch;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border-left:1px solid var(--rule)}
@@ -245,6 +245,7 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
   .unofficial,.lbl-long{display:none}
   .lbl-short{display:inline}
   .row .metric{grid-column:2 / span 2}
+  .row .stub{grid-row:1 / span 5}
   .timeline{grid-template-columns:1fr}
   .tl-later{padding:8px 0 0;border-left:0;border-top:1px dashed color-mix(in srgb,var(--on-slab) 40%,transparent)}
   .footer{position:static}
@@ -345,6 +346,7 @@ async function refreshUsage() {
   try { const r = await api('/api/usage'); USAGE = r.usage; SWITCH_AT = r.switchAt; NEXT = r.next || null; render(); } catch { /* keep the last numbers */ }
 }
 // Account i in list order wears background i mod count, so a switch also changes the scene.
+const BAD_BG = new Set();
 const bgFor = (i) => (S.backgrounds && S.backgrounds.length ? S.backgrounds[i % S.backgrounds.length] : '');
 const meterCls = (w) => (w.pct >= 100 ? 'full' : w.pct >= 80 ? 'high' : '');
 const gauge = (label, w) => `<div class="gauge"><div class="bar" role="meter" aria-label="${label} limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w.pct}"><i style="width:${Math.min(100, w.pct)}%"></i></div></div>`;
@@ -354,7 +356,7 @@ function metricsHtml(name) {
   if (u && u.error) return `<div class="cell note"><p>${esc(u.error)}</p>${needsSignIn(name) ? `<button class="btn" data-act="resign" data-name="${esc(name)}">Sign in again</button>` : ''}</div>`;
   if (u && !u.session && !u.week) return '<div class="cell note"><p>No usage reported for this account.</p></div>';
   const cell = (no, label, w) => {
-    if (!w) return `<div class="cell metric wait" aria-hidden="true"><div class="mtop"><span class="micro"><b>${no}</b>${label}</span><span class="num">—</span></div><div class="gauge"><div class="bar"><i style="width:0"></i></div></div><span class="reset micro">${u ? 'No data' : 'Checking'}</span></div>`;
+    if (!w) return `<div class="cell metric ${u ? 'none' : 'wait'}" aria-hidden="true"><div class="mtop"><span class="micro"><b>${no}</b>${label}</span><span class="num">—</span></div><div class="gauge"><div class="bar"><i style="width:0"></i></div></div><span class="reset micro">${u ? 'No data' : 'Checking'}</span></div>`;
     const reset = w.resetsAt ? `<span class="rel">${rel(w.resetsAt)}</span> <span class="clock">· ${esc(when(w.resetsAt))}</span>` : '&nbsp;';
     return `<div class="cell metric ${meterCls(w)}"><div class="mtop"><span class="micro"><b>${no}</b>${label}</span><span class="num">${w.pct}<small>%</small></span></div>${gauge(label, w)}<span class="reset">${reset}</span></div>`;
   };
@@ -407,7 +409,7 @@ function rowHtml(a, i) {
   const tail = confirmRemove === a.name
     ? `<div class="cell confirm"><p>Forget this login on this computer? You can sign in again any time.</p><button class="btn danger" data-act="remove-yes" data-name="${esc(a.name)}">Remove</button><button class="btn" data-act="remove-no">Keep</button></div>`
     : `${browserSelect(a)}<div class="cell act-c"><button class="btn block${a.active ? '' : ' primary'}" data-act="switch" data-name="${esc(a.name)}" ${a.active ? 'disabled' : ''}${i < 9 ? ` aria-keyshortcuts="${i + 1}"` : ''}>${a.active ? 'Active' : 'Switch' + icon('arrow')}</button></div>`;
-  return `<li class="row ${st.cls}${a.active ? ' act' : ''}" data-card="${esc(a.name)}" data-bg="${esc(bgFor(i))}"${a.active ? ' aria-current="true"' : ''}>
+  return `<li class="row ${st.cls}${a.active ? ' act' : ''}" data-card="${esc(a.name)}"${a.active ? ' aria-current="true"' : ''}>
     <div class="stub">${a.active ? '<span class="band" aria-hidden="true"></span>' : ''}${key}${a.active ? '<span class="stub-word" aria-hidden="true">Active</span>' : ''}<span class="code" aria-hidden="true" style="background-position:${i * 7}px 0"></span></div>
     <div class="cell idn">${nameEl}<p class="email" title="${esc(a.email)}">${a.plan ? esc(a.plan) + ' · ' : ''}${esc(a.email)}</p><span class="badge ${st.cls}"${st.title ? ` title="${esc(st.title)}"` : ''}>${esc(st.label)}</span></div>
     ${metricsHtml(a.name)}
@@ -437,13 +439,13 @@ function renderHero() {
   $('#hero').hidden = !a;
   if (!a) return;
   // The photo element exists only while there is a background to show; one that fails to load is removed.
-  const file = bgFor(i), src = file ? `assets/bg/${file}` : '';
+  const file = bgFor(i), src = file && !BAD_BG.has(file) ? `assets/bg/${file}` : '';
   let img = $('#hero .bgimg');
   if (!src) img?.remove();
   else if (!img || img.getAttribute('src') !== src) {
     img?.remove();
     img = Object.assign(document.createElement('img'), { className: 'bgimg', alt: '', src });
-    img.addEventListener('error', () => img.remove());
+    img.addEventListener('error', () => { BAD_BG.add(file); img.remove(); });
     $('#hero').prepend(img);
   }
   $('#hkey').textContent = i < 9 ? i + 1 : '·';
@@ -507,6 +509,7 @@ function render() {
   const n = S.claudeRunning;
   $('#claude').textContent = n ? `Claude Code: ${n} session${n > 1 ? 's' : ''} running` : 'Claude Code is not running';
   $('#claude').classList.toggle('on', !!n);
+  document.documentElement.style.setProperty('--at', `${SWITCH_AT}%`);
   renderHero();
   $('#timeline').hidden = !S.accounts.length;
   $('#timeline').innerHTML = timelineHtml();
@@ -522,12 +525,11 @@ function render() {
   $('#smart-hint').textContent = S.smartPick !== false
     ? 'Smart pick on: room that would expire soonest is used first, and no account burns its week early.'
     : 'Smart pick off: the account with the most room left goes next.';
-  $('label:has(#auto)').title = $('#hint').textContent;
-  $('label:has(#smart)').title = $('#smart-hint').textContent;
+  $('#auto').closest('label').title = $('#hint').textContent;
+  $('#smart').closest('label').title = $('#smart-hint').textContent;
   if (document.activeElement && document.activeElement.closest('#add-form, [data-rename]')) return; // don't wipe a form being typed in
   if ($('#add-form .busy')) return; // sign-in in progress
   const typed = $('#add-form') ? Object.fromEntries(new FormData($('#add-form'))) : null;
-  $('#rows').style.setProperty('--at', `${SWITCH_AT}%`);
   $('#rows').innerHTML = S.accounts.map(rowHtml).join('') + addHtml();
   placeMenu();
   if (typed && $('#add-form')) for (const [k, v] of Object.entries(typed)) $(`#add-form [name=${k}]`).value = v;
