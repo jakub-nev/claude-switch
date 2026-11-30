@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T21:15:01+00:00",
+  "generatedAt": "2026-11-30T01:35:15+00:00",
   "title": "Design System: claude-switch",
   "extensions": {
     "colorMeta": {
@@ -333,32 +333,130 @@
           "oklch(84% 0.135 0.3)",
           "oklch(95% 0.081 0.3)"
         ]
+      },
+      "slab": {
+        "role": "neutral",
+        "displayName": "Slab",
+        "canonical": "oklch(25.1% 0.021 228.3)",
+        "tonalRamp": [
+          "oklch(15% 0.013 228.3)",
+          "oklch(25% 0.022 228.3)",
+          "oklch(35% 0.030 228.3)",
+          "oklch(48% 0.030 228.3)",
+          "oklch(60% 0.030 228.3)",
+          "oklch(72% 0.030 228.3)",
+          "oklch(84% 0.022 228.3)",
+          "oklch(95% 0.013 228.3)"
+        ]
+      },
+      "on-slab": {
+        "role": "neutral",
+        "displayName": "On Slab",
+        "canonical": "oklch(91.4% 0.022 211.0)",
+        "tonalRamp": [
+          "oklch(15% 0.013 211.0)",
+          "oklch(25% 0.022 211.0)",
+          "oklch(35% 0.030 211.0)",
+          "oklch(48% 0.030 211.0)",
+          "oklch(60% 0.030 211.0)",
+          "oklch(72% 0.030 211.0)",
+          "oklch(84% 0.022 211.0)",
+          "oklch(95% 0.013 211.0)"
+        ]
+      },
+      "on-slab-muted": {
+        "role": "neutral",
+        "displayName": "On Slab Muted",
+        "canonical": "oklch(73.5% 0.037 212.0)",
+        "tonalRamp": [
+          "oklch(15% 0.018 212.0)",
+          "oklch(25% 0.030 212.0)",
+          "oklch(35% 0.040 212.0)",
+          "oklch(48% 0.040 212.0)",
+          "oklch(60% 0.040 212.0)",
+          "oklch(72% 0.040 212.0)",
+          "oklch(84% 0.030 212.0)",
+          "oklch(95% 0.018 212.0)"
+        ]
+      },
+      "slab-dark": {
+        "role": "neutral",
+        "displayName": "Slab (dark): Teal-Black Plate",
+        "canonical": "oklch(19.1% 0.024 210.1)",
+        "tonalRamp": [
+          "oklch(15% 0.013 210.1)",
+          "oklch(25% 0.022 210.1)",
+          "oklch(35% 0.030 210.1)",
+          "oklch(48% 0.030 210.1)",
+          "oklch(60% 0.030 210.1)",
+          "oklch(72% 0.030 210.1)",
+          "oklch(84% 0.022 210.1)",
+          "oklch(95% 0.013 210.1)"
+        ]
+      },
+      "on-slab-dark": {
+        "role": "neutral",
+        "displayName": "On Slab (dark)",
+        "canonical": "oklch(92.8% 0.024 206.6)",
+        "tonalRamp": [
+          "oklch(15% 0.013 206.6)",
+          "oklch(25% 0.022 206.6)",
+          "oklch(35% 0.030 206.6)",
+          "oklch(48% 0.030 206.6)",
+          "oklch(60% 0.030 206.6)",
+          "oklch(72% 0.030 206.6)",
+          "oklch(84% 0.022 206.6)",
+          "oklch(95% 0.013 206.6)"
+        ]
+      },
+      "on-slab-muted-dark": {
+        "role": "neutral",
+        "displayName": "On Slab Muted (dark)",
+        "canonical": "oklch(69.1% 0.041 210.8)",
+        "tonalRamp": [
+          "oklch(15% 0.020 210.8)",
+          "oklch(25% 0.034 210.8)",
+          "oklch(35% 0.045 210.8)",
+          "oklch(48% 0.045 210.8)",
+          "oklch(60% 0.045 210.8)",
+          "oklch(72% 0.045 210.8)",
+          "oklch(84% 0.034 210.8)",
+          "oklch(95% 0.020 210.8)"
+        ]
       }
     },
     "typographyMeta": {
+      "hero-name": {
+        "displayName": "Hero Name",
+        "purpose": "The active account's name in the hero; condensed (wdth 88), one line, ellipsised."
+      },
+      "hero-stat": {
+        "displayName": "Hero Stat",
+        "purpose": "The active account's Session and Week numerals in the hero; condensed (wdth 84), tabular, % at 0.38em muted."
+      },
       "display": {
         "displayName": "Display Numerals",
-        "purpose": "Usage percentages on passes; condensed (wdth 84), sized to the pass container."
-      },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "The single Accounts title, the same size at every width."
+        "purpose": "Usage numerals on each pass, right-aligned on the column's label line; condensed (wdth 84), tabular, % at 0.4em muted."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Account names and the add-form heading."
+        "purpose": "Account names on passes; one line, ellipsised."
       },
-      "spec-value": {
-        "displayName": "Spec Value",
-        "purpose": "Title-row data cluster values (Active, Switches at)."
+      "key-large": {
+        "displayName": "Large Key",
+        "purpose": "The digit in the 38px key box beside the hero name and on the active stub."
       },
-      "countdown": {
-        "displayName": "Countdown",
-        "purpose": "The relative reset on each meter (\"in 42 min\"), above the 12px muted clock time."
+      "form-heading": {
+        "displayName": "Form Heading",
+        "purpose": "The add form's heading (Add account, Sign in to personal again)."
       },
       "wordmark": {
         "displayName": "Wordmark",
         "purpose": "claude-switch beside the square logo; extended (wdth 112)."
+      },
+      "countdown": {
+        "displayName": "Countdown",
+        "purpose": "The relative reset under each hero stat; on passes the relative part is 13px 600 before the 12px muted clock time."
       },
       "body": {
         "displayName": "Body",
@@ -366,7 +464,7 @@
       },
       "body-small": {
         "displayName": "Body Small",
-        "purpose": "Hints, notes, inputs, menu items, toast."
+        "purpose": "Notes, menu items, inputs, the toast, the inline form error and the timeline caption."
       },
       "button": {
         "displayName": "Button",
@@ -374,55 +472,65 @@
       },
       "label": {
         "displayName": "Micro-label",
-        "purpose": "Uppercase tracked labels, numbered specs (01 Session, 02 Week, 03 Browser profile), the timeline's hour ticks and slot tags."
+        "purpose": "Uppercase tracked labels, numbered specs (01 Session, 02 Week), field names, the toggles, the timeline's hour ticks and slot tags."
       },
       "stub-word": {
         "displayName": "Stub Word",
-        "purpose": "The vertical Active on the yellow stub."
+        "purpose": "Active under the key box on the yellow stub."
       }
     },
     "derivedColors": [
       {
         "name": "rule",
         "value": "color-mix(in srgb, var(--ink) 22%, transparent)",
-        "purpose": "Pass borders, usage divider, menu separators, the timeline frame."
+        "purpose": "Pass borders, the usage column dividers, the hero frame, menu separators."
       },
       {
         "name": "rule-strong",
         "value": "color-mix(in srgb, var(--ink) 55%, transparent)",
-        "purpose": "Perforation, badge borders, dashed outlines, the divider before Off the scale, bottom bar top."
+        "purpose": "Perforation, badge borders, dashed outlines, the active pass's border, the add row, bottom bar top."
       },
       {
         "name": "dot",
         "value": "color-mix(in srgb, var(--ink) 26%, transparent)",
-        "purpose": "Dot-grid field of the add slot and the timeline track."
+        "purpose": "Dot-grid field of the add row."
+      },
+      {
+        "name": "slab-dot",
+        "value": "color-mix(in srgb, var(--on-slab) 18%, transparent)",
+        "purpose": "Dot-grid field behind the reset band's track."
+      },
+      {
+        "name": "slab-divider",
+        "value": "color-mix(in srgb, var(--on-slab) 40%, transparent)",
+        "purpose": "Dashed divider before the Off the scale slot on the reset band."
       }
     ],
     "textures": [
       {
-        "name": "beaded-rule",
-        "value": "radial-gradient(circle,currentColor 1.5px,transparent 2px) 28px 50%/56px 9px repeat-x, linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat; opacity .6",
-        "purpose": "Spec-sheet divider under the top bar."
-      },
-      {
         "name": "beaded-scale",
-        "value": "1px solid ink line 21px above the track bottom; 5px square ink bead per hour; each tick label a micro-label on var(--bg) with 0 4px padding, which breaks the line around it",
-        "purpose": "The reset timeline's hour scale, Now to +5 h."
+        "value": "1px var(--on-slab-2) line 21px above the track bottom; 5px square var(--on-slab-2) bead per hour; each tick label a micro-label on a var(--slab) patch with 0 4px padding, which breaks the line around it",
+        "purpose": "The reset band's hour scale, Now to +5 h. It lives on the slab only."
       },
       {
         "name": "dot-grid",
         "value": "radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/9px 9px",
-        "purpose": "Empty add slot; the reset timeline's track."
+        "purpose": "The add row; on the slab track the dot is on-slab at 18%."
       },
       {
         "name": "barcode-block",
-        "value": "repeating-linear-gradient(180deg,var(--bar-c) 0 3px,transparent 3px 5px,var(--bar-c) 5px 6px,transparent 6px 9px,var(--bar-c) 9px 11px,transparent 11px 13px,var(--bar-c) 13px 14px,transparent 14px 17px); width 20px; 36-150px tall; offset by pass index; --bar-c on-yellow on the active stub, ink at opacity .28 on the rest",
+        "value": "repeating-linear-gradient(90deg,var(--bar-c) 0 2px,transparent 2px 3px,var(--bar-c) 3px 4px,transparent 4px 6px,var(--bar-c) 6px 9px,transparent 9px 10px,var(--bar-c) 10px 11px,transparent 11px 13px); 40 x 9px; background-position offset by pass index x 7px; --bar-c on-yellow on the active stub, ink at opacity .28 on the rest",
         "purpose": "Stub serial on every stub: solid on the active yellow stub, faint on the others."
       },
       {
         "name": "meter-segments",
         "value": "mask-image: repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)",
         "purpose": "Cuts the 8px meter bar into 20 segments with 2px gaps."
+      },
+      {
+        "name": "hero-photograph",
+        "value": "<img> object-fit:cover, object-position:right center, opacity var(--photo-opacity) (.78 light, .92 dark); mask-image:linear-gradient(90deg,transparent 38%,58%,#000 84%) (58% is a colour hint, the midpoint); at 860px and below a 96px band, object-position right 40%, mask-image:linear-gradient(180deg,#000 55%,transparent)",
+        "purpose": "One of six local hangar photographs (assets/bg) behind the hero, chosen by the active account's list position; scenery only, never under text."
       }
     ],
     "shadows": [
@@ -450,7 +558,7 @@
       {
         "name": "active-band-slide",
         "value": "view-transition-group(active-band) 0.5s ease-out-expo",
-        "purpose": "Signature: the yellow stub slides from the old pass to the new one on a switch."
+        "purpose": "Signature: the yellow stub fill slides from the old pass to the new one on a switch, while the hero changes name and photograph."
       },
       {
         "name": "root-crossfade",
@@ -459,7 +567,7 @@
       },
       {
         "name": "menu-pop",
-        "value": "0.14s ease-out-expo, from opacity 0 scale(.97) translateY(-2px), origin top right",
+        "value": "0.14s ease-out-expo, from opacity 0 scale(.97) translateY(-2px), origin top right (bottom right when opening upward)",
         "purpose": "Pass menu opening."
       },
       {
@@ -475,12 +583,12 @@
       {
         "name": "switch-knob",
         "value": "transform 0.25s ease-out-expo; track colour 0.2s",
-        "purpose": "Switch automatically toggling."
+        "purpose": "The Auto switch and Smart pick toggles."
       },
       {
         "name": "checking-pulse",
         "value": "opacity to 0.4, 1.4s ease-in-out infinite",
-        "purpose": "Meter tracks while usage is being checked."
+        "purpose": "Meter tracks while usage is being checked (not for No data)."
       },
       {
         "name": "color-fade",
@@ -500,16 +608,16 @@
     ],
     "breakpoints": [
       {
+        "name": "stack",
+        "value": "860px"
+      },
+      {
         "name": "narrow",
         "value": "640px"
       },
       {
         "name": "measure",
         "value": "1120px"
-      },
-      {
-        "name": "pass-min",
-        "value": "290px"
       }
     ],
     "detectorExceptions": [
@@ -517,7 +625,7 @@
         "rule": "design-system-color",
         "value": "#000",
         "file": "ui.html",
-        "reason": "Alpha stop in the meter's segment mask, not a painted colour."
+        "reason": "Alpha stop in the meter's segment mask and the hero photograph's mask (whose midpoint is a CSS colour hint, not an rgba stop), not a painted colour."
       },
       {
         "rule": "repeating-stripes-gradient",
@@ -534,7 +642,7 @@
       "refersTo": "button-primary",
       "description": "Ink-filled stamped button: Switch, Add account, Sign in.",
       "html": "<button class=\"ds-btn ds-btn-primary\">Switch <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></button>",
-      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,color .15s} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-btn-primary{background:var(--ink);color:var(--bg)} .ds-btn-primary:hover{background:color-mix(in srgb,var(--ink) 84%,var(--bg))}"
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--slab:#17242a;--on-slab:#d3e7eb;--on-slab-2:#8fb0b7;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--toast-err:#ff9ccb;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} @media (prefers-color-scheme:dark){:host{--bg:#0d2226;--paper:#14343a;--field:#0f292e;--panel:#1f4a51;--ink:#d6ecef;--ink-2:#93b6bd;--slab:#06171a;--on-slab:#d6ecef;--on-slab-2:#7fa3aa;--pink:#ff5fa8;--pink-text:#ff8cc4;--pink-soft:#ff5fa81f;--toast-err:#a8195a;--pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066}} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,color .15s} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-btn-primary{background:var(--ink);color:var(--bg)} .ds-btn-primary:hover{background:color-mix(in srgb,var(--ink) 84%,var(--bg))}"
     },
     {
       "name": "Outline Button",
@@ -542,15 +650,15 @@
       "refersTo": "button-outline",
       "description": "Ink outline: Cancel, Keep, Open with --continue.",
       "html": "<button class=\"ds-btn\">Keep</button>",
-      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,color .15s} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-btn:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}"
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--slab:#17242a;--on-slab:#d3e7eb;--on-slab-2:#8fb0b7;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--toast-err:#ff9ccb;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} @media (prefers-color-scheme:dark){:host{--bg:#0d2226;--paper:#14343a;--field:#0f292e;--panel:#1f4a51;--ink:#d6ecef;--ink-2:#93b6bd;--slab:#06171a;--on-slab:#d6ecef;--on-slab-2:#7fa3aa;--pink:#ff5fa8;--pink-text:#ff8cc4;--pink-soft:#ff5fa81f;--toast-err:#a8195a;--pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066}} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,color .15s} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-btn:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}"
     },
     {
       "name": "Active Account (disabled)",
       "kind": "button",
       "refersTo": "button-disabled",
-      "description": "The active pass's own action, a dashed state rather than a button.",
-      "html": "<button class=\"ds-btn ds-btn-off\" disabled>Active account</button>",
-      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,color .15s} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-btn-off{width:100%;height:38px;justify-content:flex-start;cursor:default;border-style:dashed;border-color:var(--rule-2);color:var(--ink-2)}"
+      "description": "The active pass's own action: a dashed \"Active\" state in the 36px full-width block, not a button.",
+      "html": "<div class=\"ds-cell\"><button class=\"ds-btn ds-btn-block\" disabled>Active</button></div>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--slab:#17242a;--on-slab:#d3e7eb;--on-slab-2:#8fb0b7;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--toast-err:#ff9ccb;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} @media (prefers-color-scheme:dark){:host{--bg:#0d2226;--paper:#14343a;--field:#0f292e;--panel:#1f4a51;--ink:#d6ecef;--ink-2:#93b6bd;--slab:#06171a;--on-slab:#d6ecef;--on-slab-2:#7fa3aa;--pink:#ff5fa8;--pink-text:#ff8cc4;--pink-soft:#ff5fa81f;--toast-err:#a8195a;--pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066}} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s} .ds-btn:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-btn-primary{background:var(--ink);color:var(--bg)} .ds-btn-primary:hover{background:color-mix(in srgb,var(--ink) 84%,var(--bg))} .ds-btn-block{width:100%;height:36px;justify-content:space-between} .ds-btn:disabled{cursor:default;border-style:dashed;border-color:var(--rule-2);background:transparent;color:var(--ink-2)} .ds-btn-ghost{border-color:transparent;color:var(--ink-2)} .ds-btn-ghost:hover{background:var(--panel);color:var(--ink)} .ds-btn-icon{width:32px;padding:0} .ds-cell{width:116px}"
     },
     {
       "name": "Danger Button",
@@ -558,63 +666,71 @@
       "refersTo": "button-danger",
       "description": "Remove only; pink border, soft pink fill.",
       "html": "<button class=\"ds-btn ds-btn-danger\">Remove</button>",
-      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,color .15s} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-btn-danger{border-color:var(--pink);color:var(--pink-text);background:var(--pink-soft)}"
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--slab:#17242a;--on-slab:#d3e7eb;--on-slab-2:#8fb0b7;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--toast-err:#ff9ccb;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} @media (prefers-color-scheme:dark){:host{--bg:#0d2226;--paper:#14343a;--field:#0f292e;--panel:#1f4a51;--ink:#d6ecef;--ink-2:#93b6bd;--slab:#06171a;--on-slab:#d6ecef;--on-slab-2:#7fa3aa;--pink:#ff5fa8;--pink-text:#ff8cc4;--pink-soft:#ff5fa81f;--toast-err:#a8195a;--pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066}} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .15s,color .15s} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-btn-danger{border-color:var(--pink);color:var(--pink-text);background:var(--pink-soft)}"
     },
     {
       "name": "Badges",
       "kind": "chip",
       "refersTo": "badge",
       "description": "Account state: Active, Next up (title carries the reason), Available, Resting, Sign-in needed.",
-      "html": "<div class=\"ds-row\"><span class=\"ds-badge ds-active\">Active</span><span class=\"ds-badge ds-next\" title=\"Next up: its session resets in 40 min with 55% left, so that room would otherwise go unused\">Next up</span><span class=\"ds-badge\">Available</span><span class=\"ds-badge ds-rest\">Resting · back at 11:40 PM</span><span class=\"ds-badge ds-signin\">Sign-in needed</span></div>",
-      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-row{display:flex;flex-wrap:wrap;gap:8px} .ds-badge{display:inline-flex;align-items:center;gap:7px;height:22px;padding:0 8px;border:1px solid var(--rule-2);font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-badge::before{content:'';width:6px;height:6px;background:currentColor} .ds-active{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)} .ds-next{border-color:var(--ink);color:var(--ink)} .ds-rest{border-style:dashed;color:var(--ink)} .ds-signin{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-text)}"
+      "html": "<div class=\"ds-row\"><span class=\"ds-badge ds-active\">Active</span><span class=\"ds-badge ds-next\" title=\"Next up: its session resets in 40 min with 55% left, so that room would otherwise go unused\">Next up</span><span class=\"ds-badge\">Available</span><span class=\"ds-badge ds-rest\" title=\"Resting · back at 11:40 PM\">Resting · 11:40 PM</span><span class=\"ds-badge ds-signin\">Sign-in needed</span></div>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--slab:#17242a;--on-slab:#d3e7eb;--on-slab-2:#8fb0b7;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--toast-err:#ff9ccb;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} @media (prefers-color-scheme:dark){:host{--bg:#0d2226;--paper:#14343a;--field:#0f292e;--panel:#1f4a51;--ink:#d6ecef;--ink-2:#93b6bd;--slab:#06171a;--on-slab:#d6ecef;--on-slab-2:#7fa3aa;--pink:#ff5fa8;--pink-text:#ff8cc4;--pink-soft:#ff5fa81f;--toast-err:#a8195a;--pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066}} .ds-row{display:flex;flex-wrap:wrap;gap:8px} .ds-badge{display:inline-flex;align-items:center;gap:7px;max-width:100%;overflow:hidden;height:21px;padding:0 7px;border:1px solid var(--rule-2);font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap} .ds-badge::before{content:'';width:6px;height:6px;background:currentColor} .ds-badge.ds-active{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)} .ds-badge.ds-next{border-color:var(--ink);color:var(--ink)} .ds-badge.ds-rest{border-style:dashed;color:var(--ink)} .ds-badge.ds-signin{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-text)}"
+    },
+    {
+      "name": "Hero",
+      "kind": "custom",
+      "refersTo": "hero",
+      "description": "The active account, large: the 38px key box and the name in 68px condensed type over that account's background photograph (plain paper in this demo), the email · plan · browser line, and 01 Session / 02 Week as 46px stats with a 120px segmented gauge and countdown.",
+      "html": "<section class=\"ds-hero\" style=\"--at:90%\"><div class=\"ds-now\"><div class=\"ds-who-line\"><span class=\"ds-key ds-hkey\" title=\"Press 1 to switch back to work\">1</span><h1 class=\"ds-who\">work</h1></div><p class=\"ds-who-sub\">sam@acme.example · Max · Chrome · Work</p></div><div class=\"ds-hstats\"><div class=\"ds-hstat\"><span class=\"ds-micro\"><b>01</b>Session</span><div class=\"ds-n\">38<small>%</small></div><div class=\"ds-gauge\"><div class=\"ds-bar\"><i style=\"width:38%\"></i></div></div><div class=\"ds-r\">in 57 min</div></div><div class=\"ds-hstat ds-high\"><span class=\"ds-micro\"><b>02</b>Week</span><div class=\"ds-n\">83<small>%</small></div><div class=\"ds-gauge\"><div class=\"ds-bar\"><i style=\"width:83%\"></i></div></div><div class=\"ds-r\">in 1 d 20 h</div></div></div></section>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--slab:#17242a;--on-slab:#d3e7eb;--on-slab-2:#8fb0b7;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--toast-err:#ff9ccb;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} @media (prefers-color-scheme:dark){:host{--bg:#0d2226;--paper:#14343a;--field:#0f292e;--panel:#1f4a51;--ink:#d6ecef;--ink-2:#93b6bd;--slab:#06171a;--on-slab:#d6ecef;--on-slab-2:#7fa3aa;--pink:#ff5fa8;--pink-text:#ff8cc4;--pink-soft:#ff5fa81f;--toast-err:#a8195a;--pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066}} .ds-micro{font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-micro b{margin-right:8px;font-weight:700;color:var(--ink)} .ds-key{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums} .ds-gauge{position:relative} .ds-gauge::after{content:'';position:absolute;left:var(--at,90%);top:-3px;bottom:0;width:2px;margin-left:-1px;background:var(--ink)} .ds-bar{height:8px;background:var(--panel);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)} .ds-bar i{display:block;height:100%;background:var(--ink);transition:width .6s var(--ease)} .ds-high .ds-bar i,.ds-full .ds-bar i{background:var(--pink)} .ds-hero{position:relative;display:grid;grid-template-columns:minmax(0,340px) auto 1fr;align-items:end;gap:0 40px;width:760px;height:150px;padding:14px 22px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-family:var(--sans);overflow:hidden} .ds-who-line{display:flex;align-items:flex-end;gap:14px} .ds-hkey{width:38px;height:38px;margin-bottom:6px;font-size:19px;border-width:2px} .ds-who{margin:0 0 8px;font-size:68px;font-weight:600;font-stretch:88%;line-height:.82;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .ds-who-sub{margin:0;font-size:12.5px;color:var(--ink-2);white-space:nowrap} .ds-hstats{display:flex;gap:28px} .ds-hstat .ds-n{font-size:46px;font-weight:500;font-stretch:84%;line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums} .ds-hstat .ds-n small{font-size:.38em;color:var(--ink-2)} .ds-hstat .ds-gauge{width:120px;margin-top:6px} .ds-hstat .ds-r{font-size:14px;font-weight:500;margin-top:3px} .ds-hstat.ds-full .ds-n,.ds-hstat.ds-full .ds-n small{color:var(--pink-text)}"
     },
     {
       "name": "The Pass",
       "kind": "card",
       "refersTo": "pass",
-      "description": "Signature: account pass with numbered segmented meters and a 48px stub carrying its barcode serial; the active stub is yellow with a vertical word and a solid barcode.",
-      "html": "<div class=\"ds-pass\"><div class=\"ds-body\"><div class=\"ds-name\">work</div><div class=\"ds-email\">sam@acme.example · Max</div><div class=\"ds-usage\"><div class=\"ds-m\"><span class=\"ds-micro\"><b>01</b>Session</span><span class=\"ds-num\">38<small>%</small></span><div class=\"ds-bar\"><i style=\"width:38%\"></i></div></div><div class=\"ds-m ds-full\"><span class=\"ds-micro\"><b>02</b>Week</span><span class=\"ds-num\">100<small>%</small></span><div class=\"ds-bar\"><i style=\"width:100%\"></i></div></div></div></div><div class=\"ds-stub\"><span class=\"ds-key\">1</span><span class=\"ds-word\">Active</span><span class=\"ds-code\"></span></div></div>",
-      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-pass{display:grid;grid-template-columns:minmax(0,1fr) 48px;width:300px;background:var(--paper);border:1px solid var(--rule-2);color:var(--ink);font-family:var(--sans)} .ds-body{display:flex;flex-direction:column;gap:6px;padding:16px} .ds-name{font-size:20px;font-weight:600;font-stretch:104%;line-height:1.15;letter-spacing:-.01em} .ds-email{font-size:12.5px;color:var(--ink-2)} .ds-usage{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;padding-top:14px;border-top:1px solid var(--rule);container-type:inline-size} .ds-m{display:grid;gap:6px} .ds-micro{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-micro b{margin-right:8px;color:var(--ink)} .ds-num{font-size:min(56px,25cqi);font-weight:500;font-stretch:84%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums} .ds-num small{margin-left:2px;font-size:.38em;letter-spacing:0;color:var(--ink-2)} .ds-bar{height:8px;background:var(--panel);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)} .ds-bar i{display:block;height:100%;background:var(--ink)} .ds-full .ds-bar i{background:var(--pink)} .ds-full .ds-num,.ds-full .ds-num small{color:var(--pink-text)} .ds-stub{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0;background:var(--yellow);border-left:1.5px dashed var(--rule-2)} .ds-key{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--on-yellow);color:var(--on-yellow);font-size:14px;font-weight:600} .ds-word{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--on-yellow)} .ds-code{flex:1;width:20px;min-height:36px;background:repeating-linear-gradient(180deg,var(--on-yellow) 0 3px,transparent 3px 5px,var(--on-yellow) 5px 6px,transparent 6px 9px,var(--on-yellow) 9px 11px,transparent 11px 13px,var(--on-yellow) 13px 14px,transparent 14px 17px)}"
+      "description": "Signature: one account as a short, wide row pass. A 72px stub behind a dashed perforation with round notches top and bottom (yellow with Active, a 38px key and a solid barcode on the active pass; ink key and faint barcode otherwise), then identity, 01 Session and 02 Week columns, the browser profile select, the action and the menu.",
+      "html": "<ul class=\"ds-rows\" style=\"--at:90%\"><li class=\"ds-row ds-act\"><div class=\"ds-stub\"><span class=\"ds-band\"></span><span class=\"ds-key\">1</span><span class=\"ds-stub-word\">Active</span><span class=\"ds-code\" style=\"background-position:0px 0\"></span></div><div class=\"ds-cell\"><h3 class=\"ds-name\">work</h3><p class=\"ds-email\">Max · sam@acme.example</p><span class=\"ds-badge ds-active\">Active</span></div><div class=\"ds-metric\"><div class=\"ds-mtop\"><span class=\"ds-micro\"><b>01</b>Session</span><span class=\"ds-num\">38<small>%</small></span></div><div class=\"ds-gauge\"><div class=\"ds-bar\"><i style=\"width:38%\"></i></div></div><span class=\"ds-reset\"><span class=\"ds-rel\">in 57 min</span> <span class=\"ds-clock\">· 03:11</span></span></div><div class=\"ds-metric\"><div class=\"ds-mtop\"><span class=\"ds-micro\"><b>02</b>Week</span><span class=\"ds-num\">64<small>%</small></span></div><div class=\"ds-gauge\"><div class=\"ds-bar\"><i style=\"width:64%\"></i></div></div><span class=\"ds-reset\"><span class=\"ds-rel\">in 2 d 4 h</span> <span class=\"ds-clock\">· Sat 23:00</span></span></div><label class=\"ds-cell\"><select class=\"ds-select\" aria-label=\"Browser profile for work\"><option>Chrome · Work</option></select></label><div class=\"ds-cell ds-act-c\"><button class=\"ds-btn ds-btn-block\" disabled>Active</button></div><div class=\"ds-menu-c\"><button class=\"ds-btn ds-btn-icon ds-btn-ghost\" aria-label=\"More for work\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"M4.5 11h2v2h-2zM11 11h2v2h-2zM17.5 11h2v2h-2z\"/></svg></button></div></li><li class=\"ds-row\"><div class=\"ds-stub\"><span class=\"ds-key\">2</span><span class=\"ds-code\" style=\"background-position:7px 0\"></span></div><div class=\"ds-cell\"><h3 class=\"ds-name\">personal</h3><p class=\"ds-email\">Pro · sam@home.example</p><span class=\"ds-badge ds-next\">Next up</span></div><div class=\"ds-metric\"><div class=\"ds-mtop\"><span class=\"ds-micro\"><b>01</b>Session</span><span class=\"ds-num\">6<small>%</small></span></div><div class=\"ds-gauge\"><div class=\"ds-bar\"><i style=\"width:6%\"></i></div></div><span class=\"ds-reset\"><span class=\"ds-rel\">in 1 h 44 min</span> <span class=\"ds-clock\">· 04:00</span></span></div><div class=\"ds-metric ds-full\"><div class=\"ds-mtop\"><span class=\"ds-micro\"><b>02</b>Week</span><span class=\"ds-num\">100<small>%</small></span></div><div class=\"ds-gauge\"><div class=\"ds-bar\"><i style=\"width:100%\"></i></div></div><span class=\"ds-reset\"><span class=\"ds-rel\">in 1 d 20 h</span> <span class=\"ds-clock\">· Fri 18:30</span></span></div><label class=\"ds-cell\"><select class=\"ds-select\" aria-label=\"Browser profile for personal\"><option>No browser</option></select></label><div class=\"ds-cell ds-act-c\"><button class=\"ds-btn ds-btn-block ds-btn-primary\">Switch <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"M5 12h13M13 6l6 6-6 6\"/></svg></button></div><div class=\"ds-menu-c\"><button class=\"ds-btn ds-btn-icon ds-btn-ghost\" aria-label=\"More for personal\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"M4.5 11h2v2h-2zM11 11h2v2h-2zM17.5 11h2v2h-2z\"/></svg></button></div></li></ul>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--slab:#17242a;--on-slab:#d3e7eb;--on-slab-2:#8fb0b7;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--toast-err:#ff9ccb;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} @media (prefers-color-scheme:dark){:host{--bg:#0d2226;--paper:#14343a;--field:#0f292e;--panel:#1f4a51;--ink:#d6ecef;--ink-2:#93b6bd;--slab:#06171a;--on-slab:#d6ecef;--on-slab-2:#7fa3aa;--pink:#ff5fa8;--pink-text:#ff8cc4;--pink-soft:#ff5fa81f;--toast-err:#a8195a;--pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066}} .ds-micro{font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-micro b{margin-right:8px;font-weight:700;color:var(--ink)} .ds-key{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums} .ds-gauge{position:relative} .ds-gauge::after{content:'';position:absolute;left:var(--at,90%);top:-3px;bottom:0;width:2px;margin-left:-1px;background:var(--ink)} .ds-bar{height:8px;background:var(--panel);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)} .ds-bar i{display:block;height:100%;background:var(--ink);transition:width .6s var(--ease)} .ds-high .ds-bar i,.ds-full .ds-bar i{background:var(--pink)} .ds-metric{align-self:stretch;display:grid;align-content:center;gap:5px;min-width:0;padding:0 14px;border-left:1px solid var(--rule)} .ds-mtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px} .ds-num{font-size:36px;font-weight:500;font-stretch:84%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums} .ds-num small{margin-left:2px;font-size:.4em;letter-spacing:0;color:var(--ink-2)} .ds-full .ds-num,.ds-full .ds-num small{color:var(--pink-text)} .ds-reset{font-size:12px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .ds-reset .ds-rel{font-size:13px;font-weight:600} .ds-reset .ds-clock{color:var(--ink-2)} .ds-badge{display:inline-flex;align-items:center;gap:7px;max-width:100%;overflow:hidden;height:21px;padding:0 7px;border:1px solid var(--rule-2);font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap} .ds-badge::before{content:'';width:6px;height:6px;background:currentColor} .ds-badge.ds-active{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)} .ds-badge.ds-next{border-color:var(--ink);color:var(--ink)} .ds-badge.ds-rest{border-style:dashed;color:var(--ink)} .ds-badge.ds-signin{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-text)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s} .ds-btn:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)} .ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-btn-primary{background:var(--ink);color:var(--bg)} .ds-btn-primary:hover{background:color-mix(in srgb,var(--ink) 84%,var(--bg))} .ds-btn-block{width:100%;height:36px;justify-content:space-between} .ds-btn:disabled{cursor:default;border-style:dashed;border-color:var(--rule-2);background:transparent;color:var(--ink-2)} .ds-btn-ghost{border-color:transparent;color:var(--ink-2)} .ds-btn-ghost:hover{background:var(--panel);color:var(--ink)} .ds-btn-icon{width:32px;padding:0} .ds-select{appearance:none;width:100%;height:32px;min-width:0;padding:0 30px 0 10px;border-radius:2px;border:1px solid var(--rule-2);background:var(--field) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236f878e' stroke-width='1.75' stroke-linecap='square'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E\") no-repeat right 9px center/14px;color:var(--ink);font:13px var(--sans);text-overflow:ellipsis;cursor:pointer;transition:border-color .15s} .ds-select:hover,.ds-select:focus{border-color:var(--ink)} .ds-select:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-rows{display:grid;gap:8px;width:940px;margin:0;padding:12px;list-style:none;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans)} .ds-row{position:relative;display:grid;grid-template-columns:72px minmax(150px,196px) minmax(0,1fr) minmax(0,1fr) 178px 116px 34px;align-items:center;min-height:84px;background:var(--paper);border:1px solid var(--rule)} .ds-row.ds-act{border-color:var(--rule-2)} .ds-cell{min-width:0;padding:0 14px} .ds-stub{position:relative;align-self:stretch;display:grid;align-content:center;justify-items:center;gap:6px;border-right:1.5px dashed var(--rule-2)} .ds-stub::before,.ds-stub::after{content:'';position:absolute;right:-8px;z-index:2;width:14px;height:14px;border-radius:50%;background:var(--bg)} .ds-stub::before{top:-8px} .ds-stub::after{bottom:-8px} .ds-stub>*{position:relative;z-index:1} .ds-stub>.ds-band{position:absolute;inset:-1px 0 -1px -1px;z-index:0;background:var(--yellow)} .ds-stub-word{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--on-yellow)} .ds-code{--bar-c:var(--on-yellow);width:40px;height:9px;background:repeating-linear-gradient(90deg,var(--bar-c) 0 2px,transparent 2px 3px,var(--bar-c) 3px 4px,transparent 4px 6px,var(--bar-c) 6px 9px,transparent 9px 10px,var(--bar-c) 10px 11px,transparent 11px 13px)} .ds-row:not(.ds-act) .ds-code{--bar-c:var(--ink);opacity:.28} .ds-row.ds-act .ds-stub .ds-key{width:38px;height:38px;font-size:19px;border-color:var(--on-yellow);color:var(--on-yellow)} .ds-name{margin:0;overflow:hidden;font-size:20px;font-weight:600;font-stretch:104%;line-height:1.15;letter-spacing:-.01em;text-overflow:ellipsis;white-space:nowrap} .ds-email{margin:2px 0 6px;overflow:hidden;font-size:12px;color:var(--ink-2);text-overflow:ellipsis;white-space:nowrap} .ds-act-c{padding-left:0} .ds-menu-c{align-self:start;margin-top:8px}"
     },
     {
       "name": "Segmented Meter",
       "kind": "custom",
       "refersTo": "meter-bar",
-      "description": "Numbered usage meter: condensed numeral, 8px bar in 20 segments, a 2px ink notch at the switch threshold, and a countdown reset.",
-      "html": "<div class=\"ds-usage\" style=\"--at:90%\"><div class=\"ds-m\"><span class=\"ds-micro\"><b>01</b>Session</span><span class=\"ds-num\">38<small>%</small></span><div class=\"ds-gauge\"><div class=\"ds-bar\"><i style=\"width:38%\"></i></div></div><span class=\"ds-reset\"><span class=\"ds-micro\">Resets</span><span class=\"ds-rel\">in 42 min</span><span class=\"ds-clock\">11:10 PM</span></span></div><div class=\"ds-m ds-high\"><span class=\"ds-micro\"><b>02</b>Week</span><span class=\"ds-num\">83<small>%</small></span><div class=\"ds-gauge\"><div class=\"ds-bar\"><i style=\"width:83%\"></i></div></div><span class=\"ds-reset\"><span class=\"ds-micro\">Resets</span><span class=\"ds-rel\">in 1 d 20 h</span><span class=\"ds-clock\">Tue 06:30 PM</span></span></div></div>",
-      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-usage{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:280px;padding:16px;background:var(--paper);color:var(--ink);font-family:var(--sans);container-type:inline-size} .ds-m{display:grid;align-content:start;gap:6px;min-width:0} .ds-micro{font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-micro b{margin-right:8px;font-weight:700;color:var(--ink)} .ds-num{font-size:min(56px,25cqi);font-weight:500;font-stretch:84%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums} .ds-num small{margin-left:2px;font-size:.38em;letter-spacing:0;color:var(--ink-2)} .ds-gauge{position:relative} .ds-gauge::after{content:'';position:absolute;left:var(--at,90%);top:-3px;bottom:0;width:2px;margin-left:-1px;background:var(--ink)} .ds-bar{height:8px;background:var(--panel);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)} .ds-bar i{display:block;height:100%;background:var(--ink);transition:width .6s var(--ease)} .ds-high .ds-bar i{background:var(--pink)} .ds-reset{display:grid;gap:2px;font-size:12.5px;line-height:1.25;font-variant-numeric:tabular-nums} .ds-rel{font-size:16px;font-weight:500;line-height:1.2} .ds-clock{font-size:12px;color:var(--ink-2)}"
+      "description": "One usage column from a pass: numbered micro-label and 36px condensed numeral on one line, an 8px bar in 20 segments with a 2px ink notch at the switch threshold (pink from 80%), then the countdown and clock.",
+      "html": "<div class=\"ds-usage\" style=\"--at:90%\"><div class=\"ds-metric\"><div class=\"ds-mtop\"><span class=\"ds-micro\"><b>01</b>Session</span><span class=\"ds-num\">38<small>%</small></span></div><div class=\"ds-gauge\"><div class=\"ds-bar\"><i style=\"width:38%\"></i></div></div><span class=\"ds-reset\"><span class=\"ds-rel\">in 42 min</span> <span class=\"ds-clock\">· 23:10</span></span></div><div class=\"ds-metric ds-high\"><div class=\"ds-mtop\"><span class=\"ds-micro\"><b>02</b>Week</span><span class=\"ds-num\">83<small>%</small></span></div><div class=\"ds-gauge\"><div class=\"ds-bar\"><i style=\"width:83%\"></i></div></div><span class=\"ds-reset\"><span class=\"ds-rel\">in 1 d 20 h</span> <span class=\"ds-clock\">· Tue 18:30</span></span></div></div>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--slab:#17242a;--on-slab:#d3e7eb;--on-slab-2:#8fb0b7;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--toast-err:#ff9ccb;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} @media (prefers-color-scheme:dark){:host{--bg:#0d2226;--paper:#14343a;--field:#0f292e;--panel:#1f4a51;--ink:#d6ecef;--ink-2:#93b6bd;--slab:#06171a;--on-slab:#d6ecef;--on-slab-2:#7fa3aa;--pink:#ff5fa8;--pink-text:#ff8cc4;--pink-soft:#ff5fa81f;--toast-err:#a8195a;--pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066}} .ds-micro{font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-micro b{margin-right:8px;font-weight:700;color:var(--ink)} .ds-gauge{position:relative} .ds-gauge::after{content:'';position:absolute;left:var(--at,90%);top:-3px;bottom:0;width:2px;margin-left:-1px;background:var(--ink)} .ds-bar{height:8px;background:var(--panel);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%);mask-image:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)} .ds-bar i{display:block;height:100%;background:var(--ink);transition:width .6s var(--ease)} .ds-high .ds-bar i,.ds-full .ds-bar i{background:var(--pink)} .ds-metric{align-self:stretch;display:grid;align-content:center;gap:5px;min-width:0;padding:0 14px;border-left:1px solid var(--rule)} .ds-mtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px} .ds-num{font-size:36px;font-weight:500;font-stretch:84%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums} .ds-num small{margin-left:2px;font-size:.4em;letter-spacing:0;color:var(--ink-2)} .ds-full .ds-num,.ds-full .ds-num small{color:var(--pink-text)} .ds-reset{font-size:12px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .ds-reset .ds-rel{font-size:13px;font-weight:600} .ds-reset .ds-clock{color:var(--ink-2)} .ds-usage{display:grid;grid-template-columns:1fr 1fr;width:400px;min-height:84px;background:var(--paper);color:var(--ink);font-family:var(--sans)}"
     },
     {
       "name": "Reset Timeline",
       "kind": "custom",
       "refersTo": "timeline",
-      "description": "Signature: the next 5 hours as a beaded scale over a dot grid; key boxes on stems where each session resets (yellow active, ink next up, dashed pink resting), rows stepping up when boxes would touch, and an Off the scale slot that names each reason.",
-      "html": "<section class=\"ds-tl\"><div class=\"ds-top\"><span class=\"ds-micro\">Session resets · next 5 h</span><p class=\"ds-cap\"><span class=\"ds-micro\">Next up</span><b>personal</b> — its session resets in 1 h 44 min with 94% left</p></div><div class=\"ds-track\"><div class=\"ds-line\"></div><span class=\"ds-tick ds-micro\" style=\"left:0%\">Now</span><span class=\"ds-tick ds-micro\" style=\"left:20%\">+1 h</span><span class=\"ds-tick ds-micro\" style=\"left:40%\">+2 h</span><span class=\"ds-tick ds-micro\" style=\"left:60%\">+3 h</span><span class=\"ds-tick ds-micro\" style=\"left:80%\">+4 h</span><span class=\"ds-tick ds-micro\" style=\"left:100%\">+5 h</span><ol class=\"ds-marks\"><li class=\"ds-mark ds-active\" style=\"left:20%\" title=\"work: session resets in 59 min\"><span class=\"ds-key\">1</span></li><li class=\"ds-mark ds-resting\" style=\"left:30%\" title=\"side-project: back in 1 h 29 min\"><span class=\"ds-key\">3</span></li><li class=\"ds-mark ds-next\" data-row=\"1\" style=\"left:35%\" title=\"personal: session resets in 1 h 44 min\"><span class=\"ds-key\">2</span></li></ol></div><div class=\"ds-later\"><span class=\"ds-micro\">Off the scale</span><ol><li class=\"ds-mark\"><span class=\"ds-key\">4</span><span class=\"ds-micro\">Not started</span></li><li class=\"ds-mark\"><span class=\"ds-key\">5</span><span class=\"ds-micro\">Sign-in</span></li></ol></div></section>",
-      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-tl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;width:680px;padding:10px 16px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-family:var(--sans)} .ds-micro{font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px} .ds-cap{margin:0;font-size:13px} .ds-cap .ds-micro{margin-right:10px} .ds-cap b{font-weight:600} .ds-track{position:relative;height:92px;margin:0 14px;background:radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/9px 9px} .ds-line{position:absolute;left:0;right:0;bottom:21px;height:1px;background:var(--ink)} .ds-tick{position:absolute;bottom:0;display:grid;justify-items:center;gap:6px;padding:0 4px;background:var(--bg);transform:translateX(-50%);white-space:nowrap} .ds-tick::before{content:'';width:5px;height:5px;background:var(--ink)} .ds-marks{position:absolute;inset:0;margin:0;padding:0;list-style:none} .ds-mark{position:absolute;bottom:22px;display:grid;justify-items:center;transform:translateX(-50%)} .ds-mark::after{content:'';width:1px;height:9px;background:var(--ink)} .ds-mark[data-row='1']::after{height:39px} .ds-mark[data-row='2']::after{height:69px} .ds-key{display:grid;place-items:center;width:26px;height:26px;border:1.5px solid var(--ink);background:var(--bg);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums} .ds-active .ds-key{background:var(--yellow);border-color:var(--on-yellow);color:var(--on-yellow)} .ds-next .ds-key{background:var(--ink);color:var(--bg)} .ds-resting .ds-key{border-style:dashed;border-color:var(--pink);color:var(--pink-text)} .ds-later{display:grid;align-content:start;gap:10px;min-width:120px;padding-left:16px;border-left:1px dashed var(--rule-2)} .ds-later ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none} .ds-later .ds-mark{position:static;display:flex;align-items:center;gap:6px;margin-right:8px;transform:none} .ds-later .ds-mark::after{display:none}"
+      "description": "Signature: the slab band. The next 5 hours as a beaded on-slab-muted scale over a faint dot grid, the Next up reason in the top row, key boxes on stems where each session resets (yellow active, on-slab filled next up, dashed pink resting), rows stepping up when boxes would touch, and an Off the scale slot that names each reason.",
+      "html": "<section class=\"ds-tl\"><div class=\"ds-top\"><span class=\"ds-micro\">Session resets · next 5 h</span><p class=\"ds-cap\"><span class=\"ds-micro\">Next up</span><b>personal</b> — its session resets in 1 h 44 min with 94% left</p></div><div class=\"ds-track\" data-rows=\"2\"><div class=\"ds-line\"></div><span class=\"ds-tick ds-micro\" style=\"left:0%\">Now</span><span class=\"ds-tick ds-micro\" style=\"left:20%\">+1 h</span><span class=\"ds-tick ds-micro\" style=\"left:40%\">+2 h</span><span class=\"ds-tick ds-micro\" style=\"left:60%\">+3 h</span><span class=\"ds-tick ds-micro\" style=\"left:80%\">+4 h</span><span class=\"ds-tick ds-micro\" style=\"left:100%\">+5 h</span><ol class=\"ds-marks\"><li class=\"ds-mark ds-active\" style=\"left:20%\" title=\"work: session resets in 59 min\"><span class=\"ds-key\">1</span></li><li class=\"ds-mark ds-resting\" style=\"left:30%\" title=\"side-project: back in 1 h 29 min\"><span class=\"ds-key\">3</span></li><li class=\"ds-mark ds-next\" data-row=\"1\" style=\"left:35%\" title=\"personal: session resets in 1 h 44 min\"><span class=\"ds-key\">2</span></li></ol></div><div class=\"ds-later\"><span class=\"ds-micro\">Off the scale</span><ol><li class=\"ds-mark\"><span class=\"ds-key\">4</span><span class=\"ds-micro\">Not started</span></li><li class=\"ds-mark\"><span class=\"ds-key\">5</span><span class=\"ds-micro\">Sign-in</span></li></ol></div></section>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--slab:#17242a;--on-slab:#d3e7eb;--on-slab-2:#8fb0b7;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--toast-err:#ff9ccb;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} @media (prefers-color-scheme:dark){:host{--bg:#0d2226;--paper:#14343a;--field:#0f292e;--panel:#1f4a51;--ink:#d6ecef;--ink-2:#93b6bd;--slab:#06171a;--on-slab:#d6ecef;--on-slab-2:#7fa3aa;--pink:#ff5fa8;--pink-text:#ff8cc4;--pink-soft:#ff5fa81f;--toast-err:#a8195a;--pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066}} .ds-micro{font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-micro b{margin-right:8px;font-weight:700;color:var(--ink)} .ds-tl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;width:760px;padding:9px 16px 10px;background:var(--slab);color:var(--on-slab);font:14px/1.5 var(--sans)} .ds-tl .ds-micro{color:var(--on-slab-2)} .ds-top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px} .ds-cap{margin:0;font-size:13px} .ds-cap .ds-micro{margin-right:10px} .ds-cap b{font-weight:600} .ds-track{position:relative;height:64px;margin:0 14px;background:radial-gradient(circle,color-mix(in srgb,var(--on-slab) 18%,transparent) 1px,transparent 1.4px) 0 0/9px 9px} .ds-track[data-rows='2']{height:92px} .ds-line{position:absolute;left:0;right:0;bottom:21px;height:1px;background:var(--on-slab-2)} .ds-tick{position:absolute;bottom:0;display:grid;justify-items:center;gap:6px;padding:0 4px;background:var(--slab);transform:translateX(-50%);white-space:nowrap} .ds-tick::before{content:'';width:5px;height:5px;background:var(--on-slab-2)} .ds-marks{position:absolute;inset:0;margin:0;padding:0;list-style:none} .ds-mark{position:absolute;bottom:22px;display:grid;justify-items:center;transform:translateX(-50%)} .ds-mark::after{content:'';width:1px;height:9px;background:var(--on-slab-2)} .ds-mark[data-row='1']::after{height:39px} .ds-mark[data-row='2']::after{height:69px} .ds-key{display:grid;place-items:center;width:26px;height:26px;border:1.5px solid var(--on-slab);background:var(--slab);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums} .ds-active .ds-key{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)} .ds-next .ds-key{background:var(--on-slab);color:var(--slab)} .ds-resting .ds-key{border-style:dashed;border-color:var(--pink);color:var(--pink)} .ds-later{display:grid;align-content:start;gap:8px;min-width:120px;padding-left:16px;border-left:1px dashed color-mix(in srgb,var(--on-slab) 40%,transparent)} .ds-later ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none} .ds-later .ds-mark{position:static;display:flex;align-items:center;gap:6px;margin-right:8px;transform:none} .ds-later .ds-mark::after{display:none}"
     },
     {
       "name": "Select",
       "kind": "input",
       "refersTo": "input",
-      "description": "Square field on frost fill; ink border on hover and focus.",
-      "html": "<label class=\"ds-field\"><span class=\"ds-micro\"><b>03</b>Browser profile</span><select class=\"ds-select\"><option>Chrome · Work</option></select></label>",
-      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-field{display:grid;gap:6px;width:260px;font-family:var(--sans)} .ds-micro{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-micro b{margin-right:8px;color:var(--ink)} .ds-select{appearance:none;height:32px;padding:0 30px 0 10px;border-radius:2px;border:1px solid var(--rule-2);background:var(--field) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236f878e' stroke-width='1.75' stroke-linecap='square'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E\") no-repeat right 9px center/14px;color:var(--ink);font:13px var(--sans);transition:border-color .15s} .ds-select:hover,.ds-select:focus{border-color:var(--ink)} .ds-select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
+      "description": "Square field on frost fill with a square-capped chevron; ink border on hover and focus. The pass's browser profile select (its label is for screen readers only).",
+      "html": "<label class=\"ds-field\"><select class=\"ds-select\" aria-label=\"Browser profile for work\"><option>Chrome · Work</option><option>No browser</option></select></label>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--slab:#17242a;--on-slab:#d3e7eb;--on-slab-2:#8fb0b7;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--toast-err:#ff9ccb;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} @media (prefers-color-scheme:dark){:host{--bg:#0d2226;--paper:#14343a;--field:#0f292e;--panel:#1f4a51;--ink:#d6ecef;--ink-2:#93b6bd;--slab:#06171a;--on-slab:#d6ecef;--on-slab-2:#7fa3aa;--pink:#ff5fa8;--pink-text:#ff8cc4;--pink-soft:#ff5fa81f;--toast-err:#a8195a;--pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066}} .ds-select{appearance:none;width:100%;height:32px;min-width:0;padding:0 30px 0 10px;border-radius:2px;border:1px solid var(--rule-2);background:var(--field) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236f878e' stroke-width='1.75' stroke-linecap='square'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E\") no-repeat right 9px center/14px;color:var(--ink);font:13px var(--sans);text-overflow:ellipsis;cursor:pointer;transition:border-color .15s} .ds-select:hover,.ds-select:focus{border-color:var(--ink)} .ds-select:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-field{display:block;width:178px;font-family:var(--sans)}"
     },
     {
-      "name": "Switch",
+      "name": "Top-bar Toggles",
       "kind": "custom",
       "refersTo": "switch",
-      "description": "Square toggle; yellow when on.",
-      "html": "<label class=\"ds-sw\"><input type=\"checkbox\" role=\"switch\" checked><span>On</span></label>",
-      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-sw{display:inline-flex;align-items:center;gap:10px;font:500 22px/1 var(--sans);color:var(--ink)} .ds-sw input{appearance:none;margin:0;width:38px;height:20px;border:1.5px solid var(--ink);border-radius:2px;position:relative;cursor:pointer;transition:background-color .2s} .ds-sw input::after{content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;background:var(--ink);transition:transform .25s var(--ease)} .ds-sw input:checked{background:var(--yellow);border-color:var(--on-yellow)} .ds-sw input:checked::after{background:var(--on-yellow);transform:translateX(18px)} .ds-sw input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
+      "description": "The two toggles in the top bar, Auto switch and Smart pick: micro-label, a 36 x 19px square track with a 12px square knob, and the visible On/Off word. Yellow track with on-yellow knob when on.",
+      "html": "<div class=\"ds-bar-top\"><label class=\"ds-sw\"><span class=\"ds-micro\">Auto switch</span><input type=\"checkbox\" role=\"switch\" aria-label=\"Auto switch\"><b>Off</b></label><label class=\"ds-sw\"><span class=\"ds-micro\">Smart pick</span><input type=\"checkbox\" role=\"switch\" checked aria-label=\"Smart pick\"><b>On</b></label></div>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--slab:#17242a;--on-slab:#d3e7eb;--on-slab-2:#8fb0b7;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--toast-err:#ff9ccb;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} @media (prefers-color-scheme:dark){:host{--bg:#0d2226;--paper:#14343a;--field:#0f292e;--panel:#1f4a51;--ink:#d6ecef;--ink-2:#93b6bd;--slab:#06171a;--on-slab:#d6ecef;--on-slab-2:#7fa3aa;--pink:#ff5fa8;--pink-text:#ff8cc4;--pink-soft:#ff5fa81f;--toast-err:#a8195a;--pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066}} .ds-micro{font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)} .ds-micro b{margin-right:8px;font-weight:700;color:var(--ink)} .ds-bar-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:56px;padding:8px 16px;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);white-space:nowrap} .ds-sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer} .ds-sw input{appearance:none;flex:none;margin:0;width:36px;height:19px;border:1.5px solid var(--ink);border-radius:2px;background:transparent;position:relative;cursor:pointer;transition:background-color .2s} .ds-sw input::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;background:var(--ink);transition:transform .25s var(--ease)} .ds-sw input:checked{background:var(--yellow);border-color:var(--on-yellow)} .ds-sw input:checked::after{background:var(--on-yellow);transform:translateX(17px)} .ds-sw input:focus-visible{outline:2px solid var(--ink);outline-offset:2px} .ds-sw b{font-size:14px;font-weight:500;min-width:2.2em}"
     },
     {
-      "name": "Add Slot",
+      "name": "Add Row",
       "kind": "card",
-      "refersTo": "add-slot",
-      "description": "Empty slot: dashed border over a dot grid.",
-      "html": "<button class=\"ds-add\"><span class=\"ds-plus\">+</span><span class=\"ds-t\">Add account</span><span class=\"ds-s\">Sign in to another Claude account once on this computer.</span></button>",
-      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-add{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;width:300px;min-height:152px;padding:20px 24px 24px;border:1px dashed var(--rule-2);background:radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/9px 9px;color:var(--ink-2);font:13px var(--sans);cursor:pointer} .ds-add:hover{background-color:color-mix(in srgb,var(--paper) 72%,transparent)} .ds-plus{display:grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:18px} .ds-t{padding:1px 6px;background:var(--bg);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)} .ds-s{flex-basis:100%;max-width:30ch;text-align:center} .ds-s{padding:1px 6px}"
+      "refersTo": "add-row",
+      "description": "The slim 40px row after the last pass: dashed strong-rule border over a dot grid, \"+ Add account\" on a ground patch and one muted line of sub-text. It opens in place into the one-line add form on solid teal stock.",
+      "html": "<ul class=\"ds-rows\"><li class=\"ds-addrow\"><button class=\"ds-add-tile\"><span>+ Add account</span><small>Sign in to another Claude account once on this computer.</small></button></li></ul>",
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--slab:#17242a;--on-slab:#d3e7eb;--on-slab-2:#8fb0b7;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--toast-err:#ff9ccb;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} @media (prefers-color-scheme:dark){:host{--bg:#0d2226;--paper:#14343a;--field:#0f292e;--panel:#1f4a51;--ink:#d6ecef;--ink-2:#93b6bd;--slab:#06171a;--on-slab:#d6ecef;--on-slab-2:#7fa3aa;--pink:#ff5fa8;--pink-text:#ff8cc4;--pink-soft:#ff5fa81f;--toast-err:#a8195a;--pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066}} .ds-rows{width:720px;margin:0;padding:12px;list-style:none;background:var(--bg);font-family:var(--sans)} .ds-addrow{border:1px dashed var(--rule-2);background:radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/9px 9px} .ds-add-tile{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:40px;border:0;background:transparent;color:var(--ink);font:600 12px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer} .ds-add-tile span{padding:2px 8px;background:var(--bg)} .ds-add-tile small{font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-2)} .ds-add-tile:hover span{background:var(--paper)} .ds-add-tile:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
     },
     {
       "name": "Toast",
@@ -622,23 +738,24 @@
       "refersTo": "toast",
       "description": "Inverted ink status message with the Pop shadow.",
       "html": "<p class=\"ds-toast\">Switched to personal.</p>",
-      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-toast{display:inline-block;margin:0;padding:10px 14px;border-radius:2px;background:var(--ink);color:var(--bg);box-shadow:var(--pop);font:13px/1.5 var(--sans)}"
+      "css": ":host{--bg:#d3e7eb;--paper:#c1dee4;--field:#dbedf0;--panel:#a8d0d8;--ink:#17242a;--ink-2:#44585f;--slab:#17242a;--on-slab:#d3e7eb;--on-slab-2:#8fb0b7;--yellow:#f2ee1c;--on-yellow:#17242a;--pink:#e0529b;--pink-text:#a8195a;--pink-soft:#e0529b1f;--toast-err:#ff9ccb;--rule:color-mix(in srgb,var(--ink) 22%,transparent);--rule-2:color-mix(in srgb,var(--ink) 55%,transparent);--dot:color-mix(in srgb,var(--ink) 26%,transparent);--pop:0 14px 30px -14px #17242a73,0 2px 4px #17242a1f;--sans:Saira,'Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} @media (prefers-color-scheme:dark){:host{--bg:#0d2226;--paper:#14343a;--field:#0f292e;--panel:#1f4a51;--ink:#d6ecef;--ink-2:#93b6bd;--slab:#06171a;--on-slab:#d6ecef;--on-slab-2:#7fa3aa;--pink:#ff5fa8;--pink-text:#ff8cc4;--pink-soft:#ff5fa81f;--toast-err:#a8195a;--pop:0 14px 30px -12px #000000b8,0 2px 4px #00000066}} .ds-toast{display:inline-block;margin:0;padding:10px 14px;border-radius:2px;background:var(--ink);color:var(--bg);box-shadow:var(--pop);font:13px/1.5 var(--sans)} .ds-toast.ds-err{color:var(--toast-err)}"
     }
   ],
   "narrative": {
     "northStar": "The Race Pass",
-    "overview": "**Creative North Star: \"The Race Pass\"**\n\nEvery account is a pass torn from the same ticket stock: a column of equal weight, its usage set as big squared numerals, ending in a stub behind a dashed perforation. Above the passes a reset timeline lays the next five hours out as a beaded scale, showing when each account's room comes back and which account is next up, and why. The window reads like a technical spec sheet, with ink on ice paper, tiny tracked micro-labels, numbered specs, beaded hairline rules and dot-grid fields. One electric yellow marks the one thing that matters most, which account is active, and on a switch that yellow stub slides across to the new pass.\n\nThe visual language comes from an aerospace racing identity the user pinned as reference (ice paper, teal stock, ink, one electric yellow, rare pink, squared sans, micro-labels, beaded rules, boxed numbers, ticket stubs, dot grids). Only that language transfers. None of the reference's names, marks, badges or copy appear, and the words stay plain: Switch, Active, Available, Resting, Next up, Sign-in needed.\n\nDensity is moderate: a single page, a 1120px measure, passes in an auto-fill grid so every account's limits sit side by side and compare at a glance. Light and dark are both first-class: ice ground with teal passes in light, teal ink ground with lighter teal passes in dark. Flat paper everywhere; shadows exist only on things that float above the page.",
+    "overview": "**Creative North Star: \"The Race Pass\"**\n\nThe window is a race-pass wallet. The active account leads in big type over its own hangar photograph, and every account below is a short, wide pass torn from the same ticket stock: a stub behind a dashed perforation, then its usage set as squared numerals in columns that line up pass to pass. Between them a dark reset band lays the next five hours out as a beaded scale, showing when each account's room comes back and which account is next up, and why. The window reads like a technical spec sheet, with ink on ice paper, tiny tracked micro-labels, numbered specs, a beaded scale and dot-grid fields. One electric yellow marks the one thing that matters most, which account is active, and on a switch that yellow stub slides to the new pass while the hero changes name and photograph.\n\nThe visual language comes from an aerospace racing identity the user pinned as reference (ice paper, teal stock, ink, one electric yellow, rare pink, squared sans, micro-labels, beaded rules, boxed numbers, ticket stubs, dot grids). Only that language transfers. None of the reference's names, marks, badges or copy appear, and the words stay plain: Switch, Active, Available, Resting, Next up, Sign-in needed.\n\nDensity is moderate and short: a single page, a 1120px measure, one pass per row so every account's limits line up in the same two columns and compare at a glance, all of it inside a 1000 × 760 window. Light and dark are both first-class: ice ground with teal passes in light, teal ink ground with lighter teal passes in dark. Flat paper everywhere; shadows exist only on things that float above the page.",
     "keyCharacteristics": [
-      "Accounts as passes, side by side at equal weight; nothing ranks one account above another except the yellow stub.",
+      "Accounts as passes, stacked at equal weight; only the hero and the yellow stub single out the active one.",
+      "One photograph per account, toned down behind the hero, never a whole aircraft.",
       "Saira for everything, its width axis doing the work: condensed numerals, squared-off wordmark, normal text.",
-      "11px tracked uppercase micro-labels with numbered specs (01 Session, 02 Week, 03 Browser profile).",
+      "11px tracked uppercase micro-labels with numbered specs (01 Session, 02 Week).",
       "Squared corners: 0 on paper (passes, badges, boxes), 2px on controls.",
       "Yellow for the active account, pink for trouble, ink for everything else."
     ],
     "rules": [
       {
         "name": "The One Yellow Rule",
-        "body": "Yellow means \"this is the active account\" and nothing else: the active stub, the Active badge, the active key box on the reset timeline, the on state of Switch automatically, and selection. Never use it for emphasis, hover or decoration.",
+        "body": "Yellow means \"this is the active account\" and nothing else: the active stub, the Active badge, the active key box on the reset timeline, the on state of the two toggles, and selection. Yellow that appears inside a background photograph (a painted stripe on a wing tip) is scenery, not signal, and sits behind the mask. Never use it for emphasis, hover or decoration.",
         "section": "colors"
       },
       {
@@ -653,25 +770,35 @@
       },
       {
         "name": "The Numbered Spec Rule",
-        "body": "Data on a pass is labelled as numbered specs (01 Session, 02 Week, 03 Browser profile). Micro-labels name data; they never sit above a heading as a decorative kicker.",
+        "body": "Usage is labelled as numbered specs (01 Session, 02 Week), on the hero and on every pass. Micro-labels name data; they never sit above a heading as a decorative kicker.",
         "section": "typography"
       },
       {
         "name": "The Paper Stays Flat Rule",
         "body": "A shadow means \"this floats above the page\". Passes are paper on the table and never get one.",
         "section": "elevation"
+      },
+      {
+        "name": "The Photo Stays Behind Rule",
+        "body": "The photograph is scenery: never under text, never the only carrier of meaning, and toned down until the hero's ink reads first.",
+        "section": "components"
+      },
+      {
+        "name": "The Reason Reads First Rule",
+        "body": "The Next up caption sits in the top row beside the scale's label, not under the scale: the reason is read before the scale, and the band stays one row shorter.",
+        "section": "components"
       }
     ],
     "dos": [
-      "Do give every account the same pass at the same size, side by side; only the yellow stub marks the active one.",
+      "Do give every account the same pass at the same size, one per row with their usage columns aligned; the hero and the yellow stub mark the active one.",
+      "Do keep each background photograph partial (a wing tip, a door, a nozzle), toned down and masked so no text sits on it.",
       "Do keep yellow to the active account, the switch's on state and selection, and pink to limits at 80%+, sign-in problems and destructive actions.",
-      "Do set usage as condensed display numerals (width 84%, tabular) with a numbered micro-label, an 8px bar of 20 segments with the threshold notch, and a countdown reset.",
+      "Do set usage as condensed numerals (width 84%, tabular) with a numbered micro-label, an 8px bar of 20 segments with the threshold notch, and a countdown reset.",
       "Do place accounts on the reset timeline by their key box and digit, the same box as the stub, and give every account off the scale its reason.",
       "Do use Saira for every role and vary it with the width axis and tracking.",
-      "Do keep corners at 0 on paper and 2px on controls, and draw with hairlines, dashed perforations, beaded rules and dot grids.",
+      "Do keep corners at 0 on paper and 2px on controls, and draw with hairlines, dashed perforations, the beaded scale and dot grids.",
       "Do keep the words plain: Switch, Active, Available, Next up, Resting, Sign-in needed.",
-      "Do define every colour for both schemes (ice light, teal ink dark) and turn all motion off under reduced motion.",
-      "Do keep the Next up caption in the timeline's top row, beside the scale's label, so the reason reads before the scale (The Reason Reads First Rule)."
+      "Do define every colour for both schemes (ice light, teal ink dark) and turn all motion off under reduced motion."
     ],
     "donts": [
       "Don't use Anthropic's logo, brand marks or anything implying an official product.",
@@ -681,7 +808,9 @@
       "Don't round cards or passes, or use pill shapes.",
       "Don't put soft generic shadows on passes; Pop is for the menu and toast only.",
       "Don't use yellow for emphasis or pink for decoration.",
-      "Don't put micro-labels above headings as kickers or eyebrows."
+      "Don't put micro-labels above headings as kickers or eyebrows.",
+      "Don't show a whole aircraft, or let a photograph carry meaning, sit under text or rotate on a timer.",
+      "Don't stretch the window tall again: one row per account, the whole page inside 1000 × 760 for three accounts."
     ]
   }
 }
