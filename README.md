@@ -12,7 +12,7 @@ Switch [Claude Code](https://claude.com/claude-code) between several Claude acco
 - **Any number of accounts.** Sign in to each one once; switching swaps Claude Code's stored login instead of logging in again.
 - **See each account's limits.** Every account shows how much of its 5-hour session and weekly limit is used, and when each resets (the same numbers as Claude Code's `/usage`).
 - **Switches before you hit a limit.** With automatic switching on, once the active account passes 90% of its session or weekly limit, your next prompt goes to the next-up account (see below). If a reply still runs into a limit, it switches then and you type `continue` in the same window. Open sessions pick up a switch on their next message.
-- **Picks the next account smartly.** Use it or lose it: among accounts with plenty of room, the one whose 5-hour session resets soonest goes first, because its unused room would vanish anyway. Accounts that haven't started a session wait in reserve, and an account burning its weekly limit faster than the week passes is held back. When nothing qualifies, the one with the most room wins. The window shows the pick and why, on a timeline of when each account's session resets, and `claude-switch list` prints it. It never switches more often than before.
+- **Picks the next account smartly.** Use it or lose it: among accounts with plenty of room, the one whose 5-hour session resets soonest goes first, because its unused room would vanish anyway. Accounts that haven't started a session wait in reserve, and an account burning its weekly limit faster than the week passes is held back. When nothing qualifies, the one with the most room wins. The window shows the pick and why, on a timeline of when each account's session resets, and `claude-switch list` prints it. It never switches more often than before. Prefer the plain rule? Turn **Smart pick** off in the window or run `claude-switch smart off`, and it simply takes the account with the most room left.
 - **Browser profiles for Claude in Chrome.** The extension only connects to Claude Code when it is signed in to the same account. Pair each account with a profile in Chrome, Edge, Brave, Vivaldi or Chromium, and switching opens the right one.
 - **App window, tray icon (Windows) and a CLI**, all sharing the same accounts.
 
@@ -33,7 +33,8 @@ Then open claude-switch and click **Add account** for each of your Claude accoun
 |---|---|---|
 | Switch account | **Switch**, or press `1`–`9` | `claude-switch <name>` / `claude-switch` (the next-up account) |
 | Switch and reopen Claude | ⋯ → **Switch and reopen Claude** | `claude-switch <name> -c` |
-| Automatic switching | **Switch automatically**, above the accounts | `claude-switch auto on` |
+| Automatic switching | **Auto switch** in the top bar | `claude-switch auto on` |
+| Smart pick on or off | **Smart pick** in the top bar | `claude-switch smart on` / `off` |
 | Add an account | **Add account** | `claude-switch add <name> [email]` |
 | Pair a browser profile | the browser menu on each account | |
 | List with limits | the Session / Week meters on each account | `claude-switch list` |
