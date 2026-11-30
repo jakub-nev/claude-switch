@@ -980,7 +980,7 @@ async function doSwitch(name, btn) {
   try {
     const r = await api('/api/switch', { name, openBrowser: true });
     const a = S.accounts.find((x) => x.name === name);
-    msg = r.changed ? `Switched to ${name} (${a.email}).${a.browser ? ' Opening its browser profile.' : ''}` : `${name} is already active.`;
+    msg = r.changed ? `Switched to ${name} (${a.email}).${a.browser ? ' Opening its browser profile.' : ''}${r.remote ? ` Remote Control comes back on ${name} once the current reply is done.` : ''}` : `${name} is already active.`;
   } catch (e) { status(e.message, true); }
   openMenu = null; swapTo = null;
   try { const s = await api('/api/state'); transition(() => { S = s; NEXT = s.next ?? NEXT; render(); }); } catch (e) { status(e.message, true); }
