@@ -683,7 +683,7 @@ A cool two-scheme palette of ice and teal paper with ink, broken by exactly one 
 - **Toast Error** (toast-error / toast-error-dark): error text inside the ink toast, a pink tuned for contrast on the inverted surface.
 
 ### Named Rules
-**The One Yellow Rule.** Yellow means "this is the active account" and nothing else: the active stub, the Active badge, the active key box on the reset timeline, the on state of the two toggles, and selection. Yellow that appears inside a background photograph (a painted stripe on a wing tip) is scenery, not signal, and sits behind the mask. Never use it for emphasis, hover or decoration.
+**The One Yellow Rule.** Yellow means "this is the active account" and nothing else: the active stub, the Active badge, the active key box on the reset timeline, the on state of the toggles (Auto switch, Smart pick, Keep Remote Control), and selection. Yellow that appears inside a background photograph (a painted stripe on a wing tip) is scenery, not signal, and sits behind the mask. Never use it for emphasis, hover or decoration.
 
 **The Pink Is Trouble Rule.** Pink appears only for limits at 80% or more (bar turns pink at 80%, the numeral too at 100%; a resting account's dashed key box on the timeline), sign-in problems, and destructive actions. A screen with nothing wrong shows no pink.
 
@@ -766,7 +766,7 @@ Haze and frosted glass over a cool blue-grey ground, broken by one orange-red an
 - **Body** (orbit-body: 400, 14px, line-height 1.45): default; 13px for the hero's email · plan · browser line and notes, 12.5px for the chart caption and form notes, 12px for row emails and Switch reasons.
 - **Control** (orbit-control: 600, 13px): buttons, toggles, picker, the add row, the Session chip.
 - **Body small** (orbit-body-small: 500, 13px): menu items, the toast, the Claude Code strip.
-- **Label** (orbit-label: 500, 12px, line-height 1.3, slate): field and metric labels (Session, Week, From, To, Reopen Claude in).
+- **Label** (orbit-label: 500, 12px, line-height 1.3, slate): field and metric labels (Session, Week, From, To, Reopen in).
 - **Badge** (orbit-badge: 600, 11.5px).
 - **Meta** (orbit-meta: 400, 11.5px, tabular): reset lines under list meters; the relative time ("in 42 min") is 600 in ink. Orbit drops the clock time.
 - **Tick** (orbit-tick: 500, 11px): the reset chart's hour ticks.
@@ -785,7 +785,7 @@ A single column page with a centred measure: side gutter `max(16px, (100vw − 1
 - **Reset band**, 10px below: the slab timeline, scale in a flexible column and, only when some account is off the scale, the Off the scale slot in an auto column beside it.
 - **Passes**, 12px below, 8px apart: one 84px row per account. Columns: stub 72px | identity 150–196px | 01 Session 1fr | 02 Week 1fr | browser profile 178px | action 116px | menu 34px.
 - **Add row**: a slim 40px dot-grid row after the last pass that opens into the inline form.
-- **Bottom bar**: sticky, Claude Code status and Reopen Claude in.
+- **Bottom bar**: sticky, Claude Code status, Reopen in, and the Keep Remote Control toggle.
 
 The app window opens at 1000 × 760; with three accounts the whole page fits without scrolling.
 
@@ -928,7 +928,7 @@ Ink fill, ice text (toast-error text for errors), 2px corners, 10px 14px padding
 
 ### Top Bar and Bottom Bar
 - **Top bar:** 24px square ink logo (two opposing arrows cut out), extended wordmark, the Unofficial · local micro-label, then the two toggles and the primary Add account (hidden while the first-account form is on screen).
-- **Bottom bar:** sticky, ice ground, strong-rule top border; the Claude Code status is a tracked uppercase label led by a 9px square (filled when sessions are running), then Reopen Claude in, a select and the outline `--continue` button.
+- **Bottom bar:** sticky, ice ground, strong-rule top border; the Claude Code status is a tracked uppercase label led by a 9px square (filled when sessions are running), then Reopen in, a select, the outline `--continue` button and, pushed to the right end, the Keep Remote Control toggle (the same square switch as the top bar's; "Remote" on narrow windows).
 
 ### Motion
 All motion uses ease-out-expo `cubic-bezier(.16,1,.3,1)` except colour and opacity fades (0.15s on buttons and fields, 0.2s on the toggle track and toast), the busy spinner (linear) and the checking pulse (ease-in-out). Under `prefers-reduced-motion: reduce` every animation, transition and view transition is turned off, and the switch skips the view transition entirely.
@@ -1034,7 +1034,7 @@ Row menu: Frost Solid with 24px blur, 1px Glass Edge, 14px corners, 6px padding,
 - **Form (open):** the border turns solid Glass Edge over Frost Solid; a 17px heading and note across the top, Name and Email fields, then Sign in / Cancel pills; it wraps on narrow windows.
 
 #### Claude Code Strip
-A frosted pill across the page foot (7px 7px 7px 18px padding, 13px): "Claude Code" status in 600 led by an 8px dot (a hollow 1.5px slate ring when idle, filled ink while sessions run), then "Reopen Claude in", a pill select and the default `--continue` pill. At 700px and below it takes the 18px card radius.
+A frosted pill across the page foot (7px 7px 7px 18px padding, 13px): "Claude Code" status in 600 led by an 8px dot (a hollow 1.5px slate ring when idle, filled ink while sessions run), then "Reopen in", a pill select, the default `--continue` pill and, pushed to the right end, the Keep Remote Control toggle (the same pill as the top bar's toggles, dark with a lime dot when on; "Remote" at 700px and below). At 700px and below it takes the 18px card radius.
 
 #### Toast
 Centred under the bento column at 981px and wider (`left: calc(50% + 148px)`), across the page below that; its bottom sits above the Claude Code strip (`--toast-b`, measured by script, 20px fallback). Ink pill fill, on-pill text, 16px corners, 11px 18px padding, orbit-body-small, Orbit Pop, max 460px. Enters with opacity 0.2s and an 8px rise over 0.4s. Errors use the Danger pair (orbit-danger fill, on-danger text).

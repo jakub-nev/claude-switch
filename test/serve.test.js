@@ -67,3 +67,11 @@ test('the chosen design is remembered and stamped on the page', async (t) => {
   await fetch(`${base}/api/design`, { method: 'POST', headers, body: '{"design":"<x>"}' });
   assert.equal(await page(), 'pass');
 });
+
+test('Remote Control after a switch is on by default and can be turned off', async (t) => {
+  const s = startServer(); t.after(s.stop);
+  const base = await s.base, headers = { 'x-token': s.token, 'content-type': 'application/json' };
+  assert.equal((await (await fetch(`${base}/api/state`, { headers })).json()).remoteFollow, true);
+  assert.equal((await fetch(`${base}/api/remote`, { method: 'POST', headers, body: '{"on":false}' })).status, 200);
+  assert.equal((await (await fetch(`${base}/api/state`, { headers })).json()).remoteFollow, false);
+});

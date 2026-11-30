@@ -522,8 +522,10 @@ function remoteSessions() {
     .map((e) => ({ pid: e.pid, sessionId: e.sessionId, cwd: e.cwd, bridge: e.bridgeSessionId }));
 }
 // Hands the waiting to a background helper, so a switch (or a hook) returns at once.
+// On unless turned off (claude-switch remote off, or the window's Keep Remote Control toggle).
+const remoteFollow = () => appState().remoteFollow !== false;
 function reviveRemoteControl(sessions) {
-  if (!sessions.length) return 0;
+  if (!sessions.length || !remoteFollow()) return 0;
   spawn(process.execPath, [SELF, 'rc-revive', JSON.stringify(sessions)], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
   return sessions.length;
 }
@@ -570,6 +572,7 @@ async function rcRevive(list) {
   const start = Date.now();
   let todo = list.filter((s) => s && Number.isInteger(s.pid) && SESSION_ID.test(s.sessionId) && typeof s.cwd === 'string' && typeof s.bridge === 'string');
   while (todo.length) {
+    if (!remoteFollow()) return log(`turned off; stopped waiting for ${todo.length} session(s)`);
     const waiting = [];
     for (const s of todo) {
       const tag = `${s.sessionId.slice(0, 8)} in ${s.cwd}`;
@@ -613,7 +616,7 @@ function startUi({ open = true, port = 0 } = {}) {
         accounts: accountsView(), autoSwitch: autoSwitchEnabled(), claudeRunning: claudeRunning(),
         projects: recentProjects(), lastProject: appState().lastProject || null, browsers: detectBrowsers().map(({ exe, ...b }) => b),
         platform: process.platform, next: c ? bestAccount(activeName(), c.data) : null, smartPick: appState().smartPick !== false,
-        backgrounds: listBackgrounds(), design: uiDesign(),
+        backgrounds: listBackgrounds(), design: uiDesign(), remoteFollow: remoteFollow(),
       };
     },
     'POST /api/switch': (b) => { const r = switchTo(b.name); if (b.openBrowser) openAccountBrowser(b.name); return r; },
@@ -624,6 +627,7 @@ function startUi({ open = true, port = 0 } = {}) {
     'POST /api/move': (b) => (moveAccount(b.name, b.delta), {}),
     'POST /api/auto': (b) => (setAutoSwitch(!!b.on), {}),
     'POST /api/smart': (b) => (setAppState({ smartPick: !!b.on }), {}),
+    'POST /api/remote': (b) => (setAppState({ remoteFollow: !!b.on }), {}),
     'POST /api/design': (b) => (setAppState({ design: b.design === 'orbit' ? 'orbit' : 'pass' }), {}),
     'POST /api/clear-limit': (b) => { const a = loadAccount(b.name); a.limitedAt = null; a.limitedUntil = null; saveAccount(b.name, a); return {}; },
     'GET /api/usage': async () => {
@@ -727,6 +731,8 @@ const HELP = `claude-switch: switch Claude Code between your Claude accounts
                                     or simply the account with the most room left (off)
   claude-switch auto on|off         switch automatically near a usage limit (before each prompt)
                                     and when one is hit
+  claude-switch remote on|off       after a switch, bring Remote Control back on the new account
+                                    in sessions that had it on (on, default)
   claude-switch ui                  open the app window
   claude-switch browser <name>      open the browser profile paired with <name>
 `;
@@ -747,6 +753,10 @@ async function main(argv) {
     case 'smart': {
       if (a1 === 'on' || a1 === 'off') setAppState({ smartPick: a1 === 'on' });
       return console.log(`Smart pick: ${appState().smartPick !== false ? 'on' : 'off'}`);
+    }
+    case 'remote': {
+      if (a1 === 'on' || a1 === 'off') setAppState({ remoteFollow: a1 === 'on' });
+      return console.log(`Remote Control after a switch: ${remoteFollow() ? 'on' : 'off'}`);
     }
     case 'auto': {
       if (a1 === 'on' || a1 === 'off') setAutoSwitch(a1 === 'on');

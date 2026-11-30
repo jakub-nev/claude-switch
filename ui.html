@@ -218,7 +218,8 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
 .claude{display:inline-flex;align-items:center;gap:8px;margin-right:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .claude::before{content:"";width:9px;height:9px;border:1.5px solid var(--ink)}
 .claude.on::before{background:var(--ink)}
-.footer select{flex:1 1 240px;max-width:460px}
+.footer select{flex:1 1 120px;max-width:460px}
+.ftg{margin-left:auto}
 
 /* status toast */
 #status{position:fixed;bottom:calc(var(--footer-h,58px) + 12px);right:var(--gutter);z-index:20;max-width:min(440px,calc(100vw - 32px));margin:0;padding:10px 14px;border-radius:2px;background:var(--ink);color:var(--bg);box-shadow:var(--pop);font-size:13px;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .35s var(--ease)}
@@ -560,7 +561,8 @@ main{grid-area:list;align-self:start;min-width:0;padding:12px 12px 10px}
 .claude{display:inline-flex;align-items:center;gap:8px;margin-right:6px;font-weight:600}
 .claude::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink-2)}
 .claude.on::before{border-color:var(--ink);background:var(--ink)}
-.footer select{flex:1 1 220px;max-width:420px;border-radius:99px}
+.footer select{flex:1 1 150px;max-width:420px;border-radius:99px}
+.ftg{margin-left:auto}
 .footer .btn{height:32px}
 
 /* status toast */
@@ -645,6 +647,7 @@ body:has(#hero[hidden]){grid-template-columns:minmax(0,1fr) 252px;grid-template-
 </header>
 <p class="sr-only" id="hint"></p>
 <p class="sr-only" id="smart-hint"></p>
+<p class="sr-only" id="remote-hint"></p>
 
 <section class="hero" id="hero" aria-label="Active account" hidden>
   <div class="orbit" aria-hidden="true">
@@ -669,9 +672,10 @@ body:has(#hero[hidden]){grid-template-columns:minmax(0,1fr) 252px;grid-template-
 
 <section class="footer" aria-label="Claude Code">
   <span class="claude" id="claude">Claude Code</span>
-  <label class="micro" for="project">Reopen Claude in</label>
+  <label class="micro" for="project">Reopen in</label>
   <select id="project"></select>
   <button class="btn" id="continue">Open with <code>--continue</code></button>
+  <label class="switch ftg"><span class="micro" id="remote-label"><span class="lbl-long">Keep Remote Control</span><span class="lbl-short">Remote</span></span><input type="checkbox" id="remote" role="switch" aria-labelledby="remote-label" aria-describedby="remote-hint"><b id="remote-state">On</b></label>
 </section>
 
 <p id="status" role="status" aria-live="polite"></p>
@@ -953,6 +957,13 @@ function render() {
   $('#smart-hint').textContent = S.smartPick !== false
     ? 'Smart pick on: room that would expire soonest is used first, and no account burns its week early.'
     : 'Smart pick off: the account with the most room left goes next.';
+  const rf = S.remoteFollow !== false;
+  $('#remote').checked = rf;
+  $('#remote-state').textContent = rf ? 'On' : 'Off';
+  $('#remote-hint').textContent = rf
+    ? 'After a switch, Claude sessions that had Remote Control on get it back on the new account once their reply is done: typed in for sessions in tmux, otherwise reopened in a new window.'
+    : 'A switch ends Remote Control in open Claude sessions; turn it back on in each one with /remote-control.';
+  $('#remote').closest('label').title = $('#remote-hint').textContent;
   $('#auto').closest('label').title = $('#hint').textContent;
   $('#smart').closest('label').title = $('#smart-hint').textContent;
   if (document.activeElement && document.activeElement.closest('#add-form, [data-rename]')) return; // don't wipe a form being typed in
@@ -1056,6 +1067,11 @@ document.addEventListener('change', async (e) => {
     catch (err) { status(err.message, true); }
     await refresh();
     return refreshUsage();
+  }
+  if (t.id === 'remote') {
+    try { await api('/api/remote', { on: t.checked }); status(t.checked ? 'Remote Control comes back on the new account after a switch.' : 'A switch now leaves Remote Control off.'); }
+    catch (err) { status(err.message, true); }
+    return refresh();
   }
   if (t.name === 'design') {
     transition(() => { applyDesign(t.value); render(); });
