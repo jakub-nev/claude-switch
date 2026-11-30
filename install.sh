@@ -19,17 +19,20 @@ if ! command -v claude >/dev/null; then
   curl -fsSL https://claude.ai/install.sh | bash
 fi
 
+# App launchers don't load the shell setup that puts a node from nvm (or similar) on the PATH,
+# so the launcher keeps the node found now, and falls back to any node on the PATH if that one is gone.
+NODE="$(command -v node)"
 mkdir -p "$APP" "$BIN" "$(dirname "$DESKTOP")"
 cp "$SRC/claude-switch.js" "$SRC/ui.html" "$APP/"
 cp -r "$SRC/assets" "$APP/"
-printf '#!/bin/sh\nexec node "%s/claude-switch.js" "$@"\n' "$APP" > "$BIN/claude-switch"
+printf '#!/bin/sh\nNODE="%s"\n[ -x "$NODE" ] || NODE=node\nexec "$NODE" "%s/claude-switch.js" "$@"\n' "$NODE" "$APP" > "$BIN/claude-switch"
 chmod +x "$BIN/claude-switch"
 cat > "$DESKTOP" <<EOF
 [Desktop Entry]
 Type=Application
 Name=claude-switch
 Comment=Switch Claude Code between your Claude accounts
-Exec=node "$APP/claude-switch.js" ui
+Exec="$BIN/claude-switch" ui
 Terminal=false
 Categories=Development;
 EOF
