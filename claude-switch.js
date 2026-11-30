@@ -273,7 +273,7 @@ function inTime(ms) {
 // Where a due switch should go. Use it or lose it: a running session whose room resets soonest goes first,
 // accounts that haven't started a session wait in reserve, and none of them may be far ahead of its weekly pace.
 // Falls back to the most room left. Pure, so the hooks, the CLI and the window all agree.
-function pickNext(cands, { now, switchAt }) {
+function pickNext(cands, { now, switchAt, smart = true }) {
   // Usage counts as known only when it reports a window. A failed check (endpoint down, rate-limited)
   // is unknown usage, not a reason to skip the account; a signed-out account is skipped.
   const known = (u) => u && !u.error && [u.session, u.week].some((w) => w && typeof w.pct === 'number');
@@ -284,7 +284,8 @@ function pickNext(cands, { now, switchAt }) {
   if (!live.length) return null;
   // A session with a reset still ahead is running, even at 0%: its room comes back at that time either way.
   const running = (c) => { const s = c.usage && c.usage.session; return s && typeof s.pct === 'number' && s.resetsAt > now ? s : null; };
-  const comfy = live.filter((c) => c.usage && c.f <= switchAt - ROOM_MARGIN && c.pace <= PACE_SLACK);
+  // Smart pick off: skip straight to the plain rule, the most room left.
+  const comfy = smart ? live.filter((c) => c.usage && c.f <= switchAt - ROOM_MARGIN && c.pace <= PACE_SLACK) : [];
   const soon = comfy.filter(running).sort((a, b) => running(a).resetsAt - running(b).resetsAt)[0];
   if (soon) {
     const s = running(soon);
@@ -302,7 +303,7 @@ function pickNext(cands, { now, switchAt }) {
 function bestAccount(exclude, usage = {}) {
   const now = Date.now();
   const cands = accountNames().filter((n) => n !== exclude).map((n) => ({ name: n, usage: usage[n], limited: isLimited(loadAccount(n), now) }));
-  return pickNext(cands, { now, switchAt: SWITCH_AT });
+  return pickNext(cands, { now, switchAt: SWITCH_AT, smart: appState().smartPick !== false });
 }
 // The reset time of whichever window is full, so a limited account is skipped exactly as long as needed.
 function fullUntil(u) {
@@ -480,6 +481,10 @@ function continueIn(dir) {
 }
 
 // ---------- UI server ----------
+// The account backgrounds that ship in assets/bg; account i in list order shows number i mod count.
+function listBackgrounds() {
+  try { return fs.readdirSync(path.join(__dirname, 'assets', 'bg')).filter((f) => /^[a-z0-9-]+\.webp$/.test(f)).sort(); } catch { return []; }
+}
 function startUi({ open = true, port = 0 } = {}) {
   const token = crypto.randomBytes(16).toString('hex');
   const html = fs.readFileSync(path.join(__dirname, 'ui.html'), 'utf8');
@@ -492,7 +497,8 @@ function startUi({ open = true, port = 0 } = {}) {
       return {
         accounts: accountsView(), autoSwitch: autoSwitchEnabled(), claudeRunning: claudeRunning(),
         projects: recentProjects(), lastProject: appState().lastProject || null, browsers: detectBrowsers().map(({ exe, ...b }) => b),
-        platform: process.platform, next: c ? bestAccount(activeName(), c.data) : null,
+        platform: process.platform, next: c ? bestAccount(activeName(), c.data) : null, smartPick: appState().smartPick !== false,
+        backgrounds: listBackgrounds(),
       };
     },
     'POST /api/switch': (b) => { const r = switchTo(b.name); if (b.openBrowser) openAccountBrowser(b.name); return r; },
@@ -502,6 +508,7 @@ function startUi({ open = true, port = 0 } = {}) {
     'POST /api/rename': (b) => (renameAccount(b.name, b.to), {}),
     'POST /api/move': (b) => (moveAccount(b.name, b.delta), {}),
     'POST /api/auto': (b) => (setAutoSwitch(!!b.on), {}),
+    'POST /api/smart': (b) => (setAppState({ smartPick: !!b.on }), {}),
     'POST /api/clear-limit': (b) => { const a = loadAccount(b.name); a.limitedAt = null; a.limitedUntil = null; saveAccount(b.name, a); return {}; },
     'GET /api/usage': async () => {
       if (!usageInFlight) usageInFlight = cachedUsage().finally(() => { usageInFlight = null; });
@@ -537,6 +544,15 @@ function startUi({ open = true, port = 0 } = {}) {
       res.writeHead(200, { 'Content-Type': 'font/woff2', 'Cache-Control': 'max-age=86400' });
       return res.end(fs.readFileSync(f));
     }
+    const bg = req.method === 'GET' && url.pathname.match(/^\/assets\/bg\/([a-z0-9-]+\.webp)$/);
+    if (bg) {
+      const f = path.join(__dirname, 'assets', 'bg', bg[1]);
+      if (!fs.existsSync(f)) return send(404, '');
+      res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'max-age=86400' });
+      return res.end(fs.readFileSync(f));
+    }
+    // Anything else under /assets/ is a missing file, not a forbidden API call.
+    if (req.method === 'GET' && url.pathname.startsWith('/assets/')) return send(404, '');
     if (req.headers['x-token'] !== token) return send(403, '{"error":"forbidden"}');
     const fn = routes[`${req.method} ${url.pathname}`];
     if (!fn) return send(404, '{"error":"not found"}');
@@ -560,7 +576,7 @@ function openAppWindow(url) {
   const pref = ['edge', 'chrome', 'brave', 'chromium', 'vivaldi'];
   const bs = detectBrowsers().sort((a, b) => pref.indexOf(a.id) - pref.indexOf(b.id));
   if (bs.length) {
-    spawn(bs[0].exe, [`--app=${url}`, '--window-size=1000,880'], { detached: true, stdio: 'ignore' }).unref();
+    spawn(bs[0].exe, [`--app=${url}`, '--window-size=1000,760'], { detached: true, stdio: 'ignore' }).unref();
   } else if (IS_WIN) {
     spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
   } else {
@@ -591,6 +607,8 @@ const HELP = `claude-switch: switch Claude Code between your Claude accounts
   claude-switch list                show accounts (* active, ~ limited)
   claude-switch remove <name>       forget an account
   claude-switch rename <old> <new>
+  claude-switch smart on|off        smart pick: use session room that would expire soonest (on, default)
+                                    or simply the account with the most room left (off)
   claude-switch auto on|off         switch automatically near a usage limit (before each prompt)
                                     and when one is hit
   claude-switch ui                  open the app window
@@ -609,6 +627,10 @@ async function main(argv) {
     case 'save': { if (!a1) fail('usage: claude-switch save <name>'); const e = saveCurrentAs(a1); return console.log(`Saved ${e} as "${a1}".`); }
     case 'remove': removeAccount(a1); return console.log(`Removed "${a1}".`);
     case 'rename': renameAccount(a1, a2); return console.log(`Renamed "${a1}" to "${a2}".`);
+    case 'smart': {
+      if (a1 === 'on' || a1 === 'off') setAppState({ smartPick: a1 === 'on' });
+      return console.log(`Smart pick: ${appState().smartPick !== false ? 'on' : 'off'}`);
+    }
     case 'auto': {
       if (a1 === 'on' || a1 === 'off') setAutoSwitch(a1 === 'on');
       return console.log(`Automatic switching: ${autoSwitchEnabled() ? "on" : "off"}`);

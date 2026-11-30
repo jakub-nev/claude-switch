@@ -123,3 +123,20 @@ test('single uncomfortable account still returned', () => {
   assert.equal(r.n, 'A');
   assert.equal(r.f, 95);
 });
+
+test('smart off picks most room', () => {
+  const r = pickNext([
+    acc('A', { pct: 45, resetsAt: min(40) }, { pct: 30, resetsAt: days(4) }),
+    acc('B', { pct: 10, resetsAt: min(280) }, { pct: 20, resetsAt: days(4) }),
+  ], { ...opts, smart: false });
+  assert.equal(r.n, 'B');
+  assert.equal(r.why, 'it has the most room left (20% used)');
+});
+
+test('smart off still skips limited and errored', () => {
+  const r = pickNext([
+    acc('A', { pct: 10, resetsAt: min(100) }, null, { limited: true }),
+    { name: 'B', usage: { error: 'Login expired. Sign in to this account again.' }, limited: false },
+  ], { ...opts, smart: false });
+  assert.equal(r, null);
+});
