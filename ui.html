@@ -36,7 +36,7 @@
   }
 }
 *{box-sizing:border-box}
-html{background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-padding-bottom:calc(var(--footer-h,58px) + 12px)}
+html{scrollbar-color:var(--rule-2) transparent;scrollbar-width:thin;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-padding-bottom:calc(var(--footer-h,58px) + 12px)}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column}
 [hidden]{display:none!important}
 ::selection{background:var(--yellow);color:var(--on-yellow)}
@@ -79,9 +79,10 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:56
 .switch input:checked{background:var(--yellow);border-color:var(--on-yellow)}
 .switch input:checked::after{background:var(--on-yellow);transform:translateX(17px)}
 .switch b{font-size:14px;font-weight:500;min-width:2.2em}
+.lbl-short{display:none}
 
 /* hero: the active account, over that account's photo */
-.hero{position:relative;display:grid;grid-template-columns:auto auto 1fr;align-items:end;gap:0 40px;height:150px;margin:0 var(--gutter);padding:14px 22px;border:1px solid var(--rule);background:var(--paper);overflow:hidden}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,340px) auto 1fr;align-items:end;gap:0 40px;height:150px;margin:0 var(--gutter);padding:14px 22px;border:1px solid var(--rule);background:var(--paper);overflow:hidden}
 .hero .bgimg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:var(--photo-opacity);
   -webkit-mask-image:linear-gradient(90deg,transparent 0 38%,rgba(0,0,0,.55) 58%,#000 84%);mask-image:linear-gradient(90deg,transparent 0 38%,rgba(0,0,0,.55) 58%,#000 84%)}
 .hero>*:not(.bgimg){position:relative;z-index:1}
@@ -116,6 +117,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:56
 .tl-mark.active .key{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)}
 .tl-mark.next .key{background:var(--on-slab);color:var(--slab)}
 .tl-mark.resting .key{border-style:dashed;border-color:var(--pink);color:var(--pink)}
+.timeline:not(:has(.tl-later)){grid-template-columns:1fr}
 .tl-later{display:grid;align-content:start;gap:8px;min-width:120px;padding-left:16px;border-left:1px dashed color-mix(in srgb,var(--on-slab) 40%,transparent)}
 .tl-later ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .tl-later .tl-mark{position:static;display:flex;align-items:center;gap:6px;margin-right:8px;transform:none}
@@ -185,6 +187,7 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
 .menu{position:relative}
 .menu-list{position:absolute;right:0;top:calc(100% + 4px);z-index:10;min-width:236px;margin:0;padding:4px;list-style:none;background:var(--field);border:1px solid var(--ink);border-radius:2px;box-shadow:var(--pop);transform-origin:top right;animation:pop .14s var(--ease)}
 @keyframes pop{from{opacity:0;transform:scale(.97) translateY(-2px)}}
+.menu-list.up{top:auto;bottom:calc(100% + 4px);transform-origin:bottom right}
 .menu-list button{display:flex;align-items:center;gap:10px;width:100%;height:32px;padding:0 10px;border:0;background:none;color:var(--ink);font-size:13px;text-align:left;cursor:pointer}
 .menu-list button svg{color:var(--ink-2)}
 .menu-list button:hover,.menu-list button:focus-visible{background:var(--panel);outline:none}
@@ -207,6 +210,7 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
 .field small{font-size:11px;font-weight:400;letter-spacing:0;text-transform:none}
 .field input{width:100%;font-size:13px;font-weight:400;letter-spacing:normal;text-transform:none}
 .form-actions{display:flex;gap:8px}
+.form-err{flex-basis:100%;margin:0;font-size:13px;color:var(--pink-text)}
 
 /* bottom bar: Claude Code */
 .footer{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px var(--gutter);background:var(--bg);border-top:1px solid var(--rule-2);font-size:13px}
@@ -233,11 +237,13 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
   .row .metric,.row .note{border-left:0;padding-top:8px}
   .row .note{grid-column:2 / span 2}
   .row .br,.row .act-c,.row .confirm{grid-column:2 / span 2;padding:8px 14px 0}
-  .hero{grid-template-columns:1fr;align-content:end;height:auto;min-height:150px;gap:10px}
+  .hero{grid-template-columns:1fr;align-content:end;height:auto;min-height:150px;gap:10px;padding-top:104px}
+  .hero .bgimg{height:96px;object-position:right 40%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
   .who{max-width:none}
 }
 @media (max-width:640px){
-  .unofficial,.htg .micro{display:none}
+  .unofficial,.lbl-long{display:none}
+  .lbl-short{display:inline}
   .row .metric{grid-column:2 / span 2}
   .timeline{grid-template-columns:1fr}
   .tl-later{padding:8px 0 0;border-left:0;border-top:1px dashed color-mix(in srgb,var(--on-slab) 40%,transparent)}
@@ -266,8 +272,8 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
   <span class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="currentColor"/><path d="M7 9h10l-3-3M17 15H7l3 3" fill="none" style="stroke:var(--bg)" stroke-width="2" stroke-linecap="square"/></svg>claude-switch</span>
   <span class="micro unofficial" title="Nothing leaves this computer">Unofficial · local</span>
   <span class="sp"></span>
-  <label class="switch htg"><span class="micro" id="auto-label">Auto switch</span><input type="checkbox" id="auto" role="switch" aria-labelledby="auto-label" aria-describedby="hint"><b id="auto-state">Off</b></label>
-  <label class="switch htg"><span class="micro" id="smart-label">Smart pick</span><input type="checkbox" id="smart" role="switch" aria-labelledby="smart-label" aria-describedby="smart-hint"><b id="smart-state">On</b></label>
+  <label class="switch htg"><span class="micro" id="auto-label"><span class="lbl-long">Auto switch</span><span class="lbl-short">Auto</span></span><input type="checkbox" id="auto" role="switch" aria-labelledby="auto-label" aria-describedby="hint"><b id="auto-state">Off</b></label>
+  <label class="switch htg"><span class="micro" id="smart-label"><span class="lbl-long">Smart pick</span><span class="lbl-short">Smart</span></span><input type="checkbox" id="smart" role="switch" aria-labelledby="smart-label" aria-describedby="smart-hint"><b id="smart-state">On</b></label>
   <button class="btn primary" data-act="add-open"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add account</button>
 </header>
 <p class="sr-only" id="hint"></p>
@@ -403,7 +409,7 @@ function rowHtml(a, i) {
     : `${browserSelect(a)}<div class="cell act-c"><button class="btn block${a.active ? '' : ' primary'}" data-act="switch" data-name="${esc(a.name)}" ${a.active ? 'disabled' : ''}${i < 9 ? ` aria-keyshortcuts="${i + 1}"` : ''}>${a.active ? 'Active' : 'Switch' + icon('arrow')}</button></div>`;
   return `<li class="row ${st.cls}${a.active ? ' act' : ''}" data-card="${esc(a.name)}" data-bg="${esc(bgFor(i))}"${a.active ? ' aria-current="true"' : ''}>
     <div class="stub">${a.active ? '<span class="band" aria-hidden="true"></span>' : ''}${key}${a.active ? '<span class="stub-word" aria-hidden="true">Active</span>' : ''}<span class="code" aria-hidden="true" style="background-position:${i * 7}px 0"></span></div>
-    <div class="cell idn">${nameEl}<p class="email" title="${esc(a.email)}">${esc(a.email)}${a.plan ? ' · ' + esc(a.plan) : ''}</p><span class="badge ${st.cls}"${st.title ? ` title="${esc(st.title)}"` : ''}>${esc(st.label)}</span></div>
+    <div class="cell idn">${nameEl}<p class="email" title="${esc(a.email)}">${a.plan ? esc(a.plan) + ' · ' : ''}${esc(a.email)}</p><span class="badge ${st.cls}"${st.title ? ` title="${esc(st.title)}"` : ''}>${esc(st.label)}</span></div>
     ${metricsHtml(a.name)}
     ${tail}
     <div class="cell menu-c"><div class="menu"><button class="btn icon ghost" data-act="menu" data-name="${esc(a.name)}" aria-haspopup="menu" aria-expanded="${openMenu === a.name}" aria-label="More for ${esc(a.name)}">${icon('more')}</button>${menu}</div></div>
@@ -480,7 +486,7 @@ function timelineHtml() {
     : '<p class="tl-caption">No other account has room right now.</p>';
   return `<div class="tl-top"><span class="micro">Session resets · next 5 h</span>${cap}</div>
     <div class="tl-track"><div class="tl-line"></div>${ticks}<ol class="tl-marks">${marks}</ol></div>
-    <div class="tl-later"><span class="micro">Off the scale</span><ol>${slot}</ol></div>`;
+    ${!USAGE || off.length ? `<div class="tl-later"><span class="micro">Off the scale</span><ol>${slot}</ol></div>` : ''}`;
 }
 // Markers that would touch step up a row (three at most), measured in pixels so it holds at any width.
 function layoutMarks() {
@@ -523,10 +529,19 @@ function render() {
   const typed = $('#add-form') ? Object.fromEntries(new FormData($('#add-form'))) : null;
   $('#rows').style.setProperty('--at', `${SWITCH_AT}%`);
   $('#rows').innerHTML = S.accounts.map(rowHtml).join('') + addHtml();
+  placeMenu();
   if (typed && $('#add-form')) for (const [k, v] of Object.entries(typed)) $(`#add-form [name=${k}]`).value = v;
   const sel = $('#project'), cur = sel.value || S.lastProject;
   sel.innerHTML = S.projects.length ? S.projects.map((p) => { const cut = Math.max(p.lastIndexOf('/'), p.lastIndexOf(String.fromCharCode(92))); const leaf = p.slice(cut + 1) || p; return `<option value="${esc(p)}"${p === cur ? ' selected' : ''}>${esc(leaf)} — ${esc(p.slice(0, cut))}</option>`; }).join('') : '<option value="">No recent projects</option>';
   $('#continue').disabled = !S.projects.length;
+}
+
+// An open menu that would run under the bottom bar (or off the window) opens upward instead.
+function placeMenu() {
+  const m = $('.menu-list');
+  if (!m) return;
+  const limit = Math.min(innerHeight, $('.footer').getBoundingClientRect().top);
+  if (m.getBoundingClientRect().bottom > limit) m.classList.add('up');
 }
 
 async function doSwitch(name, btn) {
@@ -581,7 +596,14 @@ document.addEventListener('submit', async (e) => {
     btn.classList.add('busy'); btn.textContent = 'Waiting for sign-in';
     status('Finish the sign-in in the browser page that just opened.');
     try { const r = await api('/api/add', { name: d.name.trim(), email: d.email.trim() || undefined }); adding = false; btn.classList.remove('busy'); status(`Saved ${r.email} as ${d.name.trim()}. It is now active.`); }
-    catch (err) { status(err.message, true); btn.classList.remove('busy'); btn.textContent = 'Sign in'; return; }
+    catch (err) {
+      btn.classList.remove('busy'); btn.textContent = 'Sign in';
+      let note = $('.form-err', f);
+      if (!note) { note = Object.assign(document.createElement('p'), { className: 'form-err' }); note.setAttribute('role', 'alert'); f.append(note); }
+      note.textContent = err.message;
+      status('');
+      return;
+    }
     refresh();
   } else if (f.dataset.rename) {
     const from = f.dataset.rename, to = new FormData(f).get('to').trim();
