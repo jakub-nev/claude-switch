@@ -75,3 +75,11 @@ test('Remote Control after a switch is on by default and can be turned off', asy
   assert.equal((await fetch(`${base}/api/remote`, { method: 'POST', headers, body: '{"on":false}' })).status, 200);
   assert.equal((await (await fetch(`${base}/api/state`, { headers })).json()).remoteFollow, false);
 });
+
+test('the refresh button can ask for usage', async (t) => {
+  const s = startServer(); t.after(s.stop);
+  const base = await s.base, headers = { 'x-token': s.token, 'content-type': 'application/json' };
+  const r = await fetch(`${base}/api/usage`, { method: 'POST', headers, body: '{}' });
+  assert.equal(r.status, 200);
+  assert.deepEqual((await r.json()).usage, {});
+});
