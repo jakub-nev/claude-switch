@@ -794,7 +794,11 @@ async function main(argv) {
     }
     case 'browser': if (!openAccountBrowser(a1)) fail(`No browser profile paired with "${a1}". Pair one in the app window.`); return;
     case 'list': {
-      if (a1 === '--json') return console.log(JSON.stringify({ accounts: accountsView(), autoSwitch: autoSwitchEnabled() }));
+      if (a1 === '--json') {
+        // For the tray: usage from the shared cache only, so it never waits on the network; numbers over 5 minutes old are left out.
+        const c = readJson(USAGE_CACHE, null);
+        return console.log(JSON.stringify({ accounts: accountsView(), autoSwitch: autoSwitchEnabled(), usage: c && Date.now() - c.at < 5 * 60e3 ? c.data : {} }));
+      }
       if (!names.length) return console.log('No accounts saved yet. Run: claude-switch add <name>');
       const usage = argv.includes('--no-usage') ? {} : await allUsage();
       const hm = (t) => new Date(t).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });

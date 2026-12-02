@@ -63,7 +63,12 @@ function Update-Menu {
       })
       [void]$menu.Items.Add($item)
     }
-    $tray.Text = 'claude-switch: ' + (($state.accounts | Where-Object active | Select-Object -First 1).name)
+    $act = $state.accounts | Where-Object active | Select-Object -First 1
+    $tip = 'claude-switch: ' + $act.name
+    $s = $state.usage.($act.name).session
+    if ($s) { $tip += ' ' + [char]0x00B7 + ' ' + $s.pct + '%' }
+    # NotifyIcon.Text throws past 63 characters on .NET Framework.
+    $tray.Text = $tip.Substring(0, [Math]::Min(63, $tip.Length))
   }
   [void]$menu.Items.Add((New-Object Windows.Forms.ToolStripSeparator))
   $auto = New-Object Windows.Forms.ToolStripMenuItem 'Switch automatically'
@@ -80,6 +85,11 @@ function Update-Menu {
 }
 
 $menu.add_Opening({ Update-Menu })
+# Keep the tooltip's account and usage current between menu openings (cache only, no network).
+$timer = New-Object Windows.Forms.Timer
+$timer.Interval = 60000
+$timer.add_Tick({ if (-not $menu.Visible) { Update-Menu } })
+$timer.Start()
 $tray.add_MouseClick({ param($s, $e); if ($e.Button -eq 'Left') { Open-Window } })
 Update-Menu
 [Windows.Forms.Application]::Run()
