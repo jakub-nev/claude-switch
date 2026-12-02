@@ -25,6 +25,7 @@ NODE="$(command -v node)"
 mkdir -p "$APP" "$BIN" "$(dirname "$DESKTOP")"
 cp "$SRC/claude-switch.js" "$SRC/ui.html" "$APP/"
 cp -r "$SRC/assets" "$APP/"
+WMCLASS="$("$NODE" -e 'process.stdout.write(require(process.argv[1]).appWindowClass())' "$APP/claude-switch.js" 2>/dev/null || true)"
 printf '#!/bin/sh\nNODE="%s"\n[ -x "$NODE" ] || NODE=node\nexec "$NODE" "%s/claude-switch.js" "$@"\n' "$NODE" "$APP" > "$BIN/claude-switch"
 chmod +x "$BIN/claude-switch"
 cat > "$DESKTOP" <<EOF
@@ -33,6 +34,8 @@ Type=Application
 Name=claude-switch
 Comment=Switch Claude Code between your Claude accounts
 Exec="$BIN/claude-switch" ui
+Icon=$APP/assets/icon.svg
+${WMCLASS:+StartupWMClass=$WMCLASS}
 Terminal=false
 Categories=Development;
 EOF

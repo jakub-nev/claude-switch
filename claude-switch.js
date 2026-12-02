@@ -418,10 +418,12 @@ const BROWSERS = IS_WIN ? [
   { id: 'vivaldi', name: 'Vivaldi', exe: ['Vivaldi/Application/vivaldi.exe'], data: 'Vivaldi/User Data' },
   { id: 'chromium', name: 'Chromium', exe: ['Chromium/Application/chrome.exe'], data: 'Chromium/User Data' },
 ] : [
-  { id: 'chrome', name: 'Chrome', bin: ['google-chrome', 'google-chrome-stable'], data: '.config/google-chrome' },
+  // app: how the browser starts the name it gives an --app window (see appWindowClass). Brave and Chrome checked on GNOME
+  // Wayland; Edge from the names its own shortcuts use. Unknown for the others, so they get no name.
+  { id: 'chrome', name: 'Chrome', bin: ['google-chrome', 'google-chrome-stable'], data: '.config/google-chrome', app: 'chrome' },
   { id: 'chromium', name: 'Chromium', bin: ['chromium', 'chromium-browser'], data: '.config/chromium' },
-  { id: 'brave', name: 'Brave', bin: ['brave-browser', 'brave'], data: '.config/BraveSoftware/Brave-Browser' },
-  { id: 'edge', name: 'Edge', bin: ['microsoft-edge', 'microsoft-edge-stable'], data: '.config/microsoft-edge' },
+  { id: 'brave', name: 'Brave', bin: ['brave-browser', 'brave'], data: '.config/BraveSoftware/Brave-Browser', app: 'brave' },
+  { id: 'edge', name: 'Edge', bin: ['microsoft-edge', 'microsoft-edge-stable'], data: '.config/microsoft-edge', app: 'msedge' },
   { id: 'vivaldi', name: 'Vivaldi', bin: ['vivaldi', 'vivaldi-stable'], data: '.config/vivaldi' },
 ];
 function findBrowserExe(b) {
@@ -442,7 +444,7 @@ function detectBrowsers() {
     const cache = (readJson(path.join(dataDir, 'Local State'), {}).profile || {}).info_cache || {};
     const profiles = Object.entries(cache).map(([dir, p]) => ({ dir, name: p.name || dir, user: p.user_name || '' }))
       .sort((x, y) => (x.dir === 'Default' ? -1 : y.dir === 'Default' ? 1 : x.dir.localeCompare(y.dir, undefined, { numeric: true })));
-    out.push({ id: b.id, name: b.name, exe, profiles: profiles.length ? profiles : [{ dir: 'Default', name: 'Default', user: '' }] });
+    out.push({ id: b.id, name: b.name, app: b.app, exe, profiles: profiles.length ? profiles : [{ dir: 'Default', name: 'Default', user: '' }] });
   }
   return out;
 }
@@ -711,11 +713,20 @@ function startUi({ open = true, port = 0 } = {}) {
   // Close when the window has been gone for a while (the page pings every few seconds).
   setInterval(() => { if (Date.now() - lastPing > 30000) process.exit(0); }, 5000).unref();
 }
+const APP_BROWSERS = ['edge', 'chrome', 'brave', 'chromium', 'vivaldi'];
+const appBrowser = () => detectBrowsers().sort((a, b) => APP_BROWSERS.indexOf(a.id) - APP_BROWSERS.indexOf(b.id))[0];
+// On Linux the window's app_id / WM_CLASS is "<app>-<host>__<path>-<profile>" (no port). install.sh puts it in the
+// app-menu entry as StartupWMClass, so the taskbar shows the window with claude-switch's icon instead of the browser's.
+// shortcut: read at install time; installing a browser that comes earlier in APP_BROWSERS needs ./install.sh again.
+function appWindowClass() {
+  const b = appBrowser();
+  return b && b.app ? `${b.app}-127.0.0.1__-Default` : '';
+}
 function openAppWindow(url) {
-  const pref = ['edge', 'chrome', 'brave', 'chromium', 'vivaldi'];
-  const bs = detectBrowsers().sort((a, b) => pref.indexOf(a.id) - pref.indexOf(b.id));
-  if (bs.length) {
-    spawn(bs[0].exe, [`--app=${url}`, '--window-size=1000,760'], { detached: true, stdio: 'ignore' }).unref();
+  const b = appBrowser();
+  if (b) {
+    // Always the Default profile, so the window's name above doesn't change with the last-used profile.
+    spawn(b.exe, [`--app=${url}`, '--profile-directory=Default', '--window-size=1000,760'], { detached: true, stdio: 'ignore' }).unref();
   } else if (IS_WIN) {
     spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
   } else {
@@ -827,4 +838,4 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { accountsView, switchTo, nextAvailable, activeName, pickNext, limitEndFromUsage };
+module.exports = { accountsView, switchTo, nextAvailable, activeName, pickNext, limitEndFromUsage, appWindowClass };
