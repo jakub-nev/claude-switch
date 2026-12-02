@@ -625,6 +625,11 @@ function startUi({ open = true, port = 0 } = {}) {
   const html = fs.readFileSync(path.join(__dirname, 'ui.html'), 'utf8');
   let lastPing = Date.now();
   let usageInFlight = null;
+  const usageRoute = async (maxAgeMs) => {
+    if (!usageInFlight) usageInFlight = cachedUsage(maxAgeMs).finally(() => { usageInFlight = null; });
+    const usage = await usageInFlight;
+    return { usage, switchAt: SWITCH_AT, next: bestAccount(activeName(), usage) };
+  };
   const routes = {
     'GET /api/state': () => {
       // The pick follows every switch, rename or removal right away; it reads the shared usage cache, never the network.
@@ -647,11 +652,8 @@ function startUi({ open = true, port = 0 } = {}) {
     'POST /api/remote': (b) => (setAppState({ remoteFollow: !!b.on }), {}),
     'POST /api/design': (b) => (setAppState({ design: b.design === 'orbit' ? 'orbit' : 'pass' }), {}),
     'POST /api/clear-limit': (b) => { const a = loadAccount(b.name); a.limitedAt = null; a.limitedUntil = null; saveAccount(b.name, a); return {}; },
-    'GET /api/usage': async () => {
-      if (!usageInFlight) usageInFlight = cachedUsage().finally(() => { usageInFlight = null; });
-      const usage = await usageInFlight;
-      return { usage, switchAt: SWITCH_AT, next: bestAccount(activeName(), usage) };
-    },
+    'GET /api/usage': () => usageRoute(),
+    'POST /api/usage': () => usageRoute(0), // the refresh button: skip the minute-long cache
     'POST /api/browser': (b) => {
       const a = loadAccount(b.name);
       if (b.create) {

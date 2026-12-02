@@ -47,6 +47,7 @@ Then open claude-switch and click **Add account** for each of your Claude accoun
 | Add an account | **Add account** | `claude-switch add <name> [email]` |
 | Pair a browser profile | the browser menu on each account | |
 | List with limits | the Session / Week meters on each account | `claude-switch list` |
+| Check limits again now | the refresh button in the top bar | `claude-switch list` |
 
 ## How it works
 

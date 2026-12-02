@@ -643,6 +643,7 @@ body:has(#hero[hidden]){grid-template-columns:minmax(0,1fr) 252px;grid-template-
   <label class="switch htg"><span class="micro" id="smart-label"><span class="lbl-long">Smart pick</span><span class="lbl-short">Smart</span></span><input type="checkbox" id="smart" role="switch" aria-labelledby="smart-label" aria-describedby="smart-hint"><b id="smart-state">On</b></label>
   </span>
   <fieldset class="designs"><legend class="sr-only">Design</legend><label><input type="radio" name="design" value="pass">Pass</label><label><input type="radio" name="design" value="orbit">Orbit</label></fieldset>
+  <button class="btn icon ghost" data-act="refresh-usage" aria-label="Refresh limits" title="Refresh limits"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg></button>
   <button class="btn primary" data-act="add-open"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add account</button>
 </header>
 <p class="sr-only" id="hint"></p>
@@ -733,8 +734,8 @@ function rel(t) {
   if (h < 24) return m % 60 ? `in ${h} h ${m % 60} min` : `in ${h} h`;
   return h % 24 ? `in ${Math.floor(h / 24)} d ${h % 24} h` : `in ${Math.floor(h / 24)} d`;
 }
-async function refreshUsage() {
-  try { const r = await api('/api/usage'); USAGE = r.usage; SWITCH_AT = r.switchAt; NEXT = r.next || null; render(); } catch { /* keep the last numbers */ }
+async function refreshUsage(fresh) {
+  try { const r = await api('/api/usage', fresh ? {} : undefined); USAGE = r.usage; SWITCH_AT = r.switchAt; NEXT = r.next || null; render(); } catch { /* keep the last numbers */ }
 }
 // Account i in list order wears background i mod count, so a switch also changes the scene.
 const BAD_BG = new Set();
@@ -1024,6 +1025,7 @@ document.addEventListener('click', async (e) => {
         $('#add-form')?.closest('li').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
         $(prefill ? '#add-form [type=submit]' : '#add-form input')?.focus({ preventScroll: true }); return;
       case 'add-close': adding = false; render(); return;
+      case 'refresh-usage': b.classList.add('busy'); await refreshUsage(true); b.classList.remove('busy'); break;
     }
   } catch (err) { status(err.message, true); }
   openMenu = null; refresh();
