@@ -937,6 +937,9 @@ function layoutMarks() {
 }
 
 function render() {
+  // The title shows in the taskbar, dock previews and Alt+Tab while the window is minimized.
+  const act = S.accounts.find((a) => a.active), au = act && USAGE && USAGE[act.name];
+  document.title = act ? `${act.name}${au && au.session ? ` · ${au.session.pct}%` : ''} · claude-switch` : 'claude-switch';
   const n = S.claudeRunning;
   $('#claude').textContent = n ? `Claude Code: ${n} session${n > 1 ? 's' : ''} running` : 'Claude Code is not running';
   $('#claude').classList.toggle('on', !!n);
