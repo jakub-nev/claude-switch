@@ -517,6 +517,9 @@ const TERMINALS = {
 };
 const onPath = (bin) => spawnSync(IS_WIN ? 'where' : 'which', [bin], { windowsHide: true }).status === 0;
 function terminalCommand(dir, cmd) {
+  // Through the user's interactive shell, for the PATH a terminal they open has: nvm's node is only on it
+  // after ~/.bashrc, and without node every hook in that session fails with exit 127.
+  if (!IS_WIN) cmd = [process.env.SHELL || '/bin/sh', '-ic', `exec ${cmd.join(' ')}`];
   // CLAUDE_SWITCH_TERMINAL: a program started in dir with the command as its arguments (tests, terminals not listed here)
   if (process.env.CLAUDE_SWITCH_TERMINAL) return [process.env.CLAUDE_SWITCH_TERMINAL, cmd];
   if (IS_WIN) return onPath('wt') ? ['wt', ['-d', dir, 'cmd', '/k', cmd.join(' ')]] : ['cmd', ['/c', 'start', '"claude"', '/d', dir, 'cmd', '/k', cmd.join(' ')]];
