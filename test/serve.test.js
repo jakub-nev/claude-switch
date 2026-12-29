@@ -11,7 +11,8 @@ const path = require('node:path');
 function startServer() {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'cs-serve-'));
   const child = spawn(process.execPath, [path.join(__dirname, '..', 'claude-switch.js'), 'serve'], {
-    env: { ...process.env, CLAUDE_SWITCH_HOME: path.join(home, 'accounts'), CLAUDE_CONFIG_DIR: path.join(home, 'config') },
+    // No reachable session bus, so the top-bar icon the server starts on Linux quits instead of showing.
+    env: { ...process.env, CLAUDE_SWITCH_HOME: path.join(home, 'accounts'), CLAUDE_CONFIG_DIR: path.join(home, 'config'), DBUS_SESSION_BUS_ADDRESS: 'unix:path=/nonexistent' },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
   const s = {};
@@ -21,7 +22,7 @@ function startServer() {
     child.on('exit', (code) => reject(new Error(`server exited early (${code})`)));
     setTimeout(() => reject(new Error('server did not start within 10 s')), 10000).unref();
   });
-  return Object.assign(s, { base, stop: () => { child.kill(); fs.rmSync(home, { recursive: true, force: true }); } });
+  return Object.assign(s, { home, base, stop: () => { child.kill(); fs.rmSync(home, { recursive: true, force: true }); } });
 }
 
 test('serves a background', async (t) => {
@@ -82,4 +83,31 @@ test('the refresh button can ask for usage', async (t) => {
   const r = await fetch(`${base}/api/usage`, { method: 'POST', headers, body: '{}' });
   assert.equal(r.status, 200);
   assert.deepEqual((await r.json()).usage, {});
+});
+
+test('the top-bar switch is remembered where the icon can run', async (t) => {
+  const s = startServer(); t.after(s.stop);
+  const base = await s.base, headers = { 'x-token': s.token, 'content-type': 'application/json' };
+  const before = (await (await fetch(`${base}/api/state`, { headers })).json()).topBar;
+  assert.ok(before === true || before === null, String(before)); // null: no top-bar icon on this system
+  assert.equal((await fetch(`${base}/api/topbar`, { method: 'POST', headers, body: '{"on":false}' })).status, 200);
+  assert.equal((await (await fetch(`${base}/api/state`, { headers })).json()).topBar, before === null ? null : false);
+});
+
+test('the window holds /api/alive open (it keeps the server up), and it needs the token', async (t) => {
+  const s = startServer(); t.after(s.stop);
+  const base = await s.base;
+  assert.equal((await fetch(`${base}/api/alive`)).status, 403);
+  const ac = new AbortController(); t.after(() => ac.abort());
+  const r = await fetch(`${base}/api/alive`, { headers: { 'x-token': s.token }, signal: ac.signal });
+  assert.equal(r.status, 200);
+  const ended = await Promise.race([r.text().then(() => true, () => true), new Promise((res) => setTimeout(res, 1000, false))]);
+  assert.equal(ended, false, 'still open after a second');
+});
+
+test('the server stamps ui.json with the code it runs, so opening the app after an update replaces it', async (t) => {
+  const s = startServer(); t.after(s.stop);
+  await s.base;
+  const stamp = ['claude-switch.js', 'ui.html'].map((f) => fs.statSync(path.join(__dirname, '..', f)).mtimeMs).join('-');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(s.home, 'accounts', 'ui.json'), 'utf8')).code, stamp);
 });

@@ -15,7 +15,7 @@ Switch [Claude Code](https://claude.com/claude-code) between several Claude acco
 - **Picks the next account smartly.** Use it or lose it: among accounts with plenty of room, the one whose 5-hour session resets soonest goes first, because its unused room would vanish anyway. Accounts that haven't started a session wait in reserve, and an account burning its weekly limit faster than the week passes is held back. When nothing qualifies, the one with the most room wins. The window shows the pick and why, on a timeline of when each account's session resets, and `claude-switch list` prints it. It never switches more often than before. Prefer the plain rule? Turn **Smart pick** off in the window or run `claude-switch smart off`, and it simply takes the account with the most room left.
 - **Remote Control follows the switch.** Claude Code ends [Remote Control](https://code.claude.com/docs/en/remote-control) when the signed-in account changes, because a remote session belongs to one claude.ai account. After a switch, every session that had it on gets it back on the new account once its current reply is done: claude-switch types `/remote-control` into sessions running in tmux, and reopens other sessions in a new terminal window (`claude --resume <id> --remote-control`, the old window's Claude is closed). You then find the session in the new account's Claude app. What it did is logged in `~/.claude-accounts/remote-control/log.txt`. On by default; turn it off with **Keep Remote Control** in the window's bottom bar or `claude-switch remote off`.
 - **Browser profiles for Claude in Chrome.** The extension only connects to Claude Code when it is signed in to the same account. Pair each account with a profile in Chrome, Edge, Brave, Vivaldi or Chromium, and switching opens the right one.
-- **App window, tray icon (Windows) and a CLI**, all sharing the same accounts.
+- **App window, tray icon (Windows), top-bar icon (Linux) and a CLI**, all sharing the same accounts. The window's title, the Windows tray's tooltip and the Linux top bar show the active account and its session usage, so you can see it with the window minimized. On Linux the top-bar icon comes and goes with the window (turn it off with **Top bar** in the bottom bar); it shows in Ubuntu's top bar, KDE, Cinnamon and XFCE, while other GNOME desktops need the AppIndicator extension.
 - **Two looks for the window.** *Pass* (the default) or *Orbit*, a frosted dashboard where the active account's session usage is an arc around its key and a Switch card offers the next-up account. Pick one with **Pass / Orbit** in the top bar; the window remembers it.
 
 <picture>
@@ -43,6 +43,7 @@ Then open claude-switch and click **Add account** for each of your Claude accoun
 | Automatic switching | **Auto switch** in the top bar | `claude-switch auto on` |
 | Smart pick on or off | **Smart pick** in the top bar | `claude-switch smart on` / `off` |
 | Remote Control back after a switch | **Keep Remote Control** in the bottom bar | `claude-switch remote on` / `off` |
+| Top-bar icon (Linux) | **Top bar** in the bottom bar | |
 | Change the window's look | **Pass / Orbit** in the top bar | |
 | Add an account | **Add account** | `claude-switch add <name> [email]` |
 | Pair a browser profile | the browser menu on each account | |
@@ -51,9 +52,9 @@ Then open claude-switch and click **Add account** for each of your Claude accoun
 
 ## How it works
 
-Claude Code stores its login in `~/.claude/.credentials.json` (or `$CLAUDE_CONFIG_DIR`) and the account details under `oauthAccount` in `~/.claude.json`. claude-switch keeps a copy of both for each account in `~/.claude-accounts/profiles/` and swaps them in. Before every switch it saves the current account's newest tokens, so saved logins don't go stale.
+Claude Code stores its login in `~/.claude/.credentials.json` (or `$CLAUDE_CONFIG_DIR`) and the account details under `oauthAccount` in `~/.claude.json`. claude-switch keeps a copy of both for each account in `~/.claude-accounts/profiles/` and swaps them in. Before every switch it saves the current account's newest tokens, so saved logins don't go stale. If Claude Code was signed in some other way (with `/login`, say), it can't tell whose tokens those are, so it doesn't save them: the window asks you to pick the account Claude Code should use instead.
 
-Automatic switching adds two hooks to `~/.claude/settings.json`: a `UserPromptSubmit` hook that, before each prompt, moves to the next-up account once the active one passes 90% of a limit (set `CLAUDE_SWITCH_AT` to change the threshold; limits are cached for a minute), and a `StopFailure` hook (matcher `rate_limit`) as the fallback when a reply hits a limit anyway. The limited account rests until its real reset time. Turning it off removes both hooks.
+Automatic switching adds three hooks to `~/.claude/settings.json`. A `UserPromptSubmit` hook (before each prompt) and a `Stop` hook (after each reply) move to the next-up account once the active one passes 90% of a limit (set `CLAUDE_SWITCH_AT` to change the threshold; limits are cached for a minute). The `Stop` hook catches a limit reached partway through a long reply, which Claude Code lets finish normally. A `StopFailure` hook (matcher `rate_limit`) is the fallback when a reply is cut off by a limit. The limited account rests until its real reset time. Turning it off removes all three hooks.
 
 Limits come from the read-only endpoint Claude Code's `/usage` screen uses. For an account that isn't active, an expired access token is renewed with that account's own refresh token and saved straight back; the active account is left to Claude Code.
 
