@@ -649,6 +649,7 @@ body:has(#hero[hidden]){grid-template-columns:minmax(0,1fr) 252px;grid-template-
 <p class="sr-only" id="hint"></p>
 <p class="sr-only" id="smart-hint"></p>
 <p class="sr-only" id="remote-hint"></p>
+<p class="sr-only" id="topbar-hint">Shows the active account and its session usage in the top bar while claude-switch is open, minimized too.</p>
 
 <section class="hero" id="hero" aria-label="Active account" hidden>
   <div class="orbit" aria-hidden="true">
@@ -677,6 +678,7 @@ body:has(#hero[hidden]){grid-template-columns:minmax(0,1fr) 252px;grid-template-
   <select id="project"></select>
   <button class="btn" id="continue">Open with <code>--continue</code></button>
   <label class="switch ftg"><span class="micro" id="remote-label"><span class="lbl-long">Keep Remote Control</span><span class="lbl-short">Remote</span></span><input type="checkbox" id="remote" role="switch" aria-labelledby="remote-label" aria-describedby="remote-hint"><b id="remote-state">On</b></label>
+  <label class="switch" hidden title="Shows the active account and its session usage in the top bar while claude-switch is open, minimized too."><span class="micro" id="topbar-label">Top bar</span><input type="checkbox" id="topbar" role="switch" aria-labelledby="topbar-label" aria-describedby="topbar-hint"><b id="topbar-state">On</b></label>
 </section>
 
 <p id="status" role="status" aria-live="polite"></p>
@@ -703,8 +705,10 @@ const HAZE = [0, 38, -34, 76, -68, 150];
 const needsSignIn = (name) => !!(USAGE && USAGE[name] && /sign in/i.test(USAGE[name].error || ''));
 
 async function api(path, body) {
-  const r = await fetch(path, { method: body === undefined ? 'GET' : 'POST', headers: { 'x-token': TOKEN, 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
-  const j = await r.json().catch(() => ({ error: 'The app stopped responding. Reopen claude-switch.' }));
+  const gone = 'The app stopped responding. Reopen claude-switch.';
+  const r = await fetch(path, { method: body === undefined ? 'GET' : 'POST', headers: { 'x-token': TOKEN, 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) })
+    .catch(() => { throw new Error(gone); }); // the server is gone ("Failed to fetch")
+  const j = await r.json().catch(() => ({ error: gone }));
   if (!r.ok) throw new Error(j.error || 'Something went wrong.');
   return j;
 }
@@ -745,7 +749,8 @@ const gauge = (label, w) => `<div class="gauge"><div class="bar" role="meter" ar
 // A pass's two usage columns, or one note spanning both when there are no numbers to show.
 function metricsHtml(name) {
   const u = USAGE && USAGE[name];
-  if (u && u.error) return `<div class="cell note"><p>${esc(u.error)}</p>${needsSignIn(name) ? `<button class="btn" data-act="resign" data-name="${esc(name)}">Sign in again</button>` : ''}</div>`;
+  if (u && u.error) return `<div class="cell note"><p>${esc(u.error)}</p>${needsSignIn(name) ? `<button class="btn" data-act="resign" data-name="${esc(name)}">Sign in again</button>`
+    : u.loginChanged ? `<button class="btn" data-act="switch" data-name="${esc(name)}">Use ${esc(name)} again</button>` : ''}</div>`;
   if (u && !u.session && !u.week) return '<div class="cell note"><p>No usage reported for this account.</p></div>';
   const cell = (no, label, w) => {
     if (!w) return `<div class="cell metric ${u ? 'none' : 'wait'}" aria-hidden="true"><div class="mtop"><span class="micro"><b>${no}</b>${label}</span><span class="num">—</span></div><div class="gauge"><div class="bar"><i style="width:0"></i></div></div><span class="reset micro">${u ? 'No data' : 'Checking'}</span></div>`;
@@ -968,6 +973,9 @@ function render() {
     ? 'After a switch, Claude sessions that had Remote Control on get it back on the new account once their reply is done: typed in for sessions in tmux, otherwise reopened in a new window.'
     : 'A switch ends Remote Control in open Claude sessions; turn it back on in each one with /remote-control.';
   $('#remote').closest('label').title = $('#remote-hint').textContent;
+  $('#topbar').closest('label').hidden = S.topBar == null;
+  $('#topbar').checked = !!S.topBar;
+  $('#topbar-state').textContent = S.topBar ? 'On' : 'Off';
   $('#auto').closest('label').title = $('#hint').textContent;
   $('#smart').closest('label').title = $('#smart-hint').textContent;
   if (document.activeElement && document.activeElement.closest('#add-form, [data-rename]')) return; // don't wipe a form being typed in
@@ -1073,6 +1081,11 @@ document.addEventListener('change', async (e) => {
     await refresh();
     return refreshUsage();
   }
+  if (t.id === 'topbar') {
+    try { await api('/api/topbar', { on: t.checked }); status(t.checked ? 'The top bar shows the active account and its usage.' : 'Top-bar icon off.'); }
+    catch (err) { status(err.message, true); }
+    return refresh();
+  }
   if (t.id === 'remote') {
     try { await api('/api/remote', { on: t.checked }); status(t.checked ? 'Remote Control comes back on the new account after a switch.' : 'A switch now leaves Remote Control off.'); }
     catch (err) { status(err.message, true); }
@@ -1114,8 +1127,11 @@ new ResizeObserver(([e]) => document.documentElement.style.setProperty('--footer
 new ResizeObserver(layoutMarks).observe($('#timeline'));
 refresh();
 refreshUsage();
-setInterval(() => { if (!document.hidden) refresh(); else api('/api/ping', {}).catch(() => {}); }, 4000);
-setInterval(() => { if (!document.hidden) refreshUsage(); }, 60000);
+setInterval(() => { if (!document.hidden) refresh(); }, 4000);
+// Keeps the server up while this window is open, minimized too (see /api/alive).
+(function hold() { fetch('/api/alive', { headers: { 'x-token': TOKEN } }).then((r) => r.text()).catch(() => {}).finally(() => setTimeout(hold, 5000)); })();
+// Also while minimized: the title (and the top-bar icon, through the shared cache) shows the active account's usage.
+setInterval(() => { if (document.hidden) refresh(); refreshUsage(); }, 60000);
 </script>
 </body>
 </html>

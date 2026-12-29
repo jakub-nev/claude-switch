@@ -65,23 +65,35 @@ function activeName() {
   return live ? names.find((n) => uuidOf(loadAccount(n)) === uuidOf(live)) || null : null;
 }
 
-// Save the live tokens back into the active profile: Claude Code rotates refresh
-// tokens, so the copy saved earlier may already be dead.
+// Whether Claude Code's login is the active account's, as far as the local files can tell. A /login to another
+// account changes it behind our back, and ~/.claude.json alone can't say (see above), so when unsure: no.
+const refreshOf = (x) => x && x.credentials && x.credentials.claudeAiOauth && x.credentials.claudeAiOauth.refreshToken;
+function liveIsActive(act, live) {
+  const acc = loadAccount(act), rt = refreshOf(live);
+  if (rt && rt === refreshOf(acc)) return true; // the very login we saved or put there
+  if (rt && accountNames().some((n) => n !== act && refreshOf(loadAccount(n)) === rt)) return false; // another saved account's
+  return !!uuidOf(live) && uuidOf(live) === uuidOf(acc); // renewed by Claude Code since
+}
+
+// Save the live tokens back into the active profile: Claude Code rotates refresh tokens, so the copy saved earlier
+// may already be dead. Only when they are provably that account's: otherwise saving could overwrite the profile
+// with another account's login. Returns whether they were saved.
 function syncActive() {
   const act = activeName();
   const live = liveLogin();
-  if (!act || !live) return act;
-  const acc = loadAccount(act);
+  if (!act || !live || !liveIsActive(act, live)) return false;
+  const acc = loadAccount(act), before = JSON.stringify(acc);
   acc.credentials = live.credentials;
   if (live.oauthAccount && uuidOf(live) === uuidOf(acc)) acc.oauthAccount = live.oauthAccount;
-  saveAccount(act, acc);
-  return act;
+  if (JSON.stringify(acc) !== before) saveAccount(act, acc); // the hooks call this on every prompt and reply
+  return true;
 }
 
 function switchTo(name) {
   if (!accountNames().includes(name)) fail(`No saved account "${name}".`);
-  const from = syncActive();
-  if (from === name) return { name, changed: false };
+  const from = activeName();
+  // "Switching" to the active account puts its saved login back when Claude Code's isn't provably its own.
+  if (syncActive() && from === name) return { name, changed: false };
   const acc = loadAccount(name);
   const rc = remoteSessions(); // Claude Code ends their Remote Control on the account change
   writeJson(CRED_FILE, acc.credentials);
@@ -225,6 +237,11 @@ async function accessTokenFor(name) {
 
 const window_ = (w) => (w && typeof w.utilization === 'number' ? { pct: Math.round(w.utilization), resetsAt: w.resets_at ? Date.parse(w.resets_at) : null } : null);
 async function fetchUsage(name) {
+  const live = name === activeName() && liveLogin();
+  if (live && !liveIsActive(name, live)) {
+    // Its numbers would be whichever account that login is (a /login to another one showed its numbers under this name).
+    return { error: 'Claude Code was signed in outside claude-switch, so it may be on another account. Switch to the account it should use.', loginChanged: true };
+  }
   const token = await accessTokenFor(name);
   if (!token) return { error: name === activeName() ? 'Open Claude Code once to refresh this login.' : 'No login saved.' };
   const r = await fetch(USAGE_URL, { headers: { Authorization: `Bearer ${token}`, 'anthropic-beta': 'oauth-2025-04-20' }, signal: AbortSignal.timeout(10000) });
@@ -331,27 +348,25 @@ function limitEndFromUsage(acc, u, now) {
   return 0;
 }
 
-// ---------- auto-switch (Claude Code StopFailure hook) ----------
+// ---------- auto-switch (Claude Code hooks) ----------
 const HOOK_MARK = 'claude-switch.js" hook';
 function hookCommand() { return `node "${SELF}" hook`; }
-function autoSwitchEnabled() {
-  const s = readJson(SETTINGS_FILE, {});
-  return ((s.hooks && s.hooks.StopFailure) || []).some((g) => (g.hooks || []).some((h) => String(h.command).includes(HOOK_MARK)));
-}
+// StopFailure: a reply cut off by a limit. UserPromptSubmit: before each prompt, once the active account is nearly full.
+// Stop: after each reply. A limit reached mid-reply now ends the reply normally (a short grace, then a summary),
+// so StopFailure doesn't fire, and in a long run of tool calls no prompt comes until you type one.
+const HOOK_EVENTS = { StopFailure: { matcher: 'rate_limit', timeout: 30 }, UserPromptSubmit: { timeout: 20 }, Stop: { timeout: 20 } };
+const hasHook = (s, ev) => ((s.hooks && s.hooks[ev]) || []).some((g) => (g.hooks || []).some((h) => String(h.command).includes(HOOK_MARK)));
+const autoSwitchEnabled = () => hasHook(readJson(SETTINGS_FILE, {}), 'StopFailure');
 function setAutoSwitch(on) {
   const s = readJson(SETTINGS_FILE, {});
   s.hooks = s.hooks || {};
-  const groups = (s.hooks.StopFailure || [])
-    .map((g) => ({ ...g, hooks: (g.hooks || []).filter((h) => !String(h.command).includes(HOOK_MARK)) }))
-    .filter((g) => g.hooks.length);
-  if (on) groups.push({ matcher: 'rate_limit', hooks: [{ type: 'command', command: hookCommand(), timeout: 30 }] });
-  if (groups.length) s.hooks.StopFailure = groups; else delete s.hooks.StopFailure;
-  // Before each prompt: move to another account once the active one is nearly full.
-  const pre = (s.hooks.UserPromptSubmit || [])
-    .map((g) => ({ ...g, hooks: (g.hooks || []).filter((h) => !String(h.command).includes(HOOK_MARK)) }))
-    .filter((g) => g.hooks.length);
-  if (on) pre.push({ hooks: [{ type: 'command', command: hookCommand(), timeout: 20 }] });
-  if (pre.length) s.hooks.UserPromptSubmit = pre; else delete s.hooks.UserPromptSubmit;
+  for (const [ev, { matcher, timeout }] of Object.entries(HOOK_EVENTS)) {
+    const groups = (s.hooks[ev] || [])
+      .map((g) => ({ ...g, hooks: (g.hooks || []).filter((h) => !String(h.command).includes(HOOK_MARK)) }))
+      .filter((g) => g.hooks.length);
+    if (on) groups.push({ ...(matcher && { matcher }), hooks: [{ type: 'command', command: hookCommand(), timeout }] });
+    if (groups.length) s.hooks[ev] = groups; else delete s.hooks[ev];
+  }
   if (!Object.keys(s.hooks).length) delete s.hooks;
   writeJson(SETTINGS_FILE, s);
 }
@@ -359,9 +374,12 @@ function setAutoSwitch(on) {
 async function runHook() {
   let input = {};
   try { input = JSON.parse(await readStdin()); } catch {}
+  // Save a login Claude Code renewed within minutes, not only at the next switch. Then the guard knows it by its
+  // tokens, even if ~/.claude.json goes stale later.
+  try { syncActive(); } catch {}
   const act = activeName();
   if (!act) return;
-  if (input.hook_event_name === 'UserPromptSubmit') return preSwitch(act);
+  if (input.hook_event_name === 'UserPromptSubmit' || input.hook_event_name === 'Stop') return preSwitch(act, input.hook_event_name);
   if (input.error && input.error !== 'rate_limit') return;
   // Several sessions can hit the same limit at once; only the first one switches.
   if (Date.now() - (appState().autoSwitchedAt || 0) < 60 * 1000) {
@@ -381,8 +399,8 @@ async function runHook() {
   setAppState({ autoSwitchedAt: Date.now() });
   say(`claude-switch: "${act}" hit its limit. Switched to "${next}" (${loadAccount(next).oauthAccount.emailAddress}): ${pick.why}. Type "continue" to resume.${remoteNote(r)}`);
 }
-// Runs before every prompt while auto-switch is on. Silent unless it switches.
-async function preSwitch(act) {
+// Runs before every prompt and after every reply while auto-switch is on. Silent unless it switches.
+async function preSwitch(act, event) {
   if (Date.now() - (appState().autoSwitchedAt || 0) < 60 * 1000) return;
   let usage;
   try { usage = await cachedUsage(); } catch { return; }
@@ -393,7 +411,7 @@ async function preSwitch(act) {
   const r = switchTo(best.n);
   setAppState({ autoSwitchedAt: Date.now() });
   if (fullUntil(mine)) { const a = loadAccount(act); a.limitedAt = Date.now(); a.limitedUntil = fullUntil(mine); saveAccount(act, a); }
-  say(`claude-switch: "${act}" is at ${fullness(mine)}% of its limit. This prompt goes to "${best.n}": ${best.why}.${remoteNote(r)}`);
+  say(`claude-switch: "${act}" is at ${fullness(mine)}% of its limit. ${event === 'Stop' ? 'Your next prompt' : 'This prompt'} goes to "${best.n}": ${best.why}.${remoteNote(r)}`);
 }
 function say(msg) {
   process.stdout.write(JSON.stringify({ systemMessage: msg }) + '\n');
@@ -406,7 +424,7 @@ function readStdin() {
     process.stdin.setEncoding('utf8');
     process.stdin.on('data', (c) => (d += c));
     process.stdin.on('end', () => res(d));
-    setTimeout(() => res(d), 3000);
+    setTimeout(() => res(d), 3000).unref(); // a fallback only: must not keep the hook (and the prompt) waiting
   });
 }
 
@@ -499,6 +517,9 @@ const TERMINALS = {
 };
 const onPath = (bin) => spawnSync(IS_WIN ? 'where' : 'which', [bin], { windowsHide: true }).status === 0;
 function terminalCommand(dir, cmd) {
+  // Through the user's interactive shell, for the PATH a terminal they open has: nvm's node is only on it
+  // after ~/.bashrc, and without node every hook in that session fails with exit 127.
+  if (!IS_WIN) cmd = [process.env.SHELL || '/bin/sh', '-ic', `exec ${cmd.join(' ')}`];
   // CLAUDE_SWITCH_TERMINAL: a program started in dir with the command as its arguments (tests, terminals not listed here)
   if (process.env.CLAUDE_SWITCH_TERMINAL) return [process.env.CLAUDE_SWITCH_TERMINAL, cmd];
   if (IS_WIN) return onPath('wt') ? ['wt', ['-d', dir, 'cmd', '/k', cmd.join(' ')]] : ['cmd', ['/c', 'start', '"claude"', '/d', dir, 'cmd', '/k', cmd.join(' ')]];
@@ -624,9 +645,25 @@ function listBackgrounds() {
 const uiDesign = () => (appState().design === 'orbit' ? 'orbit' : 'pass');
 function startUi({ open = true, port = 0 } = {}) {
   const token = crypto.randomBytes(16).toString('hex');
+  const code = codeStamp();
   const html = fs.readFileSync(path.join(__dirname, 'ui.html'), 'utf8');
   let lastPing = Date.now();
+  let held = 0; // open /api/alive requests, one per open window
   let usageInFlight = null;
+  // Linux: the top-bar icon (tray.py) lives as long as this window server. It exits when its stdin closes, so it
+  // goes with the server even if the server is killed.
+  const topBarOk = process.platform === 'linux' && spawnSync('python3', ['-c', 'from gi.repository import Gio']).status === 0;
+  let tray = null;
+  const syncTray = () => {
+    const want = topBarOk && appState().topBar !== false;
+    if (want && !tray) {
+      const t = spawn('python3', [path.join(__dirname, 'tray.py'), process.execPath, __filename], { stdio: ['pipe', 'ignore', 'ignore'] });
+      t.stdin.on('error', () => {});
+      t.on('error', () => { if (tray === t) tray = null; }).on('exit', () => { if (tray === t) tray = null; });
+      tray = t;
+    } else if (!want && tray) { tray.kill(); tray = null; }
+  };
+  syncTray();
   const usageRoute = async (maxAgeMs) => {
     if (!usageInFlight) usageInFlight = cachedUsage(maxAgeMs).finally(() => { usageInFlight = null; });
     const usage = await usageInFlight;
@@ -641,6 +678,7 @@ function startUi({ open = true, port = 0 } = {}) {
         projects: recentProjects(), lastProject: appState().lastProject || null, browsers: detectBrowsers().map(({ exe, ...b }) => b),
         platform: process.platform, next: c ? bestAccount(activeName(), c.data) : null, smartPick: appState().smartPick !== false,
         backgrounds: listBackgrounds(), design: uiDesign(), remoteFollow: remoteFollow(),
+        topBar: topBarOk ? appState().topBar !== false : null, // null: no top-bar icon on this system
       };
     },
     'POST /api/switch': (b) => { const r = switchTo(b.name); if (b.openBrowser) openAccountBrowser(b.name); return r; },
@@ -652,6 +690,7 @@ function startUi({ open = true, port = 0 } = {}) {
     'POST /api/auto': (b) => (setAutoSwitch(!!b.on), {}),
     'POST /api/smart': (b) => (setAppState({ smartPick: !!b.on }), {}),
     'POST /api/remote': (b) => (setAppState({ remoteFollow: !!b.on }), {}),
+    'POST /api/topbar': (b) => (setAppState({ topBar: !!b.on }), syncTray(), {}),
     'POST /api/design': (b) => (setAppState({ design: b.design === 'orbit' ? 'orbit' : 'pass' }), {}),
     'POST /api/clear-limit': (b) => { const a = loadAccount(b.name); a.limitedAt = null; a.limitedUntil = null; saveAccount(b.name, a); return {}; },
     'GET /api/usage': () => usageRoute(),
@@ -695,6 +734,14 @@ function startUi({ open = true, port = 0 } = {}) {
     // Anything else under /assets/ is a missing file, not a forbidden API call.
     if (req.method === 'GET' && url.pathname.startsWith('/assets/')) return send(404, '');
     if (req.headers['x-token'] !== token) return send(403, '{"error":"forbidden"}');
+    // The page holds this open for as long as the window is. Pings alone let the server quit under a minimized
+    // window: the browser slows its timers to once a minute.
+    if (req.method === 'GET' && url.pathname === '/api/alive') {
+      held++;
+      res.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' });
+      res.flushHeaders();
+      return res.on('close', () => { held--; lastPing = Date.now(); });
+    }
     const fn = routes[`${req.method} ${url.pathname}`];
     if (!fn) return send(404, '{"error":"not found"}');
     lastPing = Date.now();
@@ -706,12 +753,12 @@ function startUi({ open = true, port = 0 } = {}) {
   });
   server.listen(port, '127.0.0.1', () => {
     const url = `http://127.0.0.1:${server.address().port}/?t=${token}`;
-    writeJson(path.join(STORE, 'ui.json'), { url, pid: process.pid });
+    writeJson(path.join(STORE, 'ui.json'), { url, pid: process.pid, code });
     console.log(`claude-switch window: ${url}`);
     if (open) openAppWindow(url);
   });
-  // Close when the window has been gone for a while (the page pings every few seconds).
-  setInterval(() => { if (Date.now() - lastPing > 30000) process.exit(0); }, 5000).unref();
+  // Close when the window has been gone for a while.
+  setInterval(() => { if (!held && Date.now() - lastPing > 30000) process.exit(0); }, 5000).unref();
 }
 const APP_BROWSERS = ['edge', 'chrome', 'brave', 'chromium', 'vivaldi'];
 const appBrowser = () => detectBrowsers().sort((a, b) => APP_BROWSERS.indexOf(a.id) - APP_BROWSERS.indexOf(b.id))[0];
@@ -733,7 +780,10 @@ function openAppWindow(url) {
     spawn('xdg-open', [url], { detached: true, stdio: 'ignore' }).unref();
   }
 }
-// Reuse a window server that is already running.
+// The installed code's version: a window server reads ui.html once and keeps its code, so it stamps ui.json with this.
+const codeStamp = () => ['claude-switch.js', 'ui.html'].map((f) => fs.statSync(path.join(__dirname, f)).mtimeMs).join('-');
+// Reuse a window server that is already running, unless it runs code from before an update: then replace it (its
+// windows say to reopen). Its top-bar icon goes with it.
 async function ui() {
   const info = readJson(path.join(STORE, 'ui.json'), null);
   if (info) {
@@ -742,7 +792,8 @@ async function ui() {
       const r = http.request(new URL('/api/ping', info.url), { method: 'POST', headers: { 'x-token': t }, timeout: 800 }, (x) => res(x.statusCode === 200));
       r.on('error', () => res(false)); r.on('timeout', () => { r.destroy(); res(false); }); r.end();
     });
-    if (alive) return openAppWindow(info.url);
+    if (alive && info.code === codeStamp()) return openAppWindow(info.url);
+    if (alive) try { process.kill(info.pid); } catch {}
   }
   startUi();
 }
@@ -770,6 +821,8 @@ async function main(argv) {
   const cont = argv.includes('-c');
   const [cmd, a1, a2] = argv.filter((x) => x !== '-c');
   const names = accountNames();
+  // Auto-switch turned on before the Stop hook existed gets it on the next run (a hook, the tray, the window).
+  if (autoSwitchEnabled() && !hasHook(readJson(SETTINGS_FILE, {}), 'Stop')) setAutoSwitch(true);
   switch (cmd) {
     case 'help': case '-h': case '--help': return console.log(HELP);
     case 'hook': return runHook();

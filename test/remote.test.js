@@ -36,11 +36,15 @@ function setup(t, env = {}) {
 
 test('reopens the conversation with Remote Control once it has ended and the reply is done', { skip: process.platform === 'win32' }, async (t) => {
   const s = setup(t);
-  const record = path.join(s.root, 'terminal.json');
-  fs.writeFileSync(path.join(s.root, 'term.js'), `require('fs').writeFileSync(${JSON.stringify(record)}, JSON.stringify({ cwd: process.cwd(), argv: process.argv.slice(2) }));`);
-  fs.writeFileSync(path.join(s.root, 'term'), `#!/bin/sh\nexec "${process.execPath}" "${path.join(s.root, 'term.js')}" "$@"\n`, { mode: 0o755 });
+  const record = path.join(s.root, 'terminal.json'), bin = path.join(s.root, 'bin');
+  // claude is only on the PATH that ~/.bashrc sets up, as node is with nvm: the hooks need that PATH too.
+  fs.mkdirSync(bin);
+  fs.writeFileSync(path.join(s.root, '.bashrc'), `PATH="${bin}:$PATH"\n`);
+  fs.writeFileSync(path.join(s.root, 'claude.js'), `require('fs').writeFileSync(${JSON.stringify(record)}, JSON.stringify({ cwd: process.cwd(), argv: process.argv.slice(2) }));`);
+  fs.writeFileSync(path.join(bin, 'claude'), `#!/bin/sh\nexec "${process.execPath}" "${path.join(s.root, 'claude.js')}" "$@"\n`, { mode: 0o755 });
+  fs.writeFileSync(path.join(s.root, 'term'), '#!/bin/sh\nexec "$@"\n', { mode: 0o755 });
   s.write({ bridgeSessionId: 'bridge-1', status: 'busy' });
-  s.start({ CLAUDE_SWITCH_TERMINAL: path.join(s.root, 'term') });
+  s.start({ CLAUDE_SWITCH_TERMINAL: path.join(s.root, 'term'), HOME: s.root, SHELL: '/bin/bash', PATH: '/usr/bin:/bin' });
   await sleep(1500);
   assert.ok(alive(s.claude.pid) && !fs.existsSync(record), 'leaves the session alone while Remote Control is still on');
   s.write({ status: 'busy' });
@@ -50,7 +54,7 @@ test('reopens the conversation with Remote Control once it has ended and the rep
   assert.ok(await until(() => fs.existsSync(record)), 'reopens once the session is free');
   assert.ok(!alive(s.claude.pid), 'the old Claude is closed');
   const r = JSON.parse(fs.readFileSync(record, 'utf8'));
-  assert.deepEqual(r.argv, ['claude', '--resume', SID, '--remote-control']);
+  assert.deepEqual(r.argv, ['--resume', SID, '--remote-control']);
   assert.equal(fs.realpathSync(r.cwd), fs.realpathSync(s.project));
 });
 

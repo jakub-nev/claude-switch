@@ -23,7 +23,7 @@ fi
 # so the launcher keeps the node found now, and falls back to any node on the PATH if that one is gone.
 NODE="$(command -v node)"
 mkdir -p "$APP" "$BIN" "$(dirname "$DESKTOP")"
-cp "$SRC/claude-switch.js" "$SRC/ui.html" "$APP/"
+cp "$SRC/claude-switch.js" "$SRC/ui.html" "$SRC/tray.py" "$APP/"
 cp -r "$SRC/assets" "$APP/"
 WMCLASS="$("$NODE" -e 'process.stdout.write(require(process.argv[1]).appWindowClass())' "$APP/claude-switch.js" 2>/dev/null || true)"
 printf '#!/bin/sh\nNODE="%s"\n[ -x "$NODE" ] || NODE=node\nexec "$NODE" "%s/claude-switch.js" "$@"\n' "$NODE" "$APP" > "$BIN/claude-switch"
