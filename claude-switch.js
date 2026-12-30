@@ -659,7 +659,7 @@ function readTranscript(file) {
     return {
       name: String(last('customTitle') || last('aiTitle') || last('lastPrompt') || 'Untitled').slice(0, 200),
       dir: (entries.find((e) => e.cwd) || {}).cwd,
-      sdk: entries.some((e) => /^sdk/.test(e.entrypoint || '')), // claude -p, which Claude Code's own picker leaves out too
+      sdk: /^sdk/.test((entries.find((e) => e.entrypoint) || {}).entrypoint), // started with claude -p; Claude Code's own picker leaves it out too
       next: moved && moved.continuedInSessionId, // it went on in the background as a copy, and nothing was said here since
     };
   } finally { fs.closeSync(fd); }
@@ -682,7 +682,7 @@ function sizeOf(p) {
 }
 const transcripts = new Map(); // file → what it said, kept until it changes
 // Saved chats, newest first, each with everything that belongs to it. An old copy of a chat that went on in the
-// background belongs to that chat. ids and paths are in the order to delete them: the chat's own transcript last.
+// background belongs to that chat. paths are in the order to delete them: a chat's own transcript last.
 function savedSessions() {
   const chats = new Map();
   for (const [id, all] of sessionPaths()) {
@@ -694,11 +694,35 @@ function savedSessions() {
       chats.set(id, { id, ...transcripts.get(file), paths: all.sort((a, b) => isTranscript(a) - isTranscript(b)) });
     } catch {}
   }
-  const withCopies = (c) => [...[...chats.values()].filter((o) => o.next === c.id).flatMap(withCopies), c];
+  const copiesOf = (c) => [...chats.values()].filter((o) => o.next === c.id).flatMap((o) => [...copiesOf(o), o]);
   return [...chats.values()].filter((c) => c.dir && !c.sdk && !chats.has(c.next)).sort((a, b) => b.at - a.at).map((c) => {
-    const parts = withCopies(c);
-    return { id: c.id, name: c.name, dir: c.dir, at: c.at, ids: parts.map((x) => x.id), paths: parts.flatMap((x) => x.paths) };
+    const copies = copiesOf(c);
+    return { id: c.id, name: c.name, dir: c.dir, at: c.at, paths: c.paths, copyIds: copies.map((x) => x.id), copyPaths: copies.flatMap((x) => x.paths) };
   });
+}
+// The parts of a chat that can go while the conversation stays usable. The rest (chat) is the conversation itself with
+// its name, task list and settings, and takes all of these along except the older copy.
+function sessionParts(s) {
+  const parts = { agents: [], outputs: [], backups: [], temp: [], copy: s.copyPaths };
+  for (const p of s.paths) {
+    const kind = p.startsWith(CONFIG_DIR + path.sep) ? path.relative(CONFIG_DIR, p).split(path.sep)[0] : 'temp';
+    if (kind === 'temp') parts.temp.push(p);
+    else if (kind === 'file-history') parts.backups.push(p);
+    else if (kind === 'uploads' || kind === 'image-cache') parts.outputs.push(p);
+    else if (kind === 'projects' && path.basename(p) === s.id) {
+      for (const [dir, part] of [['subagents', 'agents'], ['tool-results', 'outputs']]) if (fs.existsSync(path.join(p, dir))) parts[part].push(path.join(p, dir));
+    }
+  }
+  return parts;
+}
+const sizeOfAll = (paths) => paths.reduce((sum, p) => sum + sizeOf(p), 0);
+function sessionPartSizes(id) {
+  const s = savedSession(id), sizes = Object.entries(sessionParts(s)).map(([key, paths]) => ({ key, size: sizeOfAll(paths) }));
+  const own = sizes.reduce((sum, x) => sum + (x.key === 'copy' ? 0 : x.size), 0);
+  const isPrompt = promptOf([id, ...s.copyIds]);
+  let prompts = 0;
+  try { prompts = fs.readFileSync(HISTORY_FILE, 'latin1').split('\n').filter(isPrompt).reduce((sum, l) => sum + l.length + 1, 0); } catch {} // no history yet
+  return [{ key: 'chat', size: sizeOfAll(s.paths) - own }, ...sizes, { key: 'prompts', size: prompts }].filter((x) => x.size);
 }
 // Every running chat, then the saved ones, newest first. open: what the button does, null when the chat has to stay where it is.
 async function sessionsView() {
@@ -710,9 +734,9 @@ async function sessionsView() {
       const state = e.status === 'waiting' || e.state === 'blocked' ? 'waiting' : e.status === 'busy' || e.state === 'working' ? 'busy' : 'idle';
       return { id: e.sessionId, name: e.name || 'Untitled', dir: e.cwd, state, open: e.id ? 'attach' : state === 'idle' ? 'move' : null };
     }),
-    ...savedSessions().filter((s) => !liveIds.has(s.id)).map(({ id, name, dir, at, paths }) => {
+    ...savedSessions().filter((s) => !liveIds.has(s.id)).map(({ id, name, dir, at, paths, copyPaths }) => {
       const job = jobs.get(id);
-      return { id, name: (job && job.name) || name, dir, at, size: paths.reduce((sum, p) => sum + sizeOf(p), 0), state: null, open: job ? 'attach' : 'resume' };
+      return { id, name: (job && job.name) || name, dir, at, size: sizeOfAll([...paths, ...copyPaths]), state: null, open: job ? 'attach' : 'resume' };
     }),
   ];
 }
@@ -737,30 +761,38 @@ async function openSession(id) {
   } catch (err) { justOpened.delete(id); throw err; }
 }
 // The chats' prompts, out of the history behind the up arrow. latin1 keeps every other line byte for byte.
+const HISTORY_FILE = path.join(CONFIG_DIR, 'history.jsonl');
+const promptOf = (ids) => (line) => { try { return ids.includes(JSON.parse(line).sessionId); } catch { return false; } };
 function forgetPrompts(ids) {
+  const isPrompt = promptOf(ids);
   let file;
-  try { file = fs.realpathSync(path.join(CONFIG_DIR, 'history.jsonl')); } catch { return; } // no history yet
+  try { file = fs.realpathSync(HISTORY_FILE); } catch { return; } // no history yet
   for (;;) {
     const { size, mode } = fs.statSync(file), before = fs.readFileSync(file, 'latin1'), tmp = `${file}.${process.pid}.tmp`;
-    const after = before.split('\n').filter((l) => { try { return !ids.includes(JSON.parse(l).sessionId); } catch { return true; } }).join('\n');
+    const after = before.split('\n').filter((l) => !isPrompt(l)).join('\n');
     if (after === before) return;
     fs.writeFileSync(tmp, after, { encoding: 'latin1', mode });
     if (fs.statSync(file).size === size) return fs.renameSync(tmp, file); // else a running Claude just added a prompt: again
   }
 }
 // For good: there is no trash to take it back from. The project's own files and its memory stay.
-async function deleteSession(id) {
+// chosen: 'chat', 'prompts' and the keys of sessionParts.
+async function deleteSession(id, chosen) {
   if (!SESSION_ID.test(id || '')) fail('Unknown chat.');
-  const agents = await agentSessions(), { ids, paths } = savedSession(id);
+  const agents = await agentSessions(), s = savedSession(id), parts = sessionParts(s), ids = [id, ...s.copyIds];
+  const has = (key) => Array.isArray(chosen) && chosen.includes(key);
+  if (!['chat', 'prompts', ...Object.keys(parts)].some(has)) fail('Choose what to delete.');
   const open = [...agents.filter(isLive), ...runningEntries()].map((e) => e.sessionId);
   if (ids.some((x) => open.includes(x) || isJustOpened(x))) fail('This chat is still open. Close it first, then delete it.');
   // Claude Code drops a background chat from its own list, and refuses when its worktree holds unpushed work.
-  for (const job of agents.filter((e) => e.id && ids.includes(e.sessionId))) {
+  const gone = [...(has('copy') ? s.copyIds : []), ...(has('chat') ? [id] : [])];
+  for (const job of agents.filter((e) => e.id && gone.includes(e.sessionId))) {
     await new Promise((resolve, reject) => execFile('claude', ['rm', jobId(job)], { timeout: 30000, shell: IS_WIN, windowsHide: true },
       (err, out, errOut) => (err ? reject(new UserError(`Nothing was deleted. Claude Code kept this chat: ${(errOut || out || err.message).trim()}`)) : resolve())));
   }
-  forgetPrompts(ids);
-  for (const p of paths) await fs.promises.rm(p, { recursive: true, force: true });
+  if (has('prompts')) forgetPrompts(ids);
+  const own = has('chat') ? s.paths : Object.keys(parts).filter((key) => key !== 'copy' && has(key)).flatMap((key) => parts[key]);
+  for (const p of [...(has('copy') ? s.copyPaths : []), ...own]) await fs.promises.rm(p, { recursive: true, force: true });
 }
 
 // ---------- UI server ----------
@@ -812,7 +844,8 @@ function startUi({ open = true, port = 0 } = {}) {
     'POST /api/continue': (b) => { if (b.name) switchTo(b.name); continueIn(b.dir); return {}; },
     'GET /api/sessions': async () => ({ sessions: await sessionsView() }),
     'POST /api/open-session': async (b) => { await openSession(b.id); return {}; },
-    'POST /api/delete-session': async (b) => { await deleteSession(b.id); return {}; },
+    'POST /api/session-parts': (b) => ({ parts: sessionPartSizes(b.id) }),
+    'POST /api/delete-session': async (b) => { await deleteSession(b.id, b.parts); return {}; },
     'POST /api/add': async (b) => ({ email: await addAccount(b.name, b.email, { interactive: false }) }),
     'POST /api/remove': (b) => (removeAccount(b.name), {}),
     'POST /api/rename': (b) => (renameAccount(b.name, b.to), {}),
