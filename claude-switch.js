@@ -7,7 +7,7 @@ const path = require('path');
 const os = require('os');
 const http = require('http');
 const crypto = require('crypto');
-const { spawn, spawnSync } = require('child_process');
+const { spawn, spawnSync, execFile } = require('child_process');
 
 const IS_WIN = process.platform === 'win32';
 const HOME = os.homedir();
@@ -483,16 +483,6 @@ function openAccountBrowser(name) {
 }
 
 // ---------- Claude Code sessions & projects ----------
-function claudeRunning() {
-  try {
-    if (IS_WIN) {
-      const r = spawnSync('tasklist', ['/FI', 'IMAGENAME eq claude.exe', '/FO', 'CSV', '/NH'], { encoding: 'utf8', windowsHide: true });
-      return (r.stdout.match(/"claude\.exe"/gi) || []).length;
-    }
-    const r = spawnSync('pgrep', ['-x', 'claude'], { encoding: 'utf8' });
-    return r.stdout.split('\n').filter(Boolean).length;
-  } catch { return 0; }
-}
 function recentProjects(limit = 8) {
   const projects = Object.keys(readJson(STATE_FILE, {}).projects || {});
   const dir = path.join(CONFIG_DIR, 'projects');
@@ -587,18 +577,22 @@ async function stopClaude(pid) {
   }
   return false;
 }
+// Closes a running Claude and continues its conversation in a new window. Returns what went wrong, or ''.
+async function moveSession(s, args = []) {
+  if (!fs.existsSync(s.cwd)) return 'its folder is gone';
+  const term = terminalCommand(s.cwd, ['claude', '--resume', s.sessionId, ...args]);
+  if (!term) return 'no terminal emulator found';
+  if (!await stopClaude(s.pid)) return 'its Claude did not close';
+  spawn(term[0], term[1], { cwd: s.cwd, detached: true, stdio: 'ignore', windowsHide: true }).unref();
+  return '';
+}
 async function restoreRemoteControl(s, tmux) {
   if (tmux) {
     const send = (...keys) => spawnSync('tmux', ['-S', tmux.socket, 'send-keys', '-t', tmux.pane, ...keys], { stdio: 'ignore' }).status === 0;
     return send('-l', '/remote-control') && send('Enter') ? 'typed /remote-control into its tmux pane' : 'could not reach its tmux pane; left as is';
   }
-  if (!fs.existsSync(s.cwd)) return 'its folder is gone; left as is';
-  const cmd = ['claude', '--resume', s.sessionId, '--remote-control'];
-  const term = terminalCommand(s.cwd, cmd);
-  if (!term) return 'no terminal emulator found; left as is';
-  if (!await stopClaude(s.pid)) return 'its Claude did not close; left as is';
-  spawn(term[0], term[1], { cwd: s.cwd, detached: true, stdio: 'ignore', windowsHide: true }).unref();
-  return 'reopened in a new window with Remote Control';
+  const problem = await moveSession(s, ['--remote-control']);
+  return problem ? `${problem}; left as is` : 'reopened in a new window with Remote Control';
 }
 // Background helper: waits until Claude Code has ended each session's Remote Control and the session is
 // free (idle for tmux, since keys are typed; not mid-reply for a reopen), then brings it back.
@@ -634,6 +628,84 @@ async function rcRevive(list) {
     todo = waiting;
     if (todo.length) await sleep(1000);
   }
+}
+
+// ---------- the Sessions list ----------
+// Running chats (and finished background ones) as Claude Code itself reports them.
+function agentSessions() {
+  return new Promise((resolve, reject) => {
+    execFile('claude', ['agents', '--json', '--all'], { timeout: 10000, shell: IS_WIN, windowsHide: true }, (err, out) => {
+      try { if (err) throw err; resolve(JSON.parse(out).filter((e) => SESSION_ID.test(e.sessionId || '') && typeof e.cwd === 'string')); }
+      catch { reject(new UserError('Could not list the running chats with "claude agents --json". Claude Code may need an update.')); }
+    });
+  });
+}
+// A transcript's title and folder, from its first and last 64 KB: some run to gigabytes. Null for a chat that
+// Claude Code's own picker leaves out (claude -p) or that went on in the background as a copy.
+function readTranscript(file) {
+  const fd = fs.openSync(file, 'r');
+  try {
+    const size = fs.fstatSync(fd).size, n = Math.min(size, 64 * 1024);
+    const entries = [0, size - n].flatMap((at) => {
+      const b = Buffer.alloc(n);
+      fs.readSync(fd, b, 0, n, at);
+      return b.toString('utf8').split('\n').map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((e) => e && e.type); // null: cut off
+    });
+    if (entries.some((e) => /^sdk/.test(e.entrypoint || '') || e.type === 'continued-in')) return null;
+    const last = (k) => (entries.findLast((e) => e[k]) || {})[k];
+    const dir = (entries.find((e) => e.cwd) || {}).cwd;
+    return dir ? { name: String(last('customTitle') || last('aiTitle') || last('lastPrompt') || 'Untitled').slice(0, 200), dir } : null;
+  } finally { fs.closeSync(fd); }
+}
+// Saved chats, newest first, without the ones in skip.
+function savedSessions(limit, skip = new Set()) {
+  const root = path.join(CONFIG_DIR, 'projects'), files = [], found = [];
+  const list = (d) => { try { return fs.readdirSync(d); } catch { return []; } };
+  for (const d of list(root)) {
+    for (const f of list(path.join(root, d))) {
+      const id = path.basename(f, '.jsonl'), file = path.join(root, d, f);
+      if (f.endsWith('.jsonl') && SESSION_ID.test(id) && !skip.has(id)) try { files.push({ id, file, at: fs.statSync(file).mtimeMs }); } catch {}
+    }
+  }
+  for (const { id, file, at } of files.sort((a, b) => b.at - a.at)) {
+    if (found.length >= limit) break;
+    try { const t = readTranscript(file); if (t) found.push({ id, at, ...t }); } catch {}
+  }
+  return found;
+}
+// Every running chat, then the newest saved ones. open: what the button does, null when the chat has to stay where it is.
+async function sessionsView(limit = 8) {
+  const agents = await agentSessions();
+  const live = agents.filter((e) => e.pid || e.state === 'working' || e.state === 'blocked');
+  const jobs = new Map(agents.filter((e) => e.id).map((e) => [e.sessionId, e]));
+  return [
+    ...live.map((e) => {
+      const state = e.status === 'waiting' || e.state === 'blocked' ? 'waiting' : e.status === 'busy' || e.state === 'working' ? 'busy' : 'idle';
+      return { id: e.sessionId, name: e.name || 'Untitled', dir: e.cwd, state, open: e.id ? 'attach' : state === 'idle' ? 'move' : null };
+    }),
+    ...savedSessions(limit, new Set(live.map((e) => e.sessionId))).map((s) => {
+      const job = jobs.get(s.id);
+      return { ...s, name: (job && job.name) || s.name, state: null, open: job ? 'attach' : 'resume' };
+    }),
+  ];
+}
+const justOpened = new Map(); // a new Claude takes a few seconds to show up as running
+async function openSession(id) {
+  if (!SESSION_ID.test(id || '')) fail('Unknown chat.');
+  if (Date.now() - (justOpened.get(id) || 0) < 10000) fail('This chat was just opened. Its window is on the way.');
+  justOpened.set(id, Date.now());
+  try {
+    const e = (await agentSessions()).find((x) => x.sessionId === id);
+    if (e && !e.id) {
+      if (e.status !== 'idle') fail('This chat is still working or waiting for you in its own window. Finish there first.');
+      const rc = sessionEntry(e.pid), problem = await moveSession(e, rc && typeof rc.bridgeSessionId === 'string' ? ['--remote-control'] : []);
+      return problem && fail(`Could not move this chat: ${problem}.`);
+    }
+    const dir = e ? e.cwd : (savedSessions(Infinity).find((s) => s.id === id) || fail('This chat is no longer saved.')).dir;
+    if (!fs.existsSync(dir)) fail('That folder no longer exists.');
+    if (e && !/^[\w-]+$/.test(e.id)) fail('Unknown chat.'); // it goes into a shell command
+    if (!openTerminal(dir, e ? ['claude', 'attach', e.id] : ['claude', '--resume', id])) fail('No terminal emulator found.');
+  } catch (err) { justOpened.delete(id); throw err; }
 }
 
 // ---------- UI server ----------
@@ -674,7 +746,7 @@ function startUi({ open = true, port = 0 } = {}) {
       // The pick follows every switch, rename or removal right away; it reads the shared usage cache, never the network.
       const c = readJson(USAGE_CACHE, null);
       return {
-        accounts: accountsView(), autoSwitch: autoSwitchEnabled(), claudeRunning: claudeRunning(),
+        accounts: accountsView(), autoSwitch: autoSwitchEnabled(),
         projects: recentProjects(), lastProject: appState().lastProject || null, browsers: detectBrowsers().map(({ exe, ...b }) => b),
         platform: process.platform, next: c ? bestAccount(activeName(), c.data) : null, smartPick: appState().smartPick !== false,
         backgrounds: listBackgrounds(), design: uiDesign(), remoteFollow: remoteFollow(),
@@ -683,6 +755,8 @@ function startUi({ open = true, port = 0 } = {}) {
     },
     'POST /api/switch': (b) => { const r = switchTo(b.name); if (b.openBrowser) openAccountBrowser(b.name); return r; },
     'POST /api/continue': (b) => { if (b.name) switchTo(b.name); continueIn(b.dir); return {}; },
+    'GET /api/sessions': async () => ({ sessions: await sessionsView() }),
+    'POST /api/open-session': async (b) => { await openSession(b.id); return {}; },
     'POST /api/add': async (b) => ({ email: await addAccount(b.name, b.email, { interactive: false }) }),
     'POST /api/remove': (b) => (removeAccount(b.name), {}),
     'POST /api/rename': (b) => (renameAccount(b.name, b.to), {}),
