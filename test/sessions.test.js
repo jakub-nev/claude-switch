@@ -9,6 +9,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const id = (n) => `00000000-0000-4000-8000-00000000000${n}`;
+const ALL = ['chat', 'agents', 'outputs', 'backups', 'temp', 'copy', 'prompts'];
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 
 // A window server whose `claude` prints the given sessions and whose terminal records what it was asked to run.
@@ -43,9 +44,10 @@ async function setup(t) {
   const headers = { 'x-token': token, 'content-type': 'application/json' };
   s.list = async () => (await (await fetch(`${base}/api/sessions`, { headers })).json()).sessions;
   s.open = async (sid) => { const r = await fetch(`${base}/api/open-session`, { method: 'POST', headers, body: JSON.stringify({ id: sid }) }); return { status: r.status, ...(await r.json()) }; };
-  s.del = async (sid) => { const r = await fetch(`${base}/api/delete-session`, { method: 'POST', headers, body: JSON.stringify({ id: sid }) }); return { status: r.status, ...(await r.json()) }; };
+  s.del = async (sid, parts = ALL) => { const r = await fetch(`${base}/api/delete-session`, { method: 'POST', headers, body: JSON.stringify({ id: sid, parts }) }); return { status: r.status, ...(await r.json()) }; };
+  s.parts = async (sid) => Object.fromEntries((await (await fetch(`${base}/api/session-parts`, { method: 'POST', headers, body: JSON.stringify({ id: sid }) })).json()).parts.map((x) => [x.key, x.size]));
   // Everything Claude Code keeps for a chat, 100 bytes each besides the transcript.
-  s.files = (n) => [`config/projects/proj/${id(n)}/subagents/a.jsonl`, `config/projects/proj/${id(n)}.jsonl.superseded-1`, `config/file-history/${id(n)}/x@v1`, `config/tasks/${id(n)}/1.json`, `config/session-env/${id(n)}/hook.sh`, `tmp/claude-${process.getuid()}/proj/${id(n)}/images/1.png`]
+  s.files = (n) => [`config/projects/proj/${id(n)}/subagents/a.jsonl`, `config/projects/proj/${id(n)}.jsonl.superseded-1`, `config/file-history/${id(n)}/x@v1`, `config/tasks/${id(n)}/1.json`, `config/session-env/${id(n)}/hook.sh`, `tmp/claude-${process.getuid()}/proj/${id(n)}/images/1.png`, `config/projects/proj/${id(n)}/tool-results/b.txt`, `config/projects/proj/${id(n)}/custom-title.json`]
     .map((f) => { fs.mkdirSync(path.dirname(p(f)), { recursive: true }); fs.writeFileSync(p(f), 'x'.repeat(100)); return p(f); });
   s.transcriptOf = (n) => p('config/projects/proj', `${id(n)}.jsonl`);
   return s;
@@ -65,7 +67,7 @@ test('lists running chats with their state, then finished ones, newest first', s
   s.transcript(4, [{ type: 'user', cwd }], 2);
   s.transcript(5, [{ type: 'user', cwd }], 30);
   s.transcript(6, [{ type: 'user', cwd }, { type: 'ai-title', aiTitle: 'Old title' }, { type: 'x', pad: 'x'.repeat(200e3) }, { type: 'custom-title', customTitle: 'My name' }, { type: 'ai-title', aiTitle: 'New title' }], 20);
-  s.transcript(7, [{ type: 'user', cwd }, { type: 'last-prompt', lastPrompt: 'fix the bug' }], 40);
+  s.transcript(7, [{ type: 'user', cwd, entrypoint: 'cli' }, { type: 'user', cwd, entrypoint: 'sdk-cli' }, { type: 'last-prompt', lastPrompt: 'fix the bug' }], 40); // once continued with claude -p
   s.transcript(8, [{ type: 'user', cwd, entrypoint: 'sdk-cli' }], 5); // a `claude -p` run
   s.transcript(9, [{ type: 'user', cwd }, { type: 'continued-in', continuedInSessionId: id(4) }], 5); // moved to the background
   const got = await s.list();
@@ -138,6 +140,35 @@ test('deletes a chat with everything that belongs to it, and nothing else', skip
   assert.equal(fs.readFileSync(history, 'utf8'), [line(2), 'not json', ''].join('\n'));
   assert.equal(fs.statSync(history).mode & 0o777, 0o600);
   assert.deepEqual((await s.list()).map((x) => x.id), [id(2)]);
+});
+
+test('deletes only the chosen parts, and the conversation can stay', skip, async (t) => {
+  const s = await setup(t), user = { type: 'user', cwd: s.dir };
+  s.transcript(1, [user], 5); s.transcript(2, [user, { type: 'continued-in', continuedInSessionId: id(1) }], 7);
+  s.agents([{ id: 'aaaa1111', sessionId: id(1), cwd: s.dir, kind: 'background', name: 'Job', state: 'done' }]);
+  const [agents, superseded, backups, tasks, env, temp, outputs, title] = s.files(1), copy = [...s.files(2), s.transcriptOf(2)];
+  const history = path.join(s.root, 'config/history.jsonl'), lines = [1, 2, 3].map((n) => JSON.stringify({ display: 'x', sessionId: id(n) }) + '\n');
+  fs.writeFileSync(history, lines.join(''));
+  const sum = (files) => files.reduce((n, f) => n + fs.statSync(f).size, 0), left = (files) => files.filter((f) => fs.existsSync(f));
+
+  const parts = await s.parts(id(1));
+  assert.deepEqual(parts, { chat: sum([s.transcriptOf(1), superseded, tasks, env, title]), agents: 100, outputs: 100, backups: 100, temp: 100, copy: sum(copy), prompts: lines[0].length + lines[1].length });
+  assert.equal(Object.values(parts).reduce((a, b) => a + b) - parts.prompts, (await s.list())[0].size, 'the parts add up to the size in the list');
+
+  for (const nothing of [[], ['toString', 'everything'], 'chat', undefined]) assert.equal((await s.del(id(1), nothing ?? null)).status, 400, String(nothing));
+  assert.equal((await s.del(id(1), ['agents', 'outputs'])).status, 200);
+  assert.deepEqual(left([agents, outputs]), []);
+  const kept = [s.transcriptOf(1), superseded, backups, tasks, env, temp, title, ...copy];
+  assert.deepEqual(left(kept), kept);
+  assert.ok(!fs.existsSync(path.join(s.root, 'removed')), 'a chat that stays also stays in claude agents');
+  assert.equal(fs.readFileSync(history, 'utf8'), lines.join(''));
+
+  // The conversation takes along what only works with it, but not its prompts or the older copy.
+  assert.equal((await s.del(id(1), ['chat'])).status, 200);
+  assert.deepEqual(left([s.transcriptOf(1), superseded, backups, tasks, env, temp, title, path.dirname(title)]), []);
+  assert.deepEqual(left(copy), copy);
+  assert.equal(fs.readFileSync(history, 'utf8'), lines.join(''));
+  assert.deepEqual((await s.list()).map((x) => x.id), [id(2)], 'the copy that stays is a chat of its own again');
 });
 
 test('a chat that went on by itself after its move to the background is not a copy to delete', skip, async (t) => {

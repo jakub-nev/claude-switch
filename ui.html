@@ -226,8 +226,14 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
 .s-size{text-align:right;font-variant-numeric:tabular-nums}
 .s-row .btn{grid-column:5;height:30px}
 .s-row .btn.icon{grid-column:6;width:30px}
-.s-row.s-ask{display:flex;flex-wrap:wrap;gap:6px 8px;padding:8px 8px 8px 14px;border-left:3px solid var(--pink)}
-.s-ask p{flex:1 1 320px;margin:0;font-size:13px}
+.s-row.s-ask{display:flex;flex-wrap:wrap;gap:8px;padding:10px 10px 10px 14px;border-left:3px solid var(--pink)}
+.s-ask fieldset{flex:1 1 100%;min-width:0;margin:0;padding:0;border:0}
+.s-ask legend{margin-bottom:4px;padding:0;overflow-wrap:anywhere}
+.s-ask label{display:flex;align-items:center;gap:10px;min-height:28px;font-size:13px;cursor:pointer}
+.s-ask label:has(:disabled){color:var(--ink-2);cursor:default}
+.s-ask label span{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s-ask input{flex:none;width:16px;height:16px;margin:0;padding:0;accent-color:var(--ink)}
+.s-ask p{flex:1 1 300px;margin:0;font-size:12.5px;color:var(--ink-2)}
 .s-more{width:100%;margin-top:8px}
 .s-note{padding:10px 14px;font-size:13px;color:var(--ink-2)}
 
@@ -592,8 +598,14 @@ main{grid-area:list;align-self:start;min-width:0;padding:12px 12px 10px}
 .s-size{text-align:right;font-variant-numeric:tabular-nums}
 .s-row .btn{grid-column:5;height:28px;padding:0 10px}
 .s-row .btn.icon{grid-column:6;width:28px;padding:0}
-.s-row.s-ask{display:flex;flex-wrap:wrap;gap:6px 8px;padding:8px 8px 8px 12px;background:var(--orange-soft)}
-.s-ask p{flex:1 1 300px;margin:0;font-size:13px}
+.s-row.s-ask{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;background:var(--orange-soft)}
+.s-ask fieldset{flex:1 1 100%;min-width:0;margin:0;padding:0;border:0}
+.s-ask legend{margin-bottom:4px;padding:0;overflow-wrap:anywhere}
+.s-ask label{display:flex;align-items:center;gap:10px;min-height:28px;font-size:13px;cursor:pointer}
+.s-ask label:has(:disabled){color:var(--ink-2);cursor:default}
+.s-ask label span{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s-ask input{flex:none;width:16px;height:16px;margin:0;padding:0;accent-color:var(--ink)}
+.s-ask p{flex:1 1 300px;margin:0;font-size:12.5px;color:var(--ink-2)}
 .s-more{width:100%;margin-top:8px}
 .s-note{padding:8px;font-size:13px;color:var(--ink-2)}
 
@@ -819,7 +831,11 @@ async function refresh() {
 }
 
 // The chats under the accounts: a list, or the message to show when it can't be read.
-let SESSIONS = null, sessionsHtml = '', allSessions = false, confirmDelete = null;
+let SESSIONS = null, sessionsHtml = '', allSessions = false, confirmDelete = null; // { id, parts }: the chat whose files are listed for deleting
+const S_PART = {
+  chat: 'Conversation, with its name, task list and settings', agents: 'Subagents’ transcripts', outputs: 'Saved tool outputs and attachments',
+  backups: 'Backups of files Claude edited (for /rewind)', temp: 'Temporary files', copy: 'Older copy, from before it moved to the background', prompts: 'Your prompts in the up-arrow history',
+};
 const FINISHED_SHOWN = 8;
 const bytes = (b) => (b >= 1e9 ? `${(b / 1e9).toFixed(1)} GB` : b >= 1e6 ? `${Math.round(b / 1e6)} MB` : `${Math.max(1, Math.round(b / 1e3))} kB`);
 async function refreshSessions() {
@@ -833,8 +849,9 @@ const S_OPEN = {
   move: ['Move', 'Closes this chat in its current window and continues it in a new one. A prompt typed there but not sent is lost.'],
 };
 function sessionHtml(s) {
-  if (confirmDelete === s.id) return `<li class="s-row s-ask"><p>Delete <b>${esc(s.name)}</b> and its files (${bytes(s.size)})? This can't be undone. The files in your project stay.</p>
-    <button class="btn danger" data-act="delete-yes" data-id="${esc(s.id)}">Delete</button><button class="btn" data-act="delete-no">Keep</button></li>`;
+  if (confirmDelete && confirmDelete.id === s.id) return `<li class="s-row s-ask"><fieldset><legend>Delete from <b>${esc(s.name)}</b></legend>
+    ${confirmDelete.parts.map((p) => `<label><input type="checkbox" data-part="${p.key}" data-size="${p.size}" checked>${S_PART[p.key]}<span>${bytes(p.size)}</span></label>`).join('')}</fieldset>
+    <p id="s-hint"></p><button class="btn danger" data-act="delete-yes" data-id="${esc(s.id)}" aria-describedby="s-hint"></button><button class="btn" data-act="delete-no">Keep</button></li>`;
   const [cls, label] = S_STATE[s.state] || [], [verb, hint] = S_OPEN[s.open] || [];
   const ago = s.state ? '' : rel(2 * Date.now() - s.at).replace(/^in (\d+ \w+).*$/, '$1 ago').replace('now', 'just now');
   return `<li class="s-row"><span class="s-name" title="${esc(s.name)}">${esc(s.name)}</span>
@@ -844,7 +861,18 @@ function sessionHtml(s) {
     ${verb ? `<button class="btn" data-act="open-session" data-id="${esc(s.id)}" title="${hint}" aria-label="${verb}: ${esc(s.name)}">${verb}</button>` : ''}
     ${s.state ? '' : `<button class="btn icon ghost" data-act="delete-session" data-id="${esc(s.id)}" title="Delete" aria-label="Delete: ${esc(s.name)}">${icon('trash')}</button>`}</li>`;
 }
+// Without the conversation, only its prompts and an older copy still make sense, so the rest goes with it.
+function syncParts() {
+  const boxes = [...document.querySelectorAll('[data-part]')], chat = boxes.find((b) => b.dataset.part === 'chat').checked;
+  for (const b of boxes) if (!['chat', 'copy', 'prompts'].includes(b.dataset.part)) { b.disabled = chat; b.checked ||= chat; }
+  const chosen = boxes.filter((b) => b.checked), size = chosen.reduce((sum, b) => sum + Number(b.dataset.size), 0);
+  $('[data-act=delete-yes]').textContent = `Delete ${chosen.length ? bytes(size) : ''}`;
+  $('[data-act=delete-yes]').disabled = !chosen.length;
+  $('#s-hint').textContent = `${chat ? 'Untick the conversation to keep it and choose the rest one by one.' : 'The conversation stays and you can still continue it.'} Deleting can’t be undone. Your project’s files stay.`;
+  return { parts: chosen.map((b) => b.dataset.part), size, chat };
+}
 function renderSessions() {
+  if (confirmDelete && $('.s-ask')) return; // the list holds still while you choose what to delete
   const list = Array.isArray(SESSIONS) ? SESSIONS : null, n = list && list.filter((s) => s.state).length;
   $('#claude').textContent = n ? `Claude Code: ${n} session${n > 1 ? 's' : ''} running` : list ? 'Claude Code is not running' : 'Claude Code';
   $('#claude').classList.toggle('on', !!n);
@@ -1134,12 +1162,18 @@ document.addEventListener('click', async (e) => {
         return refreshSessions();
       }
       case 'all-sessions': allSessions = !allSessions; return renderSessions();
-      case 'delete-session': confirmDelete = b.dataset.id; renderSessions(); return $('[data-act=delete-no]').focus();
+      case 'delete-session': {
+        const { parts } = await api('/api/session-parts', { id: b.dataset.id });
+        if ($('#s-rows .busy')) return; // another chat is being opened or deleted right now
+        confirmDelete = null; renderSessions(); // closes the one open for another chat
+        confirmDelete = { id: b.dataset.id, parts }; renderSessions(); syncParts();
+        return $('[data-act=delete-no]').focus();
+      }
       case 'delete-no': confirmDelete = null; return renderSessions();
       case 'delete-yes': {
-        const s = SESSIONS.find((x) => x.id === b.dataset.id);
+        const s = SESSIONS.find((x) => x.id === b.dataset.id), { parts, size, chat } = syncParts();
         b.classList.add('busy');
-        try { await api('/api/delete-session', { id: s.id }); status(`Deleted “${s.name}” and freed ${bytes(s.size)}.`); }
+        try { await api('/api/delete-session', { id: s.id, parts }); status(chat ? `Deleted “${s.name}” and freed ${bytes(size)}.` : `Freed ${bytes(size)}. The conversation “${s.name}” stays.`); }
         finally { b.classList.remove('busy'); confirmDelete = null; refreshSessions(); }
         return;
       }
@@ -1177,6 +1211,7 @@ document.addEventListener('focusout', (e) => { if (e.target.closest('[data-renam
 
 document.addEventListener('change', async (e) => {
   const t = e.target;
+  if (t.dataset.part) return syncParts();
   if (t.id === 'auto') {
     try { await api('/api/auto', { on: t.checked }); status(t.checked ? 'Automatic switching is on.' : 'Automatic switching is off.'); }
     catch (err) { status(err.message, true); }
