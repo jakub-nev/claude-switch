@@ -1,6 +1,6 @@
 'use strict';
 // Run with: node --test
-// The Sessions list: running chats from `claude agents --json`, finished ones from their transcripts, and Open.
+// The Sessions list: running chats from `claude agents --json`, finished ones from their transcripts, Open and Delete.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
@@ -16,7 +16,7 @@ async function setup(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cs-sess-'));
   const p = (...x) => path.join(root, ...x);
   for (const d of ['bin', 'work dir', 'config/projects/proj', 'config/sessions']) fs.mkdirSync(p(d), { recursive: true });
-  fs.writeFileSync(p('bin/claude'), `#!/bin/sh\n[ "$*" = "agents --json --all" ] && exec cat "${p('agents.json')}"\n`, { mode: 0o755 });
+  fs.writeFileSync(p('bin/claude'), `#!/bin/sh\n[ "$*" = "agents --json --all" ] && exec cat "${p('agents.json')}"\n[ "$1" = rm ] && { echo "$2" >> "${p('removed')}"; [ ! -e "${p('refuse')}" ] || { echo "has unpushed commits" >&2; exit 1; }; }\n`, { mode: 0o755 });
   fs.writeFileSync(p('term'), `#!/bin/sh\necho "$PWD|$3" >> "${p('opened')}"\n`, { mode: 0o755 });
   const s = {
     root, dir: p('work dir'),
@@ -31,7 +31,7 @@ async function setup(t) {
   };
   s.agents([]);
   const child = spawn(process.execPath, [path.join(__dirname, '..', 'claude-switch.js'), 'serve'], {
-    env: { ...process.env, PATH: `${p('bin')}:${process.env.PATH}`, SHELL: '/bin/sh', CLAUDE_SWITCH_TERMINAL: p('term'), CLAUDE_SWITCH_HOME: p('accounts'), CLAUDE_CONFIG_DIR: p('config'), DBUS_SESSION_BUS_ADDRESS: 'unix:path=/nonexistent' },
+    env: { ...process.env, PATH: `${p('bin')}:${process.env.PATH}`, SHELL: '/bin/sh', CLAUDE_SWITCH_TERMINAL: p('term'), CLAUDE_SWITCH_HOME: p('accounts'), CLAUDE_CONFIG_DIR: p('config'), CLAUDE_CODE_TMPDIR: p('tmp'), DBUS_SESSION_BUS_ADDRESS: 'unix:path=/nonexistent' },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
   t.after(() => { child.kill(); fs.rmSync(root, { recursive: true, force: true }); });
@@ -43,6 +43,11 @@ async function setup(t) {
   const headers = { 'x-token': token, 'content-type': 'application/json' };
   s.list = async () => (await (await fetch(`${base}/api/sessions`, { headers })).json()).sessions;
   s.open = async (sid) => { const r = await fetch(`${base}/api/open-session`, { method: 'POST', headers, body: JSON.stringify({ id: sid }) }); return { status: r.status, ...(await r.json()) }; };
+  s.del = async (sid) => { const r = await fetch(`${base}/api/delete-session`, { method: 'POST', headers, body: JSON.stringify({ id: sid }) }); return { status: r.status, ...(await r.json()) }; };
+  // Everything Claude Code keeps for a chat, 100 bytes each besides the transcript.
+  s.files = (n) => [`config/projects/proj/${id(n)}/subagents/a.jsonl`, `config/projects/proj/${id(n)}.jsonl.superseded-1`, `config/file-history/${id(n)}/x@v1`, `config/tasks/${id(n)}/1.json`, `config/session-env/${id(n)}/hook.sh`, `tmp/claude-${process.getuid()}/proj/${id(n)}/images/1.png`]
+    .map((f) => { fs.mkdirSync(path.dirname(p(f)), { recursive: true }); fs.writeFileSync(p(f), 'x'.repeat(100)); return p(f); });
+  s.transcriptOf = (n) => p('config/projects/proj', `${id(n)}.jsonl`);
   return s;
 }
 const skip = { skip: process.platform === 'win32' };
@@ -57,6 +62,7 @@ test('lists running chats with their state, then finished ones, newest first', s
     { id: 'cccc', sessionId: id(5), cwd, kind: 'background', name: 'Finished job', state: 'done' },
   ]);
   s.transcript(1, [{ type: 'user', cwd }, { type: 'ai-title', aiTitle: 'running, so not listed again' }], 1);
+  s.transcript(4, [{ type: 'user', cwd }], 2);
   s.transcript(5, [{ type: 'user', cwd }], 30);
   s.transcript(6, [{ type: 'user', cwd }, { type: 'ai-title', aiTitle: 'Old title' }, { type: 'x', pad: 'x'.repeat(200e3) }, { type: 'custom-title', customTitle: 'My name' }, { type: 'ai-title', aiTitle: 'New title' }], 20);
   s.transcript(7, [{ type: 'user', cwd }, { type: 'last-prompt', lastPrompt: 'fix the bug' }], 40);
@@ -111,4 +117,67 @@ test('refuses anything that is not a known chat', skip, async (t) => {
   s.transcript(3, [{ type: 'user', cwd: s.dir }], 1);
   assert.match((await s.open(id(3))).error, /claude agents/, 'without the running list it could open a chat twice');
   assert.ok(!s.openedYet());
+});
+
+test('deletes a chat with everything that belongs to it, and nothing else', skip, async (t) => {
+  const s = await setup(t), user = { type: 'user', cwd: s.dir };
+  s.transcript(1, [user], 5); s.transcript(2, [user], 9);
+  s.transcript(3, [user, { type: 'continued-in', continuedInSessionId: id(1) }], 7); // the copy left when chat 1 went to the background
+  const mine = [...s.files(1), ...s.files(3), s.transcriptOf(1), s.transcriptOf(3)], others = [...s.files(2), s.transcriptOf(2)];
+  const project = path.join(s.dir, 'made-by-claude.txt'), memory = path.join(s.root, 'config/projects/proj/memory/MEMORY.md');
+  fs.writeFileSync(project, 'x'); fs.mkdirSync(path.dirname(memory)); fs.writeFileSync(memory, 'x');
+  const history = path.join(s.root, 'config/history.jsonl'), line = (n) => JSON.stringify({ display: `příkaz ${n}`, sessionId: id(n) });
+  fs.writeFileSync(history, [line(1), line(2), 'not json', line(3), ''].join('\n'), { mode: 0o600 });
+
+  const size = mine.reduce((sum, f) => sum + fs.statSync(f).size, 0);
+  assert.deepEqual((await s.list()).map((x) => [x.id, x.size]), [[id(1), size], [id(2), others.reduce((sum, f) => sum + fs.statSync(f).size, 0)]]);
+  assert.equal((await s.del(id(1))).status, 200);
+  assert.deepEqual(mine.filter((f) => fs.existsSync(f)), []);
+  assert.ok(!fs.existsSync(path.dirname(mine[2])), 'its folders are gone too');
+  assert.deepEqual([...others, project, memory].filter((f) => !fs.existsSync(f)), []);
+  assert.equal(fs.readFileSync(history, 'utf8'), [line(2), 'not json', ''].join('\n'));
+  assert.equal(fs.statSync(history).mode & 0o777, 0o600);
+  assert.deepEqual((await s.list()).map((x) => x.id), [id(2)]);
+});
+
+test('a chat that went on by itself after its move to the background is not a copy to delete', skip, async (t) => {
+  const s = await setup(t), user = { type: 'user', cwd: s.dir };
+  s.transcript(1, [user], 5);
+  s.transcript(2, [user, { type: 'continued-in', continuedInSessionId: id(1) }, { type: 'user', cwd: s.dir }], 7);
+  assert.deepEqual((await s.list()).map((x) => x.id), [id(1), id(2)]);
+  assert.equal((await s.del(id(1))).status, 200);
+  assert.ok(fs.existsSync(s.transcriptOf(2)));
+});
+
+test('never deletes a chat that is open, or that it does not know', skip, async (t) => {
+  const s = await setup(t), user = { type: 'user', cwd: s.dir };
+  s.transcript(1, [user], 5); s.transcript(2, [user], 5); s.transcript(4, [user], 5);
+  s.transcript(3, [user, { type: 'continued-in', continuedInSessionId: id(2) }], 7);
+  s.agents([{ pid: 11, sessionId: id(1), cwd: s.dir, kind: 'interactive', status: 'idle' }]);
+  assert.match((await s.del(id(1))).error, /still open/);
+  // The window a chat was moved to the background from still holds the old copy; claude agents leaves it out.
+  const claude = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)', 'claude'], { stdio: 'ignore' });
+  t.after(() => claude.kill('SIGKILL'));
+  fs.writeFileSync(path.join(s.root, 'config/sessions', `${claude.pid}.json`), JSON.stringify({ pid: claude.pid, sessionId: id(3) }));
+  assert.match((await s.del(id(2))).error, /still open/);
+  await s.open(id(4));
+  assert.match((await s.del(id(4))).error, /still open/, 'its new window is on the way');
+  for (const bad of [undefined, '', '../../x', id(3), id(9)]) assert.equal((await s.del(bad)).status, 400, String(bad));
+  fs.writeFileSync(path.join(s.root, 'agents.json'), 'not json');
+  assert.equal((await s.del(id(2))).status, 400, 'without the running list it could delete an open chat');
+  assert.ok([1, 2, 3, 4].every((n) => fs.existsSync(s.transcriptOf(n))));
+});
+
+test('a background chat leaves through claude rm, and stays whole when that refuses', skip, async (t) => {
+  const s = await setup(t);
+  s.transcript(1, [{ type: 'user', cwd: s.dir }], 5);
+  s.agents([{ id: 'aaaa1111', sessionId: id(1), cwd: s.dir, kind: 'background', name: 'Job', state: 'done' }]);
+  const files = s.files(1);
+  fs.writeFileSync(path.join(s.root, 'refuse'), '');
+  assert.match((await s.del(id(1))).error, /unpushed commits/);
+  assert.ok([...files, s.transcriptOf(1)].every((f) => fs.existsSync(f)));
+  fs.rmSync(path.join(s.root, 'refuse'));
+  assert.equal((await s.del(id(1))).status, 200);
+  assert.equal(fs.readFileSync(path.join(s.root, 'removed'), 'utf8'), 'aaaa1111\naaaa1111\n');
+  assert.ok(!fs.existsSync(s.transcriptOf(1)));
 });

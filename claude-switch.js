@@ -542,13 +542,16 @@ function isClaude(pid) {
   try { return /claude/i.test(fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8')); } catch { return true; } // no /proc (Windows)
 }
 const sessionEntry = (pid) => readJson(path.join(SESSIONS_DIR, `${pid}.json`), null);
-// Running interactive Claude Code sessions with Remote Control on, from Claude Code's own session registry.
-function remoteSessions() {
+// Every running Claude in Claude Code's own session registry.
+function runningEntries() {
   let files = [];
   try { files = fs.readdirSync(SESSIONS_DIR).filter((f) => /^\d+\.json$/.test(f)); } catch { return []; }
-  return files.map((f) => readJson(path.join(SESSIONS_DIR, f), null))
-    .filter((e) => e && e.kind === 'interactive' && Number.isInteger(e.pid) && typeof e.bridgeSessionId === 'string'
-      && SESSION_ID.test(e.sessionId || '') && typeof e.cwd === 'string' && isClaude(e.pid))
+  return files.map((f) => readJson(path.join(SESSIONS_DIR, f), null)).filter((e) => e && Number.isInteger(e.pid) && isClaude(e.pid));
+}
+// Running interactive Claude Code sessions with Remote Control on.
+function remoteSessions() {
+  return runningEntries()
+    .filter((e) => e.kind === 'interactive' && typeof e.bridgeSessionId === 'string' && SESSION_ID.test(e.sessionId || '') && typeof e.cwd === 'string')
     .map((e) => ({ pid: e.pid, sessionId: e.sessionId, cwd: e.cwd, bridge: e.bridgeSessionId }));
 }
 // Hands the waiting to a background helper, so a switch (or a hook) returns at once.
@@ -640,8 +643,8 @@ function agentSessions() {
     });
   });
 }
-// A transcript's title and folder, from its first and last 64 KB: some run to gigabytes. Null for a chat that
-// Claude Code's own picker leaves out (claude -p) or that went on in the background as a copy.
+const isLive = (e) => !!e.pid || e.state === 'working' || e.state === 'blocked';
+// What a transcript says about its chat, from its first and last 64 KB: some run to gigabytes.
 function readTranscript(file) {
   const fd = fs.openSync(file, 'r');
   try {
@@ -651,48 +654,75 @@ function readTranscript(file) {
       fs.readSync(fd, b, 0, n, at);
       return b.toString('utf8').split('\n').map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((e) => e && e.type); // null: cut off
     });
-    if (entries.some((e) => /^sdk/.test(e.entrypoint || '') || e.type === 'continued-in')) return null;
     const last = (k) => (entries.findLast((e) => e[k]) || {})[k];
-    const dir = (entries.find((e) => e.cwd) || {}).cwd;
-    return dir ? { name: String(last('customTitle') || last('aiTitle') || last('lastPrompt') || 'Untitled').slice(0, 200), dir } : null;
+    const moved = entries.findLast((e) => e.type === 'continued-in' || e.type === 'user' || e.type === 'assistant');
+    return {
+      name: String(last('customTitle') || last('aiTitle') || last('lastPrompt') || 'Untitled').slice(0, 200),
+      dir: (entries.find((e) => e.cwd) || {}).cwd,
+      sdk: entries.some((e) => /^sdk/.test(e.entrypoint || '')), // claude -p, which Claude Code's own picker leaves out too
+      next: moved && moved.continuedInSessionId, // it went on in the background as a copy, and nothing was said here since
+    };
   } finally { fs.closeSync(fd); }
 }
-// Saved chats, newest first, without the ones in skip.
-function savedSessions(limit, skip = new Set()) {
-  const root = path.join(CONFIG_DIR, 'projects'), files = [], found = [];
-  const list = (d) => { try { return fs.readdirSync(d); } catch { return []; } };
-  for (const d of list(root)) {
-    for (const f of list(path.join(root, d))) {
-      const id = path.basename(f, '.jsonl'), file = path.join(root, d, f);
-      if (f.endsWith('.jsonl') && SESSION_ID.test(id) && !skip.has(id)) try { files.push({ id, file, at: fs.statSync(file).mtimeMs }); } catch {}
-    }
-  }
-  for (const { id, file, at } of files.sort((a, b) => b.at - a.at)) {
-    if (found.length >= limit) break;
-    try { const t = readTranscript(file); if (t) found.push({ id, at, ...t }); } catch {}
+// Every file and folder on this computer named after a chat's id, by id: its transcript and tool outputs in projects/,
+// file backups, task lists and so on beside it, and its temporary files.
+// shortcut: misses scratch folders Claude Code numbers instead (s/<number> in its temp folder); add them once it says whose they are.
+function sessionPaths() {
+  const list = (d) => { try { return fs.readdirSync(d).map((f) => path.join(d, f)); } catch { return []; } };
+  const tmp = path.join(process.env.CLAUDE_CODE_TMPDIR || os.tmpdir(), IS_WIN ? 'claude' : `claude-${process.getuid()}`);
+  const found = new Map();
+  for (const f of [...list(CONFIG_DIR), ...list(path.join(CONFIG_DIR, 'projects')), ...list(tmp)].flatMap(list)) {
+    const id = path.basename(f).slice(0, 36);
+    if (SESSION_ID.test(id)) found.set(id, [...(found.get(id) || []), f]);
   }
   return found;
 }
-// Every running chat, then the newest saved ones. open: what the button does, null when the chat has to stay where it is.
-async function sessionsView(limit = 8) {
+function sizeOf(p) {
+  try { const s = fs.lstatSync(p); return s.isDirectory() ? fs.readdirSync(p).reduce((sum, f) => sum + sizeOf(path.join(p, f)), 0) : s.size; } catch { return 0; }
+}
+const transcripts = new Map(); // file → what it said, kept until it changes
+// Saved chats, newest first, each with everything that belongs to it. An old copy of a chat that went on in the
+// background belongs to that chat. ids and paths are in the order to delete them: the chat's own transcript last.
+function savedSessions() {
+  const chats = new Map();
+  for (const [id, all] of sessionPaths()) {
+    const isTranscript = (p) => path.basename(p) === `${id}.jsonl`, file = all.find(isTranscript);
+    if (!file) continue;
+    try {
+      const at = fs.statSync(file).mtimeMs;
+      if ((transcripts.get(file) || {}).at !== at) transcripts.set(file, { at, ...readTranscript(file) });
+      chats.set(id, { id, ...transcripts.get(file), paths: all.sort((a, b) => isTranscript(a) - isTranscript(b)) });
+    } catch {}
+  }
+  const withCopies = (c) => [...[...chats.values()].filter((o) => o.next === c.id).flatMap(withCopies), c];
+  return [...chats.values()].filter((c) => c.dir && !c.sdk && !chats.has(c.next)).sort((a, b) => b.at - a.at).map((c) => {
+    const parts = withCopies(c);
+    return { id: c.id, name: c.name, dir: c.dir, at: c.at, ids: parts.map((x) => x.id), paths: parts.flatMap((x) => x.paths) };
+  });
+}
+// Every running chat, then the saved ones, newest first. open: what the button does, null when the chat has to stay where it is.
+async function sessionsView() {
   const agents = await agentSessions();
-  const live = agents.filter((e) => e.pid || e.state === 'working' || e.state === 'blocked');
+  const live = agents.filter(isLive), liveIds = new Set(live.map((e) => e.sessionId));
   const jobs = new Map(agents.filter((e) => e.id).map((e) => [e.sessionId, e]));
   return [
     ...live.map((e) => {
       const state = e.status === 'waiting' || e.state === 'blocked' ? 'waiting' : e.status === 'busy' || e.state === 'working' ? 'busy' : 'idle';
       return { id: e.sessionId, name: e.name || 'Untitled', dir: e.cwd, state, open: e.id ? 'attach' : state === 'idle' ? 'move' : null };
     }),
-    ...savedSessions(limit, new Set(live.map((e) => e.sessionId))).map((s) => {
-      const job = jobs.get(s.id);
-      return { ...s, name: (job && job.name) || s.name, state: null, open: job ? 'attach' : 'resume' };
+    ...savedSessions().filter((s) => !liveIds.has(s.id)).map(({ id, name, dir, at, paths }) => {
+      const job = jobs.get(id);
+      return { id, name: (job && job.name) || name, dir, at, size: paths.reduce((sum, p) => sum + sizeOf(p), 0), state: null, open: job ? 'attach' : 'resume' };
     }),
   ];
 }
+const savedSession = (id) => savedSessions().find((s) => s.id === id) || fail('This chat is no longer saved.');
+const jobId = (e) => (/^[\w-]+$/.test(e.id) ? e.id : fail('Unknown chat.')); // it goes into a shell command
 const justOpened = new Map(); // a new Claude takes a few seconds to show up as running
+const isJustOpened = (id) => Date.now() - (justOpened.get(id) || 0) < 10000;
 async function openSession(id) {
   if (!SESSION_ID.test(id || '')) fail('Unknown chat.');
-  if (Date.now() - (justOpened.get(id) || 0) < 10000) fail('This chat was just opened. Its window is on the way.');
+  if (isJustOpened(id)) fail('This chat was just opened. Its window is on the way.');
   justOpened.set(id, Date.now());
   try {
     const e = (await agentSessions()).find((x) => x.sessionId === id);
@@ -701,11 +731,36 @@ async function openSession(id) {
       const rc = sessionEntry(e.pid), problem = await moveSession(e, rc && typeof rc.bridgeSessionId === 'string' ? ['--remote-control'] : []);
       return problem && fail(`Could not move this chat: ${problem}.`);
     }
-    const dir = e ? e.cwd : (savedSessions(Infinity).find((s) => s.id === id) || fail('This chat is no longer saved.')).dir;
+    const dir = e ? e.cwd : savedSession(id).dir;
     if (!fs.existsSync(dir)) fail('That folder no longer exists.');
-    if (e && !/^[\w-]+$/.test(e.id)) fail('Unknown chat.'); // it goes into a shell command
-    if (!openTerminal(dir, e ? ['claude', 'attach', e.id] : ['claude', '--resume', id])) fail('No terminal emulator found.');
+    if (!openTerminal(dir, e ? ['claude', 'attach', jobId(e)] : ['claude', '--resume', id])) fail('No terminal emulator found.');
   } catch (err) { justOpened.delete(id); throw err; }
+}
+// The chats' prompts, out of the history behind the up arrow. latin1 keeps every other line byte for byte.
+function forgetPrompts(ids) {
+  let file;
+  try { file = fs.realpathSync(path.join(CONFIG_DIR, 'history.jsonl')); } catch { return; } // no history yet
+  for (;;) {
+    const { size, mode } = fs.statSync(file), before = fs.readFileSync(file, 'latin1'), tmp = `${file}.${process.pid}.tmp`;
+    const after = before.split('\n').filter((l) => { try { return !ids.includes(JSON.parse(l).sessionId); } catch { return true; } }).join('\n');
+    if (after === before) return;
+    fs.writeFileSync(tmp, after, { encoding: 'latin1', mode });
+    if (fs.statSync(file).size === size) return fs.renameSync(tmp, file); // else a running Claude just added a prompt: again
+  }
+}
+// For good: there is no trash to take it back from. The project's own files and its memory stay.
+async function deleteSession(id) {
+  if (!SESSION_ID.test(id || '')) fail('Unknown chat.');
+  const agents = await agentSessions(), { ids, paths } = savedSession(id);
+  const open = [...agents.filter(isLive), ...runningEntries()].map((e) => e.sessionId);
+  if (ids.some((x) => open.includes(x) || isJustOpened(x))) fail('This chat is still open. Close it first, then delete it.');
+  // Claude Code drops a background chat from its own list, and refuses when its worktree holds unpushed work.
+  for (const job of agents.filter((e) => e.id && ids.includes(e.sessionId))) {
+    await new Promise((resolve, reject) => execFile('claude', ['rm', jobId(job)], { timeout: 30000, shell: IS_WIN, windowsHide: true },
+      (err, out, errOut) => (err ? reject(new UserError(`Nothing was deleted. Claude Code kept this chat: ${(errOut || out || err.message).trim()}`)) : resolve())));
+  }
+  forgetPrompts(ids);
+  for (const p of paths) await fs.promises.rm(p, { recursive: true, force: true });
 }
 
 // ---------- UI server ----------
@@ -757,6 +812,7 @@ function startUi({ open = true, port = 0 } = {}) {
     'POST /api/continue': (b) => { if (b.name) switchTo(b.name); continueIn(b.dir); return {}; },
     'GET /api/sessions': async () => ({ sessions: await sessionsView() }),
     'POST /api/open-session': async (b) => { await openSession(b.id); return {}; },
+    'POST /api/delete-session': async (b) => { await deleteSession(b.id); return {}; },
     'POST /api/add': async (b) => ({ email: await addAccount(b.name, b.email, { interactive: false }) }),
     'POST /api/remove': (b) => (removeAccount(b.name), {}),
     'POST /api/rename': (b) => (renameAccount(b.name, b.to), {}),
