@@ -214,14 +214,21 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
 .form-err{flex-basis:100%;margin:0;font-size:13px;color:var(--pink-text)}
 
 /* Claude Code chats: one slim line each */
-.sess-title{margin:18px 0 8px;font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.sess-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 8px}
+.s-total{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.sess-title{margin:0;font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
 .s-rows{margin:0;padding:0;list-style:none;background:var(--paper);border:1px solid var(--rule)}
-.s-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px) 130px 84px;align-items:center;gap:4px 14px;min-height:42px;padding:5px 8px 5px 14px}
+.s-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,180px) 104px 62px 84px 30px;align-items:center;gap:4px 14px;min-height:42px;padding:5px 8px 5px 14px}
 .s-row+.s-row{border-top:1px solid var(--rule)}
 .s-name,.s-dir{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .s-name{font-weight:600}
-.s-dir,.s-state{font-size:12.5px;color:var(--ink-2)}
-.s-row .btn{grid-column:4;height:30px}
+.s-dir,.s-state,.s-size{font-size:12.5px;color:var(--ink-2)}
+.s-size{text-align:right;font-variant-numeric:tabular-nums}
+.s-row .btn{grid-column:5;height:30px}
+.s-row .btn.icon{grid-column:6;width:30px}
+.s-row.s-ask{display:flex;flex-wrap:wrap;gap:6px 8px;padding:8px 8px 8px 14px;border-left:3px solid var(--pink)}
+.s-ask p{flex:1 1 320px;margin:0;font-size:13px}
+.s-more{width:100%;margin-top:8px}
 .s-note{padding:10px 14px;font-size:13px;color:var(--ink-2)}
 
 /* bottom bar: Claude Code */
@@ -254,10 +261,12 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
 @media (prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
 /* narrower windows: each pass stacks its cells beside the stub */
 @media (max-width:860px){
-  .s-row{grid-template-columns:minmax(0,1fr) 110px 84px}
+  .s-row{grid-template-columns:minmax(0,1fr) 104px 84px 30px}
   .s-row .s-dir{grid-area:2/1}
-  .s-row :is(.s-state,.btn){grid-row:1/3}
-  .s-row .btn{grid-column:3}
+  .s-row .s-size{grid-area:2/2;text-align:left}
+  .s-row .btn{grid-area:1/3/3}
+  .s-row .btn.icon{grid-area:1/4/3}
+  .s-row:not(:has(.s-size)) .s-state{grid-row:1/3}
   .row{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) 34px;grid-auto-rows:auto;align-items:start;padding-bottom:10px}
   .row .stub{grid-row:1 / span 4}
   .row .idn{grid-column:2 / span 2;padding-top:10px}
@@ -571,15 +580,21 @@ main{grid-area:list;align-self:start;min-width:0;padding:12px 12px 10px}
 .form-err{flex-basis:100%;margin:0;font-size:13px;color:var(--orange-text)}
 
 /* Claude Code chats, on the same card as the accounts */
-.sess-title{margin:16px 8px 4px}
+.sess-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:16px 8px 4px}
+.s-total{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .s-rows{margin:0;padding:0;list-style:none}
-.s-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,170px) 110px 76px;align-items:center;gap:2px 12px;min-height:42px;padding:4px 8px;border-radius:14px;transition:background-color .2s}
+.s-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,140px) 88px 58px 72px 28px;align-items:center;gap:2px 12px;min-height:42px;padding:4px 8px;border-radius:14px;transition:background-color .2s}
 .s-row+.s-row::before{content:"";position:absolute;top:0;left:12px;right:12px;height:1px;background:var(--line)}
 .s-row:hover{background:color-mix(in srgb,var(--card-2) 60%,transparent)}
 .s-name,.s-dir{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .s-name{font-weight:600}
-.s-dir,.s-state{font-size:12.5px;color:var(--ink-2)}
-.s-row .btn{grid-column:4;height:28px;padding:0 10px}
+.s-dir,.s-state,.s-size{font-size:12.5px;color:var(--ink-2)}
+.s-size{text-align:right;font-variant-numeric:tabular-nums}
+.s-row .btn{grid-column:5;height:28px;padding:0 10px}
+.s-row .btn.icon{grid-column:6;width:28px;padding:0}
+.s-row.s-ask{display:flex;flex-wrap:wrap;gap:6px 8px;padding:8px 8px 8px 12px;background:var(--orange-soft)}
+.s-ask p{flex:1 1 300px;margin:0;font-size:13px}
+.s-more{width:100%;margin-top:8px}
 .s-note{padding:8px;font-size:13px;color:var(--ink-2)}
 
 /* Claude Code strip */
@@ -618,10 +633,12 @@ body:has(#hero[hidden]){grid-template-columns:minmax(0,1fr) 252px;grid-template-
 }
 @media (max-width:700px){
   .footer{border-radius:var(--r)}
-  .s-row{grid-template-columns:minmax(0,1fr) 100px 72px}
+  .s-row{grid-template-columns:minmax(0,1fr) 88px 72px 28px}
   .s-row .s-dir{grid-area:2/1}
-  .s-row :is(.s-state,.btn){grid-row:1/3}
-  .s-row .btn{grid-column:3}
+  .s-row .s-size{grid-area:2/2;text-align:left}
+  .s-row .btn{grid-area:1/3/3}
+  .s-row .btn.icon{grid-area:1/4/3}
+  .s-row:not(:has(.s-size)) .s-state{grid-row:1/3}
   body{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "hero" "swap" "tl" "list" "foot";padding:0 12px 12px}
   .unofficial,.lbl-long{display:none}
   .lbl-short{display:inline}
@@ -702,8 +719,9 @@ body:has(#hero[hidden]){grid-template-columns:minmax(0,1fr) 252px;grid-template-
   <h2 class="list-title" id="list-title">Accounts</h2>
   <ul class="rows" id="rows" aria-labelledby="list-title"></ul>
   <section class="sessions" id="sessions" aria-labelledby="sess-title" hidden>
-    <h2 class="sess-title" id="sess-title">Sessions</h2>
+    <div class="sess-head"><h2 class="sess-title" id="sess-title">Sessions</h2><span class="s-total" id="s-total"></span></div>
     <ul class="s-rows" id="s-rows"></ul>
+    <button class="btn s-more" id="s-more" data-act="all-sessions"></button>
   </section>
 </main>
 
@@ -801,7 +819,9 @@ async function refresh() {
 }
 
 // The chats under the accounts: a list, or the message to show when it can't be read.
-let SESSIONS = null, sessionsHtml = '';
+let SESSIONS = null, sessionsHtml = '', allSessions = false, confirmDelete = null;
+const FINISHED_SHOWN = 8;
+const bytes = (b) => (b >= 1e9 ? `${(b / 1e9).toFixed(1)} GB` : b >= 1e6 ? `${Math.round(b / 1e6)} MB` : `${Math.max(1, Math.round(b / 1e3))} kB`);
 async function refreshSessions() {
   try { SESSIONS = (await api('/api/sessions')).sessions; } catch (e) { SESSIONS = e.message; }
   renderSessions();
@@ -813,19 +833,27 @@ const S_OPEN = {
   move: ['Move', 'Closes this chat in its current window and continues it in a new one. A prompt typed there but not sent is lost.'],
 };
 function sessionHtml(s) {
+  if (confirmDelete === s.id) return `<li class="s-row s-ask"><p>Delete <b>${esc(s.name)}</b> and its files (${bytes(s.size)})? This can't be undone. The files in your project stay.</p>
+    <button class="btn danger" data-act="delete-yes" data-id="${esc(s.id)}">Delete</button><button class="btn" data-act="delete-no">Keep</button></li>`;
   const [cls, label] = S_STATE[s.state] || [], [verb, hint] = S_OPEN[s.open] || [];
   const ago = s.state ? '' : rel(2 * Date.now() - s.at).replace(/^in (\d+ \w+).*$/, '$1 ago').replace('now', 'just now');
   return `<li class="s-row"><span class="s-name" title="${esc(s.name)}">${esc(s.name)}</span>
     <span class="s-dir" title="${esc(s.dir)}">${esc(s.dir.split(/[\\/]/).filter(Boolean).pop() || s.dir)}</span>
     <span class="s-state">${label ? `<span class="badge ${cls}">${label}</span>` : ago}</span>
-    ${verb ? `<button class="btn" data-act="open-session" data-id="${esc(s.id)}" title="${hint}" aria-label="${verb}: ${esc(s.name)}">${verb}</button>` : ''}</li>`;
+    ${s.state ? '' : `<span class="s-size" title="All files that belong to this chat">${bytes(s.size)}</span>`}
+    ${verb ? `<button class="btn" data-act="open-session" data-id="${esc(s.id)}" title="${hint}" aria-label="${verb}: ${esc(s.name)}">${verb}</button>` : ''}
+    ${s.state ? '' : `<button class="btn icon ghost" data-act="delete-session" data-id="${esc(s.id)}" title="Delete" aria-label="Delete: ${esc(s.name)}">${icon('trash')}</button>`}</li>`;
 }
 function renderSessions() {
   const list = Array.isArray(SESSIONS) ? SESSIONS : null, n = list && list.filter((s) => s.state).length;
   $('#claude').textContent = n ? `Claude Code: ${n} session${n > 1 ? 's' : ''} running` : list ? 'Claude Code is not running' : 'Claude Code';
   $('#claude').classList.toggle('on', !!n);
   $('#sessions').hidden = !S || !S.accounts.length || !SESSIONS || !SESSIONS.length;
-  const html = list ? list.map(sessionHtml).join('') : `<li class="s-note">${esc(SESSIONS)}</li>`;
+  const finished = (list || []).filter((s) => !s.state), more = finished.length > FINISHED_SHOWN;
+  $('#s-total').textContent = finished.length ? `${finished.length} finished · ${bytes(finished.reduce((sum, s) => sum + s.size, 0))}` : '';
+  $('#s-more').hidden = !more;
+  $('#s-more').textContent = allSessions ? 'Show fewer' : `Show all ${finished.length} finished`;
+  const html = list ? list.filter((s) => s.state || allSessions || finished.indexOf(s) < FINISHED_SHOWN).map(sessionHtml).join('') : `<li class="s-note">${esc(SESSIONS)}</li>`;
   if (html === sessionsHtml || $('#s-rows .busy')) return; // keeps focus, and a button that is still working
   $('#s-rows').innerHTML = sessionsHtml = html;
 }
@@ -1105,6 +1133,16 @@ document.addEventListener('click', async (e) => {
         finally { b.classList.remove('busy'); }
         return refreshSessions();
       }
+      case 'all-sessions': allSessions = !allSessions; return renderSessions();
+      case 'delete-session': confirmDelete = b.dataset.id; renderSessions(); return $('[data-act=delete-no]').focus();
+      case 'delete-no': confirmDelete = null; return renderSessions();
+      case 'delete-yes': {
+        const s = SESSIONS.find((x) => x.id === b.dataset.id);
+        b.classList.add('busy');
+        try { await api('/api/delete-session', { id: s.id }); status(`Deleted “${s.name}” and freed ${bytes(s.size)}.`); }
+        finally { b.classList.remove('busy'); confirmDelete = null; refreshSessions(); }
+        return;
+      }
       case 'refresh-usage': b.classList.add('busy'); await refreshUsage(true); b.classList.remove('busy'); break;
     }
   } catch (err) { status(err.message, true); }
@@ -1179,6 +1217,7 @@ document.addEventListener('change', async (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     const busy = $('#add-form .busy');
+    if (confirmDelete && !$('#s-rows .busy')) { confirmDelete = null; renderSessions(); }
     if (openMenu || renaming || confirmRemove || (adding && !busy)) { openMenu = renaming = confirmRemove = null; if (!busy) adding = false; document.activeElement?.blur(); render(); }
     return;
   }
