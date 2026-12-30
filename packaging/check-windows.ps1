@@ -8,7 +8,7 @@ $settings = "$HOME\.claude\settings.json"
 $cmd = "$HOME\.local\bin\claude-switch.cmd"
 
 $p = Start-Process dist\claude-switch-setup.exe '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/LOG=setup.log' -Wait -PassThru
-if ($p.ExitCode) { Get-Content setup.log -Tail 40 }
+if ($p.ExitCode) { Get-Content setup.log -Tail 10; Write-Host '--- install.ps1 by itself says:'; powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -NoTray }
 Check "setup ends without an error ($($p.ExitCode))" ($p.ExitCode -eq 0)
 foreach ($f in 'claude-switch.js', 'ui.html', 'tray.ps1', 'launch.vbs') { Check "$f is the one from here" ((Get-FileHash $f).Hash -eq (Get-FileHash "$app\$f").Hash) }
 Check 'backgrounds are there' (Test-Path "$app\assets\bg\*.webp")
