@@ -7,7 +7,10 @@ $tray = Join-Path ([Environment]::GetFolderPath('Startup')) 'claude-switch tray.
 $settings = "$HOME\.claude\settings.json"
 $cmd = "$HOME\.local\bin\claude-switch.cmd"
 
-$p = Start-Process dist\claude-switch-setup.exe '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/LOG=setup.log' -Wait -PassThru
+$p = Start-Process dist\claude-switch-setup.exe '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/LOG=setup.log' -PassThru
+# Not -Wait: that also waits for the tray and the window, which setup leaves running.
+$null = $p.Handle  # without this, ExitCode stays empty
+if (-not $p.WaitForExit(600000)) { Get-Content setup.log -Tail 10; throw 'FAILED: setup did not end within 10 minutes' }
 if ($p.ExitCode) { Get-Content setup.log -Tail 10; Write-Host '--- install.ps1 by itself says:'; powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -NoTray }
 Check "setup ends without an error ($($p.ExitCode))" ($p.ExitCode -eq 0)
 foreach ($f in 'claude-switch.js', 'ui.html', 'tray.ps1', 'launch.vbs') { Check "$f is the one from here" ((Get-FileHash $f).Hash -eq (Get-FileHash "$app\$f").Hash) }
