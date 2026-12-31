@@ -29,10 +29,9 @@ Works on **Windows** and **Linux**. macOS is not supported (Claude Code keeps it
 
 ## Install
 
-Download or clone this repository, then:
-
-- **Windows:** double-click `install.cmd`. It installs Node.js and Claude Code if they're missing, adds a Start menu entry, a tray icon that starts at sign-in, and the `claude-switch` command.
-- **Linux:** run `./install.sh` (needs Node.js 18+).
+- **Windows:** download [claude-switch-setup.exe](https://github.com/jakub-nev/claude-switch/releases/latest/download/claude-switch-setup.exe) and run it. It installs Node.js and Claude Code if they're missing, adds a Start menu entry, a tray icon that starts at sign-in, and the `claude-switch` command. The file isn't signed, so Windows may warn about an unknown publisher: choose **More info**, then **Run anyway**.
+- **Ubuntu, Debian, Mint:** download [claude-switch.deb](https://github.com/jakub-nev/claude-switch/releases/latest/download/claude-switch.deb) and open it, or run `sudo apt install ./claude-switch.deb`. It needs Claude Code, and Node.js 18+, which the system adds by itself (Ubuntu 22.04 and Debian 11 only have an older one).
+- **Other Linux, or from source:** download or clone this repository and run `./install.sh` (needs Node.js 18+), or `install.cmd` on Windows.
 
 Then open claude-switch and click **Add account** for each of your Claude accounts. A browser page opens for each sign-in. Do this once on every computer: logins are never copied between machines, because Claude Code rotates its tokens and two machines sharing one copy would log each other out.
 
@@ -66,10 +65,11 @@ Limits come from the read-only endpoint Claude Code's `/usage` screen uses. For 
 
 ## Uninstall
 
-- Windows: `powershell -ExecutionPolicy Bypass -File install.ps1 -Uninstall`
-- Linux: `./install.sh --uninstall`
+- Windows: Settings → Apps → claude-switch, or `powershell -ExecutionPolicy Bypass -File install.ps1 -Uninstall` if you used `install.cmd`
+- Ubuntu, Debian, Mint: `sudo apt remove claude-switch`
+- `install.sh`: `./install.sh --uninstall`
 
-Both leave `~/.claude-accounts` in place; delete it to forget the saved logins.
+All of them leave `~/.claude-accounts` in place; delete it to forget the saved logins.
 
 ## Notes
 

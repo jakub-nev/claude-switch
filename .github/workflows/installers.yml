@@ -1,0 +1,71 @@
+# Tests on Linux and Windows, builds both installers, and installs, runs and removes each one.
+# A published release gets the two files attached; "Run workflow" attaches them to a release that already exists.
+name: Installers
+on:
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to attach the installers to, for example v1.0.0
+        required: true
+permissions:
+  contents: read
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag || 'v0.0.0' }}
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: node --test
+      - run: packaging/build-deb.sh "${TAG#v}"
+      - name: Install, run and remove the package
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y ./dist/claude-switch.deb
+          cat /usr/share/applications/claude-switch.desktop
+          grep -q '^StartupWMClass=' /usr/share/applications/claude-switch.desktop
+          export PATH=/usr/bin:/bin
+          claude-switch list | grep 'No accounts saved yet'
+          claude-switch auto on
+          grep -q '/usr/share/claude-switch/claude-switch.js' ~/.claude/settings.json
+          (timeout 5 claude-switch serve || true) | grep 'http://127.0.0.1'
+          sudo apt-get remove -y claude-switch
+          if grep claude-switch ~/.claude/settings.json || [ -e /usr/bin/claude-switch ] || [ -e /usr/share/claude-switch ]; then echo 'something was left behind'; exit 1; fi
+      - uses: actions/upload-artifact@v7
+        with: { name: linux, path: dist/claude-switch.deb, if-no-files-found: error }
+
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: node --test
+      - run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DVersion=$($env:TAG.TrimStart("v"))" packaging\windows.iss'
+      - name: Install, run and remove with the setup file
+        shell: powershell
+        run: ./packaging/check-windows.ps1
+      - uses: actions/upload-artifact@v7
+        with: { name: windows, path: dist/claude-switch-setup.exe, if-no-files-found: error }
+
+  attach:
+    if: github.event_name != 'pull_request'
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { merge-multiple: true }
+      - run: gh release upload "$TAG" claude-switch.deb claude-switch-setup.exe --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

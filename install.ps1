@@ -31,10 +31,13 @@ if (-not (Test-Cmd node)) {
   winget install --id OpenJS.NodeJS.LTS -e --accept-source-agreements --accept-package-agreements
   Update-SessionPath
 }
+# Claude Code's installer puts it in $bin too, but leaves the PATH alone.
+$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+if (($userPath -split ';') -notcontains $bin) { [Environment]::SetEnvironmentVariable('Path', "$userPath;$bin", 'User') }
+$env:Path += ";$bin"
 if (-not (Test-Cmd claude)) {
   Write-Host 'Installing Claude Code...'
   Invoke-RestMethod https://claude.ai/install.ps1 | Invoke-Expression
-  Update-SessionPath
 }
 foreach ($n in 'node', 'claude') { if (-not (Test-Cmd $n)) { throw "$n is missing. Install it, then run this setup again." } }
 
@@ -44,10 +47,8 @@ New-Item -ItemType Directory -Force $app, $bin | Out-Null
 foreach ($f in 'claude-switch.js', 'ui.html', 'tray.ps1', 'launch.vbs') { Copy-Item (Join-Path $PSScriptRoot $f) $app -Force }
 Copy-Item (Join-Path $PSScriptRoot 'assets') $app -Recurse -Force
 
-# Command on PATH.
+# The claude-switch command.
 [IO.File]::WriteAllText($shim, "@node `"$app\claude-switch.js`" %*`r`n")
-$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
-if (($userPath -split ';') -notcontains $bin) { [Environment]::SetEnvironmentVariable('Path', "$userPath;$bin", 'User') }
 
 # Start menu entry and tray at sign-in (both launch hidden through launch.vbs).
 $shell = New-Object -ComObject WScript.Shell
