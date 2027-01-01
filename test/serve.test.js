@@ -8,9 +8,9 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-function startServer() {
+function startServer(nodeArgs = []) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'cs-serve-'));
-  const child = spawn(process.execPath, [path.join(__dirname, '..', 'claude-switch.js'), 'serve'], {
+  const child = spawn(process.execPath, [...nodeArgs, path.join(__dirname, '..', 'claude-switch.js'), 'serve'], {
     // No reachable session bus, so the top-bar icon the server starts on Linux quits instead of showing.
     env: { ...process.env, CLAUDE_SWITCH_HOME: path.join(home, 'accounts'), CLAUDE_CONFIG_DIR: path.join(home, 'config'), DBUS_SESSION_BUS_ADDRESS: 'unix:path=/nonexistent' },
     stdio: ['ignore', 'pipe', 'inherit'],
@@ -110,4 +110,18 @@ test('the server stamps ui.json with the code it runs, so opening the app after 
   await s.base;
   const stamp = ['claude-switch.js', 'ui.html'].map((f) => fs.statSync(path.join(__dirname, '..', f)).mtimeMs).join('-');
   assert.equal(JSON.parse(fs.readFileSync(path.join(s.home, 'accounts', 'ui.json'), 'utf8')).code, stamp);
+});
+
+test('the server outlives a sleep: the window reconnects after it', async (t) => {
+  // Sleep drops the window's connection and moves the clock on. The preload does the latter once the file exists.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cs-sleep-')), slept = path.join(dir, 'slept'), clock = path.join(dir, 'clock.js');
+  fs.writeFileSync(clock, `const now = Date.now; Date.now = () => now() + (require('fs').existsSync(${JSON.stringify(slept)}) ? 9 * 3600e3 : 0);`);
+  const s = startServer(['--require', clock]); t.after(() => { s.stop(); fs.rmSync(dir, { recursive: true, force: true }); });
+  const base = await s.base, headers = { 'x-token': s.token }, ac = new AbortController();
+  await fetch(`${base}/api/alive`, { headers, signal: ac.signal });
+  ac.abort();
+  await new Promise((r) => setTimeout(r, 200));
+  fs.writeFileSync(slept, '');
+  await new Promise((r) => setTimeout(r, 5500)); // past the server's next 5-second check
+  assert.equal((await fetch(`${base}/api/state`, { headers })).status, 200);
 });
