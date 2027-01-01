@@ -179,7 +179,7 @@ input[readonly]{background:var(--panel);color:var(--ink-2);cursor:default}
 .browser select{width:100%}
 .act-c{padding-left:0}
 .act-c .btn{height:36px}
-.confirm{grid-column:span 2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-left:0}
+.confirm{grid-column:span 2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-left:0;padding-block:10px}
 .confirm p{flex-basis:100%;margin:0;font-size:12px;color:var(--ink-2)}
 .menu-c{padding:0;align-self:start;margin-top:8px}
 
@@ -756,7 +756,7 @@ const icon = (n) => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></sv
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // The yellow stub slides to the newly active pass where view transitions exist.
 const transition = (fn) => (document.startViewTransition && !reduced ? document.startViewTransition(fn) : fn());
-let S = null, openMenu = null, adding = false, renaming = null, confirmRemove = null, prefill = null, swapTo = null;
+let S = null, openMenu = null, adding = false, renaming = null, confirmRemove = null, prefill = null, swapTo = null, confirmSwitch = null; // { name, act, inSwap }: the switch waiting for a yes
 // Two designs share this page; only the chosen one's stylesheet is on.
 const DESIGN = () => (document.documentElement.dataset.design === 'orbit' ? 'orbit' : 'pass');
 function applyDesign(d) {
@@ -886,6 +886,26 @@ function renderSessions() {
   $('#s-rows').innerHTML = sessionsHtml = html;
 }
 
+// Open chats have to be read again on the new account, so a switch by hand asks first while the active one still has room.
+// The question, or '' when there is nothing to ask: no open chats, no room left, or the usage isn't known.
+function switchWarning(name) {
+  const act = S.accounts.find((a) => a.active), open = Array.isArray(SESSIONS) ? SESSIONS.filter((s) => s.state).length : 0;
+  const u = act && act.name !== name && !act.limitedUntil && USAGE && USAGE[act.name];
+  if (!open || !u || u.error) return '';
+  const [label, w] = [['session', u.session], ['week', u.week]].filter(([, x]) => x && typeof x.pct === 'number').sort((x, y) => y[1].pct - x[1].pct)[0] || [];
+  if (!w || w.pct >= SWITCH_AT) return '';
+  return `${act.name} still has ${100 - w.pct}% of its ${label} left and ${open === 1 ? '1 chat is' : `${open} chats are`} open. ${name} has to read ${open === 1 ? 'it' : 'them'} again, which uses its limit.`;
+}
+// True when the question is on screen, so the switch waits for the answer.
+function askSwitch(name, act, inSwap = false) {
+  if (!switchWarning(name)) return false;
+  confirmSwitch = { name, act, inSwap }; confirmRemove = openMenu = null; render();
+  const stay = $('[data-act=switch-no]');
+  stay?.focus();
+  return !!stay;
+}
+const askHtml = () => `<div class="cell confirm"><p id="ask-why">${esc(switchWarning(confirmSwitch.name))}</p><button class="btn primary" data-act="${confirmSwitch.act}" data-sure data-name="${esc(confirmSwitch.name)}">Switch</button><button class="btn" data-act="switch-no" aria-describedby="ask-why">Stay</button></div>`;
+
 function stateOf(a) {
   if (a.active) return { cls: 'active', label: 'Active' };
   if (needsSignIn(a.name)) return { cls: 'signin', label: 'Sign-in needed' };
@@ -926,6 +946,7 @@ function rowHtml(a, i) {
   const key = i < 9 ? `<span class="key" title="Press ${i + 1} to switch">${i + 1}</span>` : '<span class="key" aria-hidden="true">·</span>';
   const tail = confirmRemove === a.name
     ? `<div class="cell confirm"><p>Forget this login on this computer? You can sign in again any time.</p><button class="btn danger" data-act="remove-yes" data-name="${esc(a.name)}">Remove</button><button class="btn" data-act="remove-no">Keep</button></div>`
+    : confirmSwitch && !confirmSwitch.inSwap && confirmSwitch.name === a.name ? askHtml()
     : `${browserSelect(a)}<div class="cell act-c"><button class="btn block${a.active ? '' : ' primary'}" data-act="switch" data-name="${esc(a.name)}" ${a.active ? 'disabled' : ''}${i < 9 ? ` aria-keyshortcuts="${i + 1}"` : ''}>${a.active ? 'Active' : 'Switch' + icon('arrow')}</button></div>`;
   return `<li class="row ${st.cls}${a.active ? ' act' : ''}" data-card="${esc(a.name)}"${a.active ? ' aria-current="true"' : ''}>
     <div class="stub">${a.active ? '<span class="band" aria-hidden="true"></span>' : ''}${key}${a.active ? '<span class="stub-word" aria-hidden="true">Active</span>' : ''}<span class="code" aria-hidden="true" style="background-position:${i * 7}px 0"></span></div>
@@ -976,6 +997,7 @@ function renderSwap(force) {
     <div class="sw-box"><div class="sw-head"><label class="micro" for="swap-to">To</label>${tag}</div><div class="sw-line"><span class="key">${keyOf(t)}</span><select id="swap-to">${others.map((a) => `<option value="${esc(a.name)}"${a === t ? ' selected' : ''}>${esc(a.name)}</option>`).join('')}</select><span class="sw-pct">${pct(t)}<small>session</small></span></div><p>${esc(browserName(t) || 'No browser profile')}</p></div>
     ${needsSignIn(t.name)
     ? `<button class="btn primary block" data-act="resign" data-name="${esc(t.name)}">Sign in to ${esc(t.name)} again${icon('arrow')}</button>`
+    : confirmSwitch && confirmSwitch.inSwap && confirmSwitch.name === t.name ? askHtml()
     : `<button class="btn primary block" data-act="switch" data-name="${esc(t.name)}">Switch to ${esc(t.name)}${icon('arrow')}</button>`}`;
 }
 
@@ -1063,6 +1085,8 @@ function layoutMarks() {
 }
 
 function render() {
+  if (confirmSwitch && !switchWarning(confirmSwitch.name)) confirmSwitch = null; // nothing left to ask
+  const held = document.activeElement?.closest('.confirm [data-act]')?.dataset.act; // the question keeps the focus when it is redrawn
   // The title shows in the taskbar, dock previews and Alt+Tab while the window is minimized.
   const act = S.accounts.find((a) => a.active), au = act && USAGE && USAGE[act.name];
   document.title = act ? `${act.name}${au && au.session ? ` · ${au.session.pct}%` : ''} · claude-switch` : 'claude-switch';
@@ -1105,6 +1129,7 @@ function render() {
   const sel = $('#project'), cur = sel.value || S.lastProject;
   sel.innerHTML = S.projects.length ? S.projects.map((p) => { const cut = Math.max(p.lastIndexOf('/'), p.lastIndexOf(String.fromCharCode(92))); const leaf = p.slice(cut + 1) || p; return `<option value="${esc(p)}"${p === cur ? ' selected' : ''}>${esc(leaf)} — ${esc(p.slice(0, cut))}</option>`; }).join('') : '<option value="">No recent projects</option>';
   $('#continue').disabled = !S.projects.length;
+  if (held) $(`.confirm [data-act="${held}"]`)?.focus({ preventScroll: true });
 }
 
 // An open menu that would run under the bottom bar (or off the window) opens upward instead.
@@ -1123,7 +1148,7 @@ async function doSwitch(name, btn) {
     const a = S.accounts.find((x) => x.name === name);
     msg = r.changed ? `Switched to ${name} (${a.email}).${a.browser ? ' Opening its browser profile.' : ''}${r.remote ? ` Remote Control comes back on ${name} once the current reply is done.` : ''}` : `${name} is already active.`;
   } catch (e) { status(e.message, true); }
-  openMenu = null; swapTo = null;
+  openMenu = null; swapTo = null; confirmSwitch = null;
   try { const s = await api('/api/state'); transition(() => { S = s; NEXT = s.next ?? NEXT; render(); }); } catch (e) { status(e.message, true); }
   if (msg) status(msg);
 }
@@ -1135,18 +1160,21 @@ document.addEventListener('click', async (e) => {
   const name = b.dataset.name;
   try {
     switch (b.dataset.act) {
-      case 'switch': return doSwitch(name, b);
+      case 'switch': if (!('sure' in b.dataset) && askSwitch(name, 'switch', !!b.closest('#swap'))) return; return doSwitch(name, b);
+      case 'switch-no': confirmSwitch = null; render(); return;
       case 'menu': openMenu = openMenu === name ? null : name; render(); if (openMenu) $(`[data-card="${CSS.escape(name)}"] .menu-list button`)?.focus(); return;
       case 'continue': {
         const dir = $('#project').value;
         if (!dir) return status('No recent project folder to reopen Claude in.', true);
+        if (!('sure' in b.dataset) && askSwitch(name, 'continue')) return;
+        confirmSwitch = null;
         await api('/api/continue', { name, dir }); status(`Switched to ${name} and reopened Claude in ${dir}.`); break;
       }
       case 'open-browser': await api('/api/open-browser', { name }); status(`Opened the browser profile for ${name}.`); break;
       case 'clear-limit': await api('/api/clear-limit', { name }); break;
       case 'rename': renaming = name; openMenu = null; render(); $('[data-rename] input')?.select(); return;
       case 'move': await api('/api/move', { name, delta: Number(b.dataset.delta) }); break;
-      case 'remove': confirmRemove = name; openMenu = null; render(); return;
+      case 'remove': confirmRemove = name; openMenu = confirmSwitch = null; render(); return;
       case 'remove-no': confirmRemove = null; render(); return;
       case 'remove-yes': await api('/api/remove', { name }); confirmRemove = null; status(`Removed ${name} from this computer.`); break;
       case 'add-open': case 'resign':
@@ -1238,7 +1266,7 @@ document.addEventListener('change', async (e) => {
     try { await api('/api/design', { design: t.value }); } catch (err) { status(err.message, true); }
     return;
   }
-  if (t.id === 'swap-to') { swapTo = t.value; renderSwap(true); return $('#swap-to').focus(); }
+  if (t.id === 'swap-to') { swapTo = t.value; confirmSwitch = null; renderSwap(true); return $('#swap-to').focus(); }
   if (t.dataset.browser) {
     const [id, dir] = t.value ? t.value.split('|') : [null, null];
     try {
@@ -1253,13 +1281,13 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     const busy = $('#add-form .busy');
     if (confirmDelete && !$('#s-rows .busy')) { confirmDelete = null; renderSessions(); }
-    if (openMenu || renaming || confirmRemove || (adding && !busy)) { openMenu = renaming = confirmRemove = null; if (!busy) adding = false; document.activeElement?.blur(); render(); }
+    if (openMenu || renaming || confirmRemove || confirmSwitch || (adding && !busy)) { openMenu = renaming = confirmRemove = confirmSwitch = null; if (!busy) adding = false; document.activeElement?.blur(); render(); }
     return;
   }
   // Number keys type into text fields; on a toggle or button they still switch.
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input:not([type=checkbox],[type=radio]),select,textarea')) return;
   const n = Number(e.key);
-  if (n >= 1 && n <= 9 && S && S.accounts[n - 1]) doSwitch(S.accounts[n - 1].name, $(`[data-card="${CSS.escape(S.accounts[n - 1].name)}"] [data-act=switch]`));
+  if (n >= 1 && n <= 9 && S && S.accounts[n - 1] && !askSwitch(S.accounts[n - 1].name, 'switch')) doSwitch(S.accounts[n - 1].name, $(`[data-card="${CSS.escape(S.accounts[n - 1].name)}"] [data-act=switch]`));
 });
 $('#continue').addEventListener('click', async () => {
   const dir = $('#project').value;

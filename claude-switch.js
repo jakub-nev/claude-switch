@@ -806,7 +806,7 @@ function startUi({ open = true, port = 0 } = {}) {
   const token = crypto.randomBytes(16).toString('hex');
   const code = codeStamp();
   const html = fs.readFileSync(path.join(__dirname, 'ui.html'), 'utf8');
-  let lastPing = Date.now();
+  let idle = 0; // 5-second checks in a row without a sign of the window
   let held = 0; // open /api/alive requests, one per open window
   let usageInFlight = null;
   // Linux: the top-bar icon (tray.py) lives as long as this window server. It exits when its stdin closes, so it
@@ -903,16 +903,16 @@ function startUi({ open = true, port = 0 } = {}) {
       held++;
       res.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' });
       res.flushHeaders();
-      return res.on('close', () => { held--; lastPing = Date.now(); });
+      return res.on('close', () => { held--; idle = 0; });
     }
     const fn = routes[`${req.method} ${url.pathname}`];
     if (!fn) return send(404, '{"error":"not found"}');
-    lastPing = Date.now();
+    idle = 0;
     let body = '';
     for await (const c of req) body += c;
     try { send(200, JSON.stringify(await fn(body ? JSON.parse(body) : {}) || {})); }
     catch (e) { send(e instanceof UserError ? 400 : 500, JSON.stringify({ error: e.message })); }
-    finally { lastPing = Date.now(); }
+    finally { idle = 0; }
   });
   server.listen(port, '127.0.0.1', () => {
     const url = `http://127.0.0.1:${server.address().port}/?t=${token}`;
@@ -920,8 +920,9 @@ function startUi({ open = true, port = 0 } = {}) {
     console.log(`claude-switch window: ${url}`);
     if (open) openAppWindow(url);
   });
-  // Close when the window has been gone for a while.
-  setInterval(() => { if (!held && Date.now() - lastPing > 30000) process.exit(0); }, 5000).unref();
+  // Close when the window has been gone for about 30 s. Counted in checks, not by the clock: sleep drops the window's
+  // connection and moves the clock on by hours, and the window needs a few seconds after it to come back.
+  setInterval(() => { if (held) idle = 0; else if (++idle > 6) process.exit(0); }, 5000).unref();
 }
 const APP_BROWSERS = ['edge', 'chrome', 'brave', 'chromium', 'vivaldi'];
 const appBrowser = () => detectBrowsers().sort((a, b) => APP_BROWSERS.indexOf(a.id) - APP_BROWSERS.indexOf(b.id))[0];
